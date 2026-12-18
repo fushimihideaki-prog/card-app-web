@@ -22,7 +22,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .shell{display:block}.search input[type=search]{width:100%;font-size:17px}.search details summary{cursor:pointer;color:var(--muted);font-size:13px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding-top:8px}.filters label,.filters select,.filters input{display:block;width:100%}.items{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:none;gap:10px}.item{padding:8px;background:white}.item[aria-current=true]{padding:7px}.item .thumb{float:none;display:block;width:100%;height:auto;aspect-ratio:91/55;object-fit:cover;margin:0 0 6px}.item .blank{display:flex;align-items:center;justify-content:center;background:#eceef2;color:var(--muted)}.item strong{font-size:14px}.item span{font-size:12px}body:not(.viewing) #detail:not(.boot){display:none}body.viewing .search{display:none}.back{margin-bottom:14px}
 @media(max-width:760px){header .toolbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--border)}header .toolbar button{font-size:14px;padding:.7rem .2rem}header .toolbar .primary{font-size:16px}footer{padding-bottom:110px}}
 #shotImage{width:100%;max-height:52dvh;object-fit:contain;border-radius:14px;background:#f2f2f7}
-.line p{white-space:pre-line}#aiSettings summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.line p{white-space:pre-line}#aiSettings summary{cursor:pointer;font-size:16px;font-weight:600;padding:10px 0;color:#2440c4}
 dialog{overscroll-behavior:contain}#detail{touch-action:pan-y}
 #draftBar{position:fixed;left:8px;right:8px;bottom:16px;z-index:6;background:white;color:var(--ink);border-radius:18px 18px 12px 12px;box-shadow:0 -2px 6px #1c203014,0 8px 24px #1c203040;padding:8px 16px 14px;touch-action:none;animation:rise .22s ease-out}
 #draftBar i{display:block;width:44px;height:5px;border-radius:3px;background:#c5c9d6;margin:0 auto 8px}#draftBar span{display:block;font-size:14px}
@@ -83,6 +83,9 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:
 #toTop{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:6;width:46px;height:46px;padding:0;border-radius:50%;background:white;color:var(--ruri);font-size:22px;box-shadow:0 4px 14px #1c203040}#toTop[hidden]{display:none}
 #detail .images{margin:12px 0;gap:8px}#detail .image{min-height:0}#detail .image span{padding:2px}
 @media(max-width:760px){body.viewing .header{padding:0}body.viewing .brand,body.viewing .header .sub{display:none}body.viewing header{border-radius:0;min-height:env(safe-area-inset-top)}body.viewing .shell{padding:8px 8px 16px}body.viewing #detail{padding:12px}#detail .back{margin-bottom:8px}}
+#camDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden;animation:none}
+#camVideo,#camOver{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#camOver{pointer-events:none}#camHint{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}#camFail{position:absolute;left:24px;right:24px;top:35%;color:#fff;text-align:center;line-height:1.7}
+#camBar{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;gap:12px}#camClose{justify-self:start;background:#0008;color:#fff}#camPhone{justify-self:end;background:#fff;color:#111}#camShoot{width:74px;height:74px;min-height:0;padding:0;border-radius:50%;background:#fff;border:5px solid #ffffff80;background-clip:padding-box}#camShoot:disabled{opacity:.35}
 #shotWarn{color:#b3261e;font-weight:600;font-size:14px}
 #pending{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:7;background:#1c2030;color:white;border-radius:999px;padding:8px 14px;font-size:13px;text-align:center}#pending[hidden]{display:none}
 #readAll{display:block;width:100%;margin:0 0 10px;background:var(--ruri);color:white}#readAll[hidden]{display:none}
@@ -104,7 +107,8 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:
 <label>メモ<textarea id="memo" maxlength="9000"></textarea></label>
 <div id="editPhotos" class="fields" hidden></div><label id="reasonWrap" hidden>変更した理由<input id="reason" maxlength="500" autocomplete="off"></label>
 <p id="editError" class="muted" role="alert"></p><button id="save" class="primary" type="submit">保存</button></form></dialog>
-<dialog id="shotDialog" aria-labelledby="shotTitle"><div class="form"><h2 id="shotTitle">表面の確認</h2><div class="stage"><canvas id="shotCanvas" aria-label="名刺の切り抜き範囲"></canvas></div><p id="shotHint" class="muted"></p><p id="shotWarn" role="alert" hidden>文字がぼやけています。撮り直すと読みやすくなります。</p><button type="button" id="shotRetake">撮り直す</button><button type="button" id="shotBack">裏面も撮る</button><button type="button" id="shotDone" class="primary">撮り終わり（保存）</button><button type="button" id="shotNext" class="primary">保存して次の名刺へ</button></div></dialog>
+<dialog id="camDialog" aria-label="名刺を撮る"><video id="camVideo" playsinline muted></video><canvas id="camOver" aria-hidden="true"></canvas><p id="camHint" role="status"></p><p id="camFail" role="alert" hidden></p><div id="camBar"><button type="button" id="camClose">やめる</button><button type="button" id="camShoot" aria-label="撮る"></button><button type="button" id="camPhone" hidden>端末のカメラで撮る</button></div></dialog>
+<dialog id="shotDialog" aria-labelledby="shotTitle"><div class="form"><h2 id="shotTitle">表面の確認</h2><div class="stage"><canvas id="shotCanvas" aria-label="名刺の切り抜き範囲"></canvas></div><p id="shotHint" class="muted"></p><p id="shotWarn" role="alert" hidden>文字がぼやけています。撮り直すと読みやすくなります。</p><button type="button" id="shotRetake">撮り直す</button><button type="button" id="shotBack">裏面も撮る</button><button type="button" id="shotSkip" hidden>この名刺は登録しない</button><button type="button" id="shotDone" class="primary">撮り終わり（保存）</button><button type="button" id="shotNext" class="primary">保存して次の名刺へ</button></div></dialog>
 <dialog id="googleDialog" aria-labelledby="googleTitle"><div class="form"><h2 id="googleTitle">Googleコンタクトとの接続</h2><p id="googleWhy"></p><button type="button" id="googleAllow" class="primary">接続を許可する</button><button type="button" id="googleLater">あとで</button></div></dialog>
 <dialog id="backupDialog" aria-labelledby="backupTitle"><div class="line"><h2 id="backupTitle">バックアップ・復元</h2><button id="backupClose">閉じる</button></div>
 <div class="form"><label>バックアップ用パスフレーズ<input id="pass" type="password" autocomplete="new-password"></label><p class="muted">12文字以上のパスフレーズ、生成した復旧鍵、または紙の復旧コードを入力。端末には保存しません。</p>
@@ -386,7 +390,7 @@ $("exportLedger").onclick=()=>guard(async()=>{const snapshot=(await transaction(
  $("paperBox").hidden=true;$("paperCode").textContent="";
  if(value.startsWith("CARDKEY1-")||value.startsWith("CARDREC1:")){const key=value.startsWith("CARDREC1:")?(await C.parsePaper(value)).key:value;$("paperCode").textContent=await C.paperCode(key,l,pin);$("paperBox").hidden=false}download("card-ledger-"+snapshot.rev+".json",encrypted);$("pin").textContent=pin;$("pinBox").hidden=false;ledgerExportRevision=snapshot.rev;render();$("backupError").textContent="管理ファイルを生成しました。照合コードを別途保管してください。"},m=>$("backupError").textContent=m);
 $("restore").onclick=()=>guard(async()=>{let dropped=0;const pass=C.normalizeRecovery($("pass").value),allow=$("allowOld").checked,saved=await C.open(await readFile("importBackup"),pass,"backup",n=>{dropped=n});let latest=null;if(pass.startsWith("CARDREC1:")){const paper=await C.parsePaper(pass);if($("importPin").value.trim()&&$("importPin").value.trim().toLowerCase()!==paper.pin)throw new Error("紙の復旧コードと入力された照合コードが一致しません。");latest=await C.paperLedger(await readFile("importLedger"),pass)}else if($("importLedger").files.length||$("importPin").value.trim())latest=await C.verifyLedger(await readFile("importLedger"),pass,$("importPin").value.trim());await mutate(s=>({state:C.combine(s,saved,latest,allow)}));$("query").value="";render();$("backupDialog").close();tell("復元が完了しました。削除済みの名刺は除外し、現在の名刺は保持しています。最新の管理ファイルを作成してください。"+(dropped?" 未対応または不正な設定 "+dropped+" 件を除外しました（内容は記録しません）。":""))},m=>$("backupError").textContent=m);
-$("query").oninput=render;$("meetingPeriod").oninput=render;$("rough").onchange=()=>{const pick=$("rough").value==="pick";$("meetingPeriod").hidden=!pick;if(!pick)$("meetingPeriod").value="";render()};for(const id of ["dateScope","imageFilter"])$(id).onchange=()=>{const value=$(id).value;guard(async()=>{await mutate(s=>C.setSettings(s,{...s.settings,[id]:value}))},m=>{render();tell(m,true)})};$("new").onclick=()=>openEdit();$("scan").onclick=()=>{if(openEdit()===false)return;$("front").setAttribute("capture","environment");$("front").click()};for(const side of ["front","back"]){const input=$(side),preview=$(side+"Preview");const choose=camera=>{if(camera)input.setAttribute("capture","environment");else input.removeAttribute("capture");input.click()};$(side+"Camera").onclick=()=>choose(true);$(side+"Pick").onclick=()=>choose(false);input.onchange=()=>{const file=input.files[0];preview.hidden=!file;if(!file){preview.removeAttribute("src");return}readDataURL(file).then(v=>{preview.src=v;showShot(side,v)},()=>{preview.hidden=true})}}
+$("query").oninput=render;$("meetingPeriod").oninput=render;$("rough").onchange=()=>{const pick=$("rough").value==="pick";$("meetingPeriod").hidden=!pick;if(!pick)$("meetingPeriod").value="";render()};for(const id of ["dateScope","imageFilter"])$(id).onchange=()=>{const value=$(id).value;guard(async()=>{await mutate(s=>C.setSettings(s,{...s.settings,[id]:value}))},m=>{render();tell(m,true)})};$("new").onclick=()=>openEdit();$("scan").onclick=()=>{if(openEdit()!==false)takeShot("front",true)};for(const side of ["front","back"]){const input=$(side),preview=$(side+"Preview");$(side+"Camera").onclick=()=>takeShot(side);$(side+"Pick").onclick=()=>{input.removeAttribute("capture");input.click()};input.onchange=()=>{const file=input.files[0];preview.hidden=!file;if(!file){preview.removeAttribute("src");return}readDataURL(file).then(v=>{preview.src=v;showShot(side,v)},()=>{preview.hidden=true})}}
 function showShot(side,src){shotSide=side;$("shotTitle").textContent=side==="front"?"表面の確認":"裏面の確認";$("shotImage").src=src;$("shotBack").hidden=side!=="front";if(!$("shotDialog").open)$("shotDialog").showModal()}
 function takeShot(side){$(side).setAttribute("capture","environment");$(side).click()}
 $("shotRetake").onclick=()=>takeShot(shotSide);$("shotBack").onclick=()=>{$("shotDialog").close();takeShot("back")};$("shotDone").onclick=()=>{$("shotDialog").close();$("aiBox").scrollIntoView({block:"start"});$("aiStatus").textContent=aiKey()?"下のボタンを押すと、写真をClaudeに送って読み取ります。":"読み取るには、下の設定でキーを保存してください。手入力でも登録できます。"};$("editClose").onclick=()=>$("editDialog").close();$("backupOpen").onclick=()=>{$("backupError").textContent="";$("backupDialog").showModal()};$("backupClose").onclick=()=>$("backupDialog").close();$("backupDialog").addEventListener("close",()=>{clearDownloads();$("pass").value="";$("importBackup").value="";$("importLedger").value="";$("importPin").value="";$("allowOld").checked=false;$("pin").textContent="";$("pinBox").hidden=true;$("keyBox").hidden=true;$("paperBox").hidden=true;$("recoveryKey").textContent="";$("paperCode").textContent=""});
@@ -452,14 +456,15 @@ let waiting=0,queue=Promise.resolve();
 function showWaiting(){$("pending").hidden=!waiting;$("pending").textContent="保存中 "+waiting+"枚（アプリを閉じないでください）"}
 addEventListener("beforeunload",e=>{if(waiting)e.preventDefault()});
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function finishCapture(next){
+function finishCapture(next,then=null){
  const key=aiKey();
  const typed=Object.fromEntries([...C.FIELDS,"role","dept","nameOther","mobilePhone","officePhone"].map(k=>[k,$(k).value]));
- const job={key,typed,front:$("front").files[0]??null,back:$("back").files[0]??null,show:!next};
- $("shotDialog").close();
+ const job={key,typed,front:$("front").files[0]??null,back:$("back").files[0]??null,show:!next&&!then};
+ if(!then)$("shotDialog").close();
  waiting++;showWaiting();queue=queue.then(()=>saveCapture(job));
+ if(then){then();return}
  // the camera has to be opened inside the tap itself
- if(next){if(openEdit()!==false){$("front").setAttribute("capture","environment");$("front").click()}}else $("editDialog").close()
+ if(next){if(openEdit()!==false)takeShot("front",true)}else $("editDialog").close()
 }
 async function saveCapture(job){
  const t=job.typed;let found={},problem="";
@@ -498,27 +503,118 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
  const view=$("shotCanvas"),ctx=view.getContext("2d");
  const full=(w,h)=>[[0,0],[w,0],[w,h],[0,h]];
  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
- function hull(points){points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=list=>{const h=[];for(const p of list){while(h.length>1&&cross(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p)}h.pop();return h};return half(points).concat(half([...points].reverse()))}
  const area=q=>Math.abs(q.reduce((n,p,i)=>{const r=q[(i+1)%q.length];return n+p[0]*r[1]-r[0]*p[1]},0))/2;
- function largestQuad(h){const step=Math.max(1,h.length/48),p=[];for(let i=0;i<h.length;i+=step)p.push(h[Math.floor(i)]);let best=null,score=0;const n=p.length;for(let a=0;a<n;a++)for(let c=a+2;c<n;c++){let b=-1,bv=0,d=-1,dv=0;for(let i=a+1;i<c;i++){const v=Math.abs(cross(p[a],p[c],p[i]));if(v>bv){bv=v;b=i}}for(let i=c+1;i<n+a;i++){const v=Math.abs(cross(p[a],p[c],p[i%n]));if(v>dv){dv=v;d=i%n}}if(b>=0&&d>=0&&bv+dv>score){score=bv+dv;best=[p[a],p[b],p[c],p[d]]}}return best}
  function order(q){const cx=q.reduce((n,p)=>n+p[0],0)/4,cy=q.reduce((n,p)=>n+p[1],0)/4;q=[...q].sort((a,b)=>Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx));let first=0;for(let i=1;i<4;i++)if(q[i][0]+q[i][1]<q[first][0]+q[first][1])first=i;return q.slice(first).concat(q.slice(0,first))}
- function detect(image){
-  const scale=360/Math.max(image.width,image.height),w=Math.max(8,Math.round(image.width*scale)),h=Math.max(8,Math.round(image.height*scale)),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(image,0,0,w,h);const d=g.getImageData(0,0,w,h).data;
-  const edge=[[],[],[]];for(let x=0;x<w;x++)for(const y of [1,h-2])for(let k=0;k<3;k++)edge[k].push(d[(y*w+x)*4+k]);for(let y=0;y<h;y++)for(const x of [1,w-2])for(let k=0;k<3;k++)edge[k].push(d[(y*w+x)*4+k]);
-  const bg=edge.map(v=>v.sort((a,b)=>a-b)[v.length>>1]);
-  const dist=new Uint8Array(w*h),hist=new Array(256).fill(0);for(let i=0;i<w*h;i++){const v=Math.min(255,Math.round(Math.hypot(d[i*4]-bg[0],d[i*4+1]-bg[1],d[i*4+2]-bg[2])/1.73));dist[i]=v;hist[v]++}
-  let total=0;for(let i=0;i<256;i++)total+=i*hist[i];let count=0,sum=0,best=0,limit=40;for(let t=0;t<256;t++){count+=hist[t];if(!count)continue;const rest=w*h-count;if(!rest)break;sum+=t*hist[t];const v=count*rest*Math.pow(sum/count-(total-sum)/rest,2);if(v>best){best=v;limit=t}}
-  // coloured bands on a card sit between desk and paper, so try several cut levels and keep the widest clean rectangle
-  let widest=null,most=0;for(const level of [24,40,64,Math.max(18,limit)]){const quad=outline(dist,w,h,level);if(quad&&area(quad)>most){most=area(quad);widest=quad}}
-  return widest&&order(widest).map(p=>[Math.min(image.width,Math.max(0,p[0]/scale)),Math.min(image.height,Math.max(0,p[1]/scale))])
+ // Find the card by its four straight sides, so a busy desk, a screen frame or a second card nearby does not matter.
+ function findCards(d,w,h,depth=90,many=true){
+  const n=w*h,ch=[0,1,2].map(k=>{let a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=d[i*4+k];for(let r=0;r<2;r++){const b=new Float32Array(a);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;b[i]=(a[i]*4+(a[i-1]+a[i+1]+a[i-w]+a[i+w])*2+a[i-w-1]+a[i-w+1]+a[i+w-1]+a[i+w+1])/16}a=b}return a});
+  const mag=new Float32Array(n),gx=new Float32Array(n),gy=new Float32Array(n);
+  for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){const i=y*w+x;for(const a of ch){const p=(a[i+1]-a[i-1])/2+(a[i+1-w]-a[i-1-w]+a[i+1+w]-a[i-1+w])/4,q=(a[i+w]-a[i-w])/2+(a[i+w-1]-a[i-w-1]+a[i+w+1]-a[i-w+1])/4,m=Math.hypot(p,q);if(m>mag[i]){mag[i]=m;gx[i]=p;gy[i]=q}}}
+  const A=180,R=Math.ceil(Math.hypot(w,h))+2,W=2*R+1,votes=new Float32Array(A*W),cos=[],sin=[],bin=new Int16Array(n).fill(-1);for(let a=0;a<A;a++){cos.push(Math.cos(a*Math.PI/A));sin.push(Math.sin(a*Math.PI/A))}
+  for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){const i=y*w+x,m=mag[i];if(m<3)continue;const ux=gx[i]/m,uy=gy[i]/m,o=Math.round(ux)+Math.round(uy)*w;if(mag[i+o]>m||mag[i-o]>=m)continue;const t=((Math.round(Math.atan2(gy[i],gx[i])*A/Math.PI)%A)+A)%A;bin[i]=t;const v=0.35+0.65*Math.min(1,m/16);for(let j=-4;j<=4;j++){const a=(t+j+A)%A;votes[a*W+Math.round(x*cos[a]+y*sin[a])+R]+=v}}
+  const peaks=[],least=0.11*Math.min(w,h);for(let a=0;a<A;a++)for(let r=1;r<W-1;r++){const v=votes[a*W+r]+0.5*(votes[a*W+r-1]+votes[a*W+r+1]);if(v>least)peaks.push([v,a,r-R])}
+  peaks.sort((p,q)=>q[0]-p[0]);const lines=[],cx=w/2,cy=h/2;
+  for(const [v,a,r] of peaks){if(lines.length>=depth)break;const off=r-(cx*cos[a]+cy*sin[a]);if(lines.some(l=>{let da=Math.abs(l.a-a),o=off;if(da>90){da=180-da;o=-off}return da<=5&&Math.abs(l.off-o)<=3+da*0.6}))continue;lines.push({a,r,off})}
+  for(const l of lines){const c=cos[l.a],s=sin[l.a],sum=new Float32Array(W+1);for(let t=-R;t<=R;t++){let hit=0;const bx=l.r*c-t*s,by=l.r*s+t*c;for(let e=-2;e<=2&&!hit;e++){const x=Math.round(bx+e*c),y=Math.round(by+e*s);if(x<2||y<2||x>=w-2||y>=h-2)continue;const b=bin[y*w+x];if(b<0)continue;const q=Math.abs(b-l.a);if(Math.min(q,A-q)<=14)hit=1}sum[t+R+1]=sum[t+R]+hit}l.sum=sum}
+  const meet=(p,q)=>{const D=cos[p.a]*sin[q.a]-sin[p.a]*cos[q.a];return [(p.r*sin[q.a]-q.r*sin[p.a])/D,(q.r*cos[p.a]-p.r*cos[q.a])/D]};
+  const along=(l,p)=>Math.round(-p[0]*sin[l.a]+p[1]*cos[l.a])+R,cover=(l,a,b)=>{if(a>b)[a,b]=[b,a];a=Math.max(0,Math.min(W,a));b=Math.max(0,Math.min(W,b));return b>a?(l.sum[b]-l.sum[a])/(b-a):0};
+  const pairs=[];for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const p=lines[i],q=lines[j];let da=Math.abs(p.a-q.a),o=q.off,m=(p.a+q.a)/2;if(da>90){da=180-da;o=-o;m=(m+90)%180}if(da<=18&&Math.abs(p.off-o)>0.11*Math.min(w,h))pairs.push([p,q,m])}
+  // the card being photographed covers the middle of the picture; neighbours do not
+  const holds=q=>{let s=0;for(let i=0;i<4;i++){const v=cross(q[i],q[(i+1)%4],[cx,cy]);if(v&&s&&Math.sign(v)!==s)return false;s=Math.sign(v)||s}return true};
+  const all4=[];
+  for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){const [p,q,m]=pairs[i],[u,v,k]=pairs[j];let da=Math.abs(m-k);if(da<68||da>112)continue;
+   const quad=[meet(p,u),meet(u,q),meet(q,v),meet(v,p)];if(quad.some(c=>c[0]<-w*0.02||c[1]<-h*0.02||c[0]>w*1.02||c[1]>h*1.02))continue;
+   const size=area(quad)/n;if(size<0.03||size>0.97)continue;const len=quad.map((c,i)=>Math.hypot(c[0]-quad[(i+1)%4][0],c[1]-quad[(i+1)%4][1])),s1=(len[0]+len[2])/2,s2=(len[1]+len[3])/2,ratio=Math.max(s1,s2)/Math.min(s1,s2);if(ratio>2.4||Math.min(len[0],len[2])<0.6*Math.max(len[0],len[2])||Math.min(len[1],len[3])<0.6*Math.max(len[1],len[3]))continue;
+   const sides=[u,q,v,p];let low=1,all=0,over=0;for(let e=0;e<4;e++){const l=sides[e],a=along(l,quad[e]),b=along(l,quad[(e+1)%4]),dir=b>a?1:-1,c=cover(l,a+3*dir,b-3*dir);low=Math.min(low,c);all+=c/4;const x=Math.max(8,Math.round(Math.abs(b-a)*0.12));over+=(cover(l,a-4*dir,a-(4+x)*dir)+cover(l,b+4*dir,b+(4+x)*dir))/8}
+   if(low<0.42||all<0.66)continue;const mx=(quad[0][0]+quad[2][0]+quad[1][0]+quad[3][0])/4,my=(quad[0][1]+quad[2][1]+quad[1][1]+quad[3][1])/4;
+   const far0=1.2*Math.hypot(mx-cx,my-cy)/Math.hypot(w,h)+(holds(quad)?0:0.6),shape=ratio<1.4?(1.4-ratio)*0.9:ratio>1.9?(ratio-1.9)*0.6:0,score=all*0.9+low*0.5+Math.sqrt(size)*0.45-over*0.35-shape-far0;
+   all4.push({score,quad,shape,low,far0,long:Math.max(s1,s2),short:Math.min(s1,s2)})}
+  all4.sort((a,b)=>b.score-a.score);let top=all4.slice(0,80);
+  // desk showing right across the inside means the outline spans two cards
+  function split(c,inner,outer){const mid=list=>{const v=list.filter(Boolean);return v.length?[0,1,2].map(k=>v.map(p=>p[k]).sort((a,b)=>a-b)[v.length>>1]):null},desk=mid(outer),paper=mid(inner);if(!desk||!paper)return false;const limit=Math.min(40,Math.max(7,0.42*Math.hypot(desk[0]-paper[0],desk[1]-paper[1],desk[2]-paper[2])/1.73));
+   for(let axis=0;axis<2;axis++){const [a,b,e,f]=axis?[c[1],c[2],c[3],c[0]]:c;for(let s=0.14;s<0.87;s+=0.012){let same=0;for(let u=0.04;u<0.97;u+=0.04){const x=Math.round((a[0]*(1-u)+b[0]*u)*(1-s)+(f[0]*(1-u)+e[0]*u)*s),y=Math.round((a[1]*(1-u)+b[1]*u)*(1-s)+(f[1]*(1-u)+e[1]*u)*s),i=Math.min(h-1,Math.max(0,y))*w+Math.min(w-1,Math.max(0,x));if(Math.hypot(ch[0][i]-desk[0],ch[1][i]-desk[1],ch[2][i]-desk[2])/1.73<limit)same++}if(same>=21)return true}}return false}
+  function judge(t){if(t.c)return t;const c=order(t.quad),mx=c.reduce((s,p)=>s+p[0],0)/4,my=c.reduce((s,p)=>s+p[1],0)/4,inner=[],outer=[],deep=[];let even=0;
+   for(let e=0;e<4;e++){const a=c[e],b=c[(e+1)%4],L=Math.hypot(b[0]-a[0],b[1]-a[1]);let nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;if((mx-a[0])*nx+(my-a[1])*ny<0){nx=-nx;ny=-ny}for(const [list,dist] of [[inner,4],[outer,-5],[deep,13]]){const got=[[],[],[]];for(let s=0.08;s<0.93;s+=0.04){const x=Math.round(a[0]+(b[0]-a[0])*s+nx*dist),y=Math.round(a[1]+(b[1]-a[1])*s+ny*dist);if(x<0||y<0||x>=w||y>=h)continue;for(let k=0;k<3;k++)got[k].push(ch[k][y*w+x])}const mid=got[0].length?got.map(v=>[...v].sort((a,b)=>a-b)[v.length>>1]):null;if(mid&&list===inner)even+=got[0].filter((v,i)=>Math.hypot(v-mid[0],got[1][i]-mid[1],got[2][i]-mid[2])<26).length/got[0].length/4;list.push(mid)}}
+   const far=(p,q)=>p&&q?Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])/1.73:0;let spread=0,step=0,flat=0,weak=99;for(let i=0;i<4;i++){for(let j=i+1;j<4;j++)spread=Math.max(spread,far(inner[i],inner[j]));const lift=far(inner[i],outer[i]);step+=Math.min(30,lift)/120;if(outer[i])weak=Math.min(weak,lift);if(outer[i]&&lift<3.5)flat++}
+   // a rim of desk just inside every edge means these are the edges of the cards around it
+   const rim=inner.filter((v,i)=>far(v,deep[i])>9).length;
+   const score=t.score-Math.min(0.35,spread/255*0.8)+step*0.3-flat*0.26-(1-even)*0.7-(rim>2?0.5:0)-(split(c,inner,outer)?0.9:0);t.c=c;t.flat=flat;t.inner=inner;t.outer=outer;t.rim=rim;t.weak=weak;t.even=even;t.total=score;return t}
+  const pick=(list,value)=>{let best=null,most=1.05;for(const t of list){judge(t);const v=value(t);if(v>most){most=v;best=t}}return best};
+  // two cards side by side leave the middle of the picture empty, so fall back to the best card anywhere
+  let first=pick(top,t=>t.total);if(!first)first=pick(all4.slice().sort((a,b)=>b.score+b.far0-a.score-a.far0).slice(0,120),t=>t.flat||t.rim>2?0:t.total+t.far0-0.1);if(!first)return [];
+  first=settle(first,top);const cards=[first];
+  if(many){
+   // further cards in the same picture are about the same size as the first one and lie completely inside it
+   const L=(Math.hypot(first.c[0][0]-first.c[1][0],first.c[0][1]-first.c[1][1])+Math.hypot(first.c[2][0]-first.c[3][0],first.c[2][1]-first.c[3][1]))/2,M=(Math.hypot(first.c[1][0]-first.c[2][0],first.c[1][1]-first.c[2][1])+Math.hypot(first.c[3][0]-first.c[0][0],first.c[3][1]-first.c[0][1]))/2,long=Math.max(L,M),short=Math.min(L,M);
+   const pool=all4.filter(t=>t.long>long*0.7&&t.long<long*1.42&&t.short>short*0.66&&t.short<short*1.45&&t.quad.every(p=>p[0]>1&&p[1]>1&&p[0]<w-1&&p[1]<h-1)).sort((a,b)=>b.score+b.far0-a.score-a.far0).slice(0,700).map(judge).filter(t=>!t.flat&&t.rim<3&&t.total+t.far0>1.2).sort((a,b)=>b.total+b.far0-a.total-a.far0);
+   const inside=(q,x,y)=>{let s=0;for(let i=0;i<4;i++){const v=cross(q[i],q[(i+1)%4],[x,y]);if(v&&s&&Math.sign(v)!==s)return false;s=Math.sign(v)||s}return true},clash=(p,q)=>{let n=0;for(let i=1;i<8;i++)for(let j=1;j<8;j++){const u=i/8,v=j/8,x=(p[0][0]*(1-u)+p[1][0]*u)*(1-v)+(p[3][0]*(1-u)+p[2][0]*u)*v,y=(p[0][1]*(1-u)+p[1][1]*u)*(1-v)+(p[3][1]*(1-u)+p[2][1]*u)*v;if(inside(q,x,y))n++}return n>2};
+   for(const t of pool){if(cards.length>=12)break;if(cards.some(k=>clash(t.c,k.c)||clash(k.c,t.c)))continue;const s=settle(t,pool);if(cards.some(k=>clash(s.c,k.c)))continue;cards.push(s)}
+  }
+  const rest=cards.slice(1).sort((a,b)=>{const y=p=>p.c.reduce((n,q)=>n+q[1],0)/4,x=p=>p.c.reduce((n,q)=>n+q[0],0)/4,row=Math.max(12,h*0.06);return Math.abs(y(a)-y(b))>row?y(a)-y(b):x(a)-x(b)});
+  return [cards[0],...rest].map(t=>({q:refine(t.c),score:t.total+t.far0,ink:ink(t.c),...plain(t.c),weak:t.weak,even:t.even}));
+  // share of the inside that is printed: text, a logo, lines
+  function ink(c){let n=0,hit=0;for(let u=0.1;u<0.91;u+=0.01)for(let v=0.12;v<0.89;v+=0.015){const x=Math.round((c[0][0]*(1-u)+c[1][0]*u)*(1-v)+(c[3][0]*(1-u)+c[2][0]*u)*v),y=Math.round((c[0][1]*(1-u)+c[1][1]*u)*(1-v)+(c[3][1]*(1-u)+c[2][1]*u)*v);if(x<0||y<0||x>=w||y>=h)continue;n++;if(mag[y*w+x]>6)hit++}return n?hit/n:0}
+  // blank: share of the inside that is empty paper; same: on how many sides the desk further out has the colour of the inside
+  function plain(c){const at=(u,v)=>[(c[0][0]*(1-u)+c[1][0]*u)*(1-v)+(c[3][0]*(1-u)+c[2][0]*u)*v,(c[0][1]*(1-u)+c[1][1]*u)*(1-v)+(c[3][1]*(1-u)+c[2][1]*u)*v],mid=list=>{const m=[0,1,2].map(()=>[]);for(const [u,v] of list){const p=at(u,v),x=Math.round(p[0]),y=Math.round(p[1]);if(x<0||y<0||x>=w||y>=h)continue;for(let k=0;k<3;k++)m[k].push(ch[k][y*w+x])}return m[0].length<8?null:m.map(v=>v.sort((a,b)=>a-b)[v.length>>1])};
+   let cells=0,empty=0;for(let i=0;i<12;i++)for(let j=0;j<8;j++){let busy=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++){const p=at(0.05+(i+a/6)*0.075,0.07+(j+b/6)*0.1075),x=Math.round(p[0]),y=Math.round(p[1]);if(x>=0&&y>=0&&x<w&&y<h&&mag[y*w+x]>4)busy++}cells++;if(busy<3)empty++}
+   const all=[];for(let u=0.06;u<0.95;u+=0.04)for(let v=0.08;v<0.95;v+=0.06)all.push([u,v]);const base=mid(all);let same=0;
+   for(const f of [s=>[s,-0.09],s=>[s,1.09],s=>[-0.06,s],s=>[1.06,s]]){const l=[];for(let s=0.06;s<0.95;s+=0.03)l.push(f(s));const m=mid(l);if(m&&base&&Math.hypot(m[0]-base[0],m[1]-base[1],m[2]-base[2])/1.73<8)same++}return {blank:empty/cells,same}}
+  function settle(best,top){
+  // if a smaller card fits inside with only desk between (the same colour on other sides too), the bigger outline belonged to a neighbour
+  if(best){const b=best.c,diag=Math.hypot(b[0][0]-b[2][0],b[0][1]-b[2][1]),size=area(b),gap=(p,q)=>p&&q?Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])/1.73:99;let less=null;
+   for(const t of top){const part=area(t.c)/size;if(t===best||t.flat||t.shape>0.05||t.low<0.5||part<0.5||part>0.975||t.total<best.total-0.6)continue;
+    const inside=t.c.every(p=>{for(let i=0;i<4;i++){const a=b[i],q=b[(i+1)%4],v=cross(a,q,p)/Math.hypot(q[0]-a[0],q[1]-a[1]);if(v<-diag*0.015)return false}return true});if(!inside)continue;
+    let moved=0,desk=true;for(let i=0;i<4&&desk;i++){const a=b[i],q=b[(i+1)%4],L=Math.hypot(q[0]-a[0],q[1]-a[1]),m=[(t.c[i][0]+t.c[(i+1)%4][0])/2,(t.c[i][1]+t.c[(i+1)%4][1])/2];if(Math.abs(cross(a,q,m))/L<diag*0.015)continue;moved++;desk=gap(t.outer[i],t.inner[i])>7&&[0,1,2,3].some(j=>j!==i&&gap(t.outer[i],t.outer[j])<9)}
+    if(moved&&desk&&(!less||t.total>less.total))less=t}
+   if(less)best=less}
+  // a coloured band on the card looks like a second edge: grow the card when its two long sides simply run on to a further parallel edge
+  for(let round=0;best&&round<2;round++){const b=best.c,diag=Math.hypot(b[0][0]-b[2][0],b[0][1]-b[2][1]),size=area(b);let more=null;
+   for(const t of top){if(t===best||t.shape>0.02||t.flat||t.low<0.5||t.score<best.score-0.3)continue;const grow=area(t.c)/size;if(grow<1.04||grow>1.75)continue;
+    const moved=t.c.map((p,i)=>Math.hypot(p[0]-b[i][0],p[1]-b[i][1])/diag),still=moved.filter(v=>v<0.025).length;if(still!==2)continue;
+    const i=moved.findIndex((v,k)=>v>=0.025&&moved[(k+1)%4]>=0.025);if(i<0)continue;const j=(i+1)%4,off=(p,a,q)=>Math.abs(cross(a,q,p))/Math.hypot(q[0]-a[0],q[1]-a[1])/diag;
+    if(off(t.c[i],b[i],b[(i+3)%4])>0.02||off(t.c[j],b[j],b[(j+1)%4])>0.02)continue;if(!band(t.c,b,i,j))continue;if(!more||t.score>more.score)more=t}
+   if(!more)break;best=more}
+  return best}
+  // the added strip counts as card only if it is one even colour that clearly differs from what lies beyond all three of its outer edges
+  function band(c,b,i,j){const at=(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=w||y>=h?null:ch.map(a=>a[y*w+x])},mid=v=>{v=v.filter(Boolean);return v.length?[0,1,2].map(k=>v.map(p=>p[k]).sort((a,b)=>a-b)[v.length>>1]):null},gap=(p,q)=>p&&q?Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])/1.73:0;
+   const A=c[i],B=c[j],C=b[j],D=b[i],P=(u,v)=>[A[0]*(1-u)*(1-v)+B[0]*u*(1-v)+C[0]*u*v+D[0]*(1-u)*v,A[1]*(1-u)*(1-v)+B[1]*u*(1-v)+C[1]*u*v+D[1]*(1-u)*v],wide=Math.hypot(A[0]-B[0],A[1]-B[1]),tall=(Math.hypot(A[0]-D[0],A[1]-D[1])+Math.hypot(B[0]-C[0],B[1]-C[1]))/2;if(tall<8)return false;
+   const m=4/wide,n=Math.min(0.4,4/tall),inside=[];for(let u=0.06;u<0.95;u+=0.04)for(const v of [0.3,0.5,0.7])inside.push(at(...P(u,v)));const base=mid(inside);if(!base||inside.filter(p=>p&&gap(p,base)<14).length<inside.length*0.72)return false;
+   const edge=f=>{const out=[];for(let s=0.12;s<0.9;s+=0.04)out.push(at(...P(...f(s))));return out.filter(p=>p&&gap(p,base)>9).length/Math.max(1,out.filter(Boolean).length)};
+   return edge(s=>[s,-n])>0.7&&edge(s=>[-m,s])>0.7&&edge(s=>[1+m,s])>0.7}
+  // slide each side onto the edge points it covers
+  function refine(c){const fit=[];for(let e=0;e<4;e++){const a=c[e],b=c[(e+1)%4],L=Math.hypot(b[0]-a[0],b[1]-a[1]),tx=(b[0]-a[0])/L,ty=(b[1]-a[1])/L;let N=0,S=0,T=0,ST=0,TT=0;for(let s=L*0.04;s<L*0.96;s++){let hit=null,power=0;for(let o=-3;o<=3;o++){const x=Math.round(a[0]+tx*s-ty*o),y=Math.round(a[1]+ty*s+tx*o);if(x<2||y<2||x>=w-2||y>=h-2||bin[y*w+x]<0)continue;if(Math.abs(gx[y*w+x]*tx+gy[y*w+x]*ty)>0.4*mag[y*w+x])continue;if(mag[y*w+x]>power){power=mag[y*w+x];hit=(x-a[0])*-ty+(y-a[1])*tx}}if(hit===null)continue;N++;S+=hit;T+=s;ST+=s*hit;TT+=s*s}
+    const D=N*TT-T*T,k=N>8&&D?(N*ST-S*T)/D:0,m=N>8?(S-k*T)/N:0;fit.push([a[0]-ty*m,a[1]+tx*m,tx-ty*k,ty+tx*k])}
+   return c.map((p,i)=>{const a=fit[(i+3)%4],b=fit[i],D=a[2]*b[3]-a[3]*b[2];if(Math.abs(D)<0.2)return p;const t=((b[0]-a[0])*b[3]-(b[1]-a[1])*b[2])/D;return [a[0]+a[2]*t,a[1]+a[3]*t]})}
  }
- function outline(dist,w,h,limit){
-  const seen=new Uint8Array(w*h),stack=new Int32Array(w*h);let found=null,size=0;
-  for(let s=0;s<w*h;s++){if(seen[s]||dist[s]<=limit)continue;let top=0,n=0;stack[top++]=s;seen[s]=1;const rows=new Map();while(top){const i=stack[--top],x=i%w,y=(i-x)/w;n++;const r=rows.get(y);if(!r)rows.set(y,[x,x]);else{if(x<r[0])r[0]=x;if(x>r[1])r[1]=x}for(const j of [x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1])if(j>=0&&!seen[j]&&dist[j]>limit){seen[j]=1;stack[top++]=j}}if(n>size){size=n;found=rows}}
-  if(!found)return null;const points=[];let filled=0;for(const [y,[a,b]] of found){points.push([a,y],[b+1,y],[a,y+1],[b+1,y+1]);filled+=b-a+1}
-  const quad=largestQuad(hull(points));if(!quad)return null;const q=area(quad);
-  if(q<w*h*0.08||q>w*h*0.97||filled/q<0.85||filled/q>1.15)return null;
-  return quad
+ const shrink=(image,box,side)=>{const k=side/Math.max(box.w,box.h),w=Math.max(8,Math.round(box.w*k)),h=Math.max(8,Math.round(box.h*k)),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(image,box.x,box.y,box.w,box.h,0,0,w,h);return {d:g.getImageData(0,0,w,h).data,w,h,back:q=>q.map(p=>[p[0]/k+box.x,p[1]/k+box.y])}};
+ const sides=q=>{const l=q.map((p,i)=>Math.hypot(p[0]-q[(i+1)%4][0],p[1]-q[(i+1)%4][1])),a=(l[0]+l[2])/2,b=(l[1]+l[3])/2;return {long:Math.max(a,b),short:Math.min(a,b)}};
+ const within=(q,x,y)=>{let s=0;for(let i=0;i<4;i++){const v=cross(q[i],q[(i+1)%4],[x,y]);if(v&&s&&Math.sign(v)!==s)return false;s=Math.sign(v)||s}return true};
+ // share of p that lies inside q
+ const overlap=(p,q)=>{let n=0;for(let i=1;i<10;i++)for(let j=1;j<10;j++){const u=i/10,v=j/10;if(within(q,(p[0][0]*(1-u)+p[1][0]*u)*(1-v)+(p[3][0]*(1-u)+p[2][0]*u)*v,(p[0][1]*(1-u)+p[1][1]*u)*(1-v)+(p[3][1]*(1-u)+p[2][1]*u)*v))n++}return n/81};
+ // measure each card again in a close-up of its own, so the background hardly matters and the corners are exact
+ function again(image,quad){
+  const xs=quad.map(p=>p[0]),ys=quad.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),m=0.13*Math.max(x1-x0,y1-y0),x=Math.max(0,x0-m),y=Math.max(0,y0-m),box={x,y,w:Math.min(image.width,x1+m)-x,h:Math.min(image.height,y1+m)-y},s=shrink(image,box,360),f=findCards(s.d,s.w,s.h,90,false)[0];
+  if(!f)return null;const q=s.back(f.q),same=Math.min(overlap(q,quad),overlap(quad,q));if(same<=0.72)return null;
+  // a close-up that disagrees has caught a printed frame or stripe, so the first outline stands
+  const near=q.every((p,i)=>Math.hypot(p[0]-quad[i][0],p[1]-quad[i][1])<0.035*Math.hypot(quad[0][0]-quad[2][0],quad[0][1]-quad[2][1]));return {...f,q:near||area(quad)<image.width*image.height*0.2?q:quad}
+ }
+ const clip=(q,image)=>q.map(p=>[Math.min(image.width,Math.max(0,p[0])),Math.min(image.height,Math.max(0,p[1]))]);
+ // a card stands out from the desk on all sides and has both print and empty paper; desk grain, notes and phones do not
+ const isCard=f=>f.score>=1.2&&f.ink>=0.02&&f.weak>=6&&f.blank>=0.2&&!(f.ink>0.27&&f.blank<0.45)&&f.same<2&&f.even>=0.8;
+ function detect(image){const s=shrink(image,{x:0,y:0,w:image.width,h:image.height},360),f=findCards(s.d,s.w,s.h,90,false)[0];if(!f)return null;const q=s.back(f.q);return clip(again(image,q)?.q??q,image)}
+ // every whole card in the picture; other rectangles are dropped by shape, size and lack of print
+ function detectAll(image){
+  const W=image.width,H=image.height,size=W*H,found=[],scan=(x,y,w,h,side,depth)=>{const s=shrink(image,{x:x*W,y:y*H,w:w*W,h:h*H},side);for(const f of findCards(s.d,s.w,s.h,depth))found.push(s.back(f.q))};
+  scan(0,0,1,1,400,120);const main=detect(image);if(main&&area(main)>size*0.36)return [main];
+  const tall=H>=W;for(let i=0;i<4;i++)tall?scan(0,i*0.19,1,0.43,360,90):scan(i*0.19,0,0.43,1,360,90);for(const [x,y] of [[0,0],[0.42,0],[0,0.21],[0.42,0.21],[0,0.42],[0.42,0.42]])scan(x,y,0.58,0.58,360,90);
+  if(main)found.unshift(main);const seen=[],cards=[];
+  for(const q of found){if(seen.some(s=>overlap(q,s)>0.85&&overlap(s,q)>0.85))continue;seen.push(q);if(seen.length>40)break;const a=again(image,q);if(!a)continue;const l=sides(a.q),ratio=l.long/l.short;if(!isCard(a)||ratio<1.45||ratio>1.95||a.q.some(p=>p[0]<2||p[1]<2||p[0]>W-2||p[1]>H-2))continue;cards.push({...a,...l})}
+  cards.sort((a,b)=>b.score-a.score);const keep=[];for(const c of cards)if(!keep.some(k=>overlap(c.q,k.q)>0.12||overlap(k.q,c.q)>0.12))keep.push(c);
+  if(!keep.length){const a=main&&again(image,main);return a&&a.weak>=6&&a.same<2&&a.even>0.7&&within(main,W/2,H/2)?[main]:[]}
+  // cards lying together look about the same size; go by the size most of them share
+  let best=[];for(const c of keep){const same=keep.filter(k=>k.long/c.long>0.76&&k.long/c.long<1.32&&k.short/c.short>0.72&&k.short/c.short<1.38);if(same.length>best.length)best=same}
+  const mid=c=>[c.q.reduce((n,p)=>n+p[0],0)/4,c.q.reduce((n,p)=>n+p[1],0)/4],row=best.reduce((n,c)=>n+c.short,0)/best.length*0.5;
+  return best.slice(0,12).sort((a,b)=>{const [ax,ay]=mid(a),[bx,by]=mid(b);return Math.abs(ay-by)>row?ay-by:ax-bx}).map(c=>clip(c.q,image))
  }
  function draw(){
   if(!adjust){const room=view.parentElement.clientWidth||320,k=Math.min(room/result.width,innerHeight*0.46/result.height),ratio=Math.min(2,devicePixelRatio||1);view.style.width=result.width*k+"px";view.style.height=result.height*k+"px";view.width=Math.round(result.width*k*ratio);view.height=Math.round(result.height*k*ratio);ctx.drawImage(result,0,0,view.width,view.height);return}
@@ -559,25 +655,79 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
   if(!pending)return;pending=false;
   const url=straighten().toDataURL("image/jpeg",0.9),bytes=Uint8Array.from(atob(url.split(",")[1]),c=>c.charCodeAt(0)),dt=new DataTransfer();dt.items.add(new File([bytes],side+".jpg",{type:"image/jpeg"}));$(side).files=dt.files;$(side+"Preview").src=url;$(side+"Preview").hidden=false
  }
- showShot=async function(which,src){
-  const image=await loadImage(src),k=Math.min(1,2400/Math.max(image.width,image.height));side=which;shotSide=which;
-  source=document.createElement("canvas");source.width=Math.round(image.width*k);source.height=Math.round(image.height*k);source.getContext("2d",{willReadFrequently:true}).drawImage(image,0,0,source.width,source.height);
-  let found=null;try{found=detect(source)}catch{}
-  corners=found??full(source.width,source.height);pending=true;
-  if(found){const cx=found.reduce((n,p)=>n+p[0],0)/4,cy=found.reduce((n,p)=>n+p[1],0)/4;corners=found.map(p=>[p[0]+(cx-p[0])*0.008,p[1]+(cy-p[1])*0.008])}
-  $("shotTitle").textContent="この写真でいいですか（"+(side==="front"?"表面":"裏面")+"）";$("shotHint").textContent=found?"名刺を切り抜きました。ずれていたら写真をタップすると直せます。":"名刺の枠を見つけられませんでした。角の丸を名刺の四隅に合わせてください。";$("shotBack").hidden=side!=="front";
-  result=straighten();adjust=!found;const sharp=result.sharp;$("shotHint").dataset.sharp=sharp.toFixed(3);$("shotWarn").hidden=sharp>=0.3;
-  if(!$("shotDialog").open)$("shotDialog").showModal();draw()
+ // Several cards in one picture are confirmed one at a time; every card is saved by its own tap.
+ let batch=null;
+ const several=()=>side==="front"&&!batch&&["name","org","role","dept","nameOther","mobilePhone","officePhone","email","place","memo"].every(k=>!$(k).value);
+ showShot=async function(which,src,spare=null,sure=false){
+  const image=typeof src==="string"?await loadImage(src):src,k=Math.min(1,3600/Math.max(image.width,image.height));side=which;shotSide=which;
+  const sheet=document.createElement("canvas");sheet.width=Math.round(image.width*k);sheet.height=Math.round(image.height*k);sheet.getContext("2d",{willReadFrequently:true}).drawImage(image,0,0,sheet.width,sheet.height);
+  const z=Math.min(1,1800/Math.max(sheet.width,sheet.height)),small=document.createElement("canvas");small.width=Math.round(sheet.width*z);small.height=Math.round(sheet.height*z);{const g=small.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(sheet,0,0,small.width,small.height)}
+  let list=[];try{list=several()?detectAll(small):[detect(small)].filter(Boolean)}catch{}
+  list=list.map(q=>q.map(p=>[p[0]/z,p[1]/z]));if(!list.length&&sure)list=[spare];
+  if(list.length>1){batch={list:list.map(quad=>({sheet,quad})),i:0};present();return}
+  const item={sheet,quad:list[0]??null,spare};if(batch&&which==="front")batch.list[batch.i]=item;show(item)
  };
+ function present(){side="front";shotSide="front";show(batch.list[batch.i])}
+ function advance(){batch.i++;if(batch.i<batch.list.length){openEdit();present();return}batch=null;$("shotDialog").close();$("editDialog").close()}
+ function show({sheet,quad,spare}){
+  source=sheet;corners=quad??spare??full(source.width,source.height);pending=true;drag=-1;
+  if(quad){const cx=quad.reduce((n,p)=>n+p[0],0)/4,cy=quad.reduce((n,p)=>n+p[1],0)/4;corners=quad.map(p=>[p[0]+(cx-p[0])*0.008,p[1]+(cy-p[1])*0.008])}else corners=corners.map(p=>[...p]);
+  const front=side==="front",last=batch&&batch.i===batch.list.length-1;
+  $("shotTitle").textContent=batch?(front?"この名刺を登録しますか":"この裏面でいいですか")+"（"+(batch.i+1)+"／"+batch.list.length+"枚）":"この写真でいいですか（"+(front?"表面":"裏面")+"）";
+  $("shotHint").textContent=quad?"名刺を切り抜きました。ずれていたら写真をタップすると直せます。":"名刺の枠を見つけられませんでした。角の丸を名刺の四隅に合わせてください。";
+  $("shotBack").hidden=!front;$("shotSkip").hidden=!batch||!front;$("shotNext").hidden=!!batch;$("shotDone").textContent=!batch?"撮り終わり（保存）":last?"登録する":"登録して次の名刺へ";
+  result=straighten();adjust=!quad;const sharp=result.sharp;$("shotHint").dataset.sharp=sharp.toFixed(3);$("shotWarn").hidden=sharp>=0.3;
+  if(!$("shotDialog").open)$("shotDialog").showModal();draw()
+ }
  const at=e=>{const r=view.getBoundingClientRect();return [(e.clientX-r.left)/r.width*source.width,(e.clientY-r.top)/r.height*source.height]};
  view.addEventListener("pointerdown",e=>{if(!adjust){adjust=true;$("shotHint").textContent="角の丸を名刺の四隅に合わせてください。";draw();e.preventDefault();return}const p=at(e);drag=0;for(let i=1;i<4;i++)if(Math.hypot(corners[i][0]-p[0],corners[i][1]-p[1])<Math.hypot(corners[drag][0]-p[0],corners[drag][1]-p[1]))drag=i;try{view.setPointerCapture(e.pointerId)}catch{}e.preventDefault()});
  view.addEventListener("pointermove",e=>{if(drag<0)return;const p=at(e);corners[drag]=[Math.min(source.width,Math.max(0,p[0])),Math.min(source.height,Math.max(0,p[1]))];draw()});
  for(const type of ["pointerup","pointercancel"])view.addEventListener(type,()=>{drag=-1});
+ // Own camera screen: one tap takes the picture, without the phone's extra "use this photo" step, and the card outline is shown live.
+ const cam=$("camDialog"),video=$("camVideo"),over=$("camOver"),octx=over.getContext("2d"),probe=document.createElement("canvas");let stream=null,timer=0,idle=0,seen=null,taken=false,fromList=false,lens="",turn=0;
+ function release(){clearTimeout(idle);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null}
+ const ask=extra=>navigator.mediaDevices.getUserMedia({audio:false,video:{...extra,width:{ideal:3840},height:{ideal:2160}}});
+ async function openLens(){
+  if(lens)try{return await ask({deviceId:{exact:lens}})}catch{lens=""}
+  const first=await ask({facingMode:{ideal:"environment"}});
+  // on recent iPhones the combined rear camera switches to its close-up lens by itself, which a small card needs
+  try{const best=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind==="videoinput"&&/triple|dual wide|トリプル|デュアル広角/i.test(d.label));if(best?.deviceId&&best.deviceId!==first.getVideoTracks()[0].getSettings().deviceId){first.getTracks().forEach(t=>t.stop());try{const s=await ask({deviceId:{exact:best.deviceId}});lens=best.deviceId;return s}catch{return await ask({facingMode:{ideal:"environment"}})}}}catch{}
+  return first
+ }
+ // the part of the video that is visible on screen, in video pixels
+ function visible(){const vw=video.videoWidth,vh=video.videoHeight,W=video.clientWidth,H=video.clientHeight,k=Math.max(W/vw,H/vh);return {x:(vw-W/k)/2,y:(vh-H/k)/2,w:W/k,h:H/k,k}}
+ function guide(W,H){const w=Math.min(W*0.88,H*0.6*1.65),h=w/1.65;return [[(W-w)/2,(H-h)/2],[(W+w)/2,(H-h)/2],[(W+w)/2,(H+h)/2],[(W-w)/2,(H+h)/2]]}
+ function look(){
+  if(!cam.open)return;
+  if(video.videoWidth&&video.clientWidth){const v=visible(),k=300/Math.max(v.w,v.h),w=Math.round(v.w*k),h=Math.round(v.h*k);if(probe.width!==w||probe.height!==h){probe.width=w;probe.height=h}const g=probe.getContext("2d",{willReadFrequently:true});g.drawImage(video,v.x,v.y,v.w,v.h,0,0,w,h);let list=[];try{list=findCards(g.getImageData(0,0,w,h).data,w,h,70,several()).filter((f,i,all)=>all.length>1?isCard(f):f.weak>=4&&f.same<3&&f.ink>=0.012)}catch{}seen=list.length?list.map(f=>f.q.map(p=>[p[0]/w,p[1]/h])):null;paint()}
+  timer=setTimeout(look,160)
+ }
+ function paint(){const W=video.clientWidth,H=video.clientHeight,r=Math.min(2,devicePixelRatio||1);over.width=W*r;over.height=H*r;octx.setTransform(r,0,0,r,0,0);octx.lineWidth=seen?4:2;octx.strokeStyle=seen?"#4d7cff":"#fffc";octx.setLineDash(seen?[]:[10,8]);octx.fillStyle="#4d7cff33";for(const q of seen?seen.map(q=>q.map(p=>[p[0]*W,p[1]*H])):[guide(W,H)]){octx.beginPath();q.forEach((p,i)=>octx[i?"lineTo":"moveTo"](...p));octx.closePath();if(seen)octx.fill();octx.stroke()}
+  $("camHint").textContent=seen?.length>1?"名刺が"+seen.length+"枚見えています。まとめて撮れます。":seen?"名刺を見つけました。撮ってください。":batch?(side==="front"?"この名刺だけを撮ってください。":"この名刺の裏面を撮ってください。"):side==="front"?"名刺を写してください。何枚か並べても撮れます。":"裏面を枠に合わせてください。"}
+ function usePhone(which){const input=$(which);input.setAttribute("capture","environment");input.click()}
+ takeShot=async function(which,list=false){
+  side=which;shotSide=which;fromList=list;
+  if(!navigator.mediaDevices?.getUserMedia){usePhone(which);return}
+  clearTimeout(idle);const mine=++turn;taken=false;seen=null;$("camFail").hidden=true;$("camPhone").hidden=true;$("camShoot").disabled=true;$("camHint").textContent="カメラを準備しています…";octx.clearRect(0,0,over.width,over.height);if(!cam.open)cam.showModal();
+  try{
+   if(!stream||stream.getVideoTracks()[0]?.readyState!=="live"){release();const got=await openLens();if(mine!==turn||!cam.open){got.getTracks().forEach(t=>t.stop());return}stream=got}
+   video.srcObject=stream;await video.play();if(mine!==turn||!cam.open)return;$("camShoot").disabled=false;clearTimeout(timer);look()
+  }catch(error){if(mine!==turn||!cam.open)return;release();$("camHint").textContent="";$("camFail").textContent=error.name==="NotAllowedError"?"カメラの使用が許可されていません。端末の設定でBizCard（またはブラウザ）のカメラを許可するか、下のボタンで撮ってください。":"この端末ではカメラ画面を開けませんでした。下のボタンで撮ってください。";$("camFail").hidden=false;$("camPhone").hidden=false}
+ };
+ $("camShoot").onclick=()=>{
+  if(!video.videoWidth)return;const v=visible(),k=Math.min(1,3600/Math.max(v.w,v.h)),shot=document.createElement("canvas");shot.width=Math.round(v.w*k);shot.height=Math.round(v.h*k);shot.getContext("2d",{willReadFrequently:true}).drawImage(video,v.x,v.y,v.w,v.h,0,0,shot.width,shot.height);
+  const spare=(seen?.[0]??guide(1000,1000*v.h/v.w).map(p=>[p[0]/1000,p[1]/(1000*v.h/v.w)])).map(p=>[p[0]*shot.width,p[1]*shot.height]),sure=!!seen;taken=true;cam.close();showShot(side,shot,spare,sure)
+ };
+ $("camClose").onclick=()=>cam.close();$("camPhone").onclick=()=>{taken=true;cam.close();usePhone(side)};
+ cam.addEventListener("close",()=>{if(cam.open)return;turn++;clearTimeout(timer);if(taken){idle=setTimeout(release,60000);return}release();if(batch){if(!$("shotDialog").open)present();return}if(fromList&&$("editDialog").open&&!$("front").files.length)$("editDialog").close()});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){if(cam.open){taken=false;cam.close()}else release()}});
  $("shotRetake").onclick=()=>takeShot(side);
  $("shotBack").onclick=()=>{commit();$("shotDialog").close();takeShot("back")};
- $("shotDone").onclick=()=>{commit();finishCapture(false)};
+ $("shotDone").onclick=()=>{commit();finishCapture(false,batch?advance:null)};
+ $("shotSkip").onclick=()=>{pending=false;advance()};
  $("shotNext").onclick=()=>{commit();finishCapture(true)};
- $("shotDialog").addEventListener("close",()=>{if($("editDialog").open&&!$("shotDialog").dataset.cancel)commit();else pending=false;delete $("shotDialog").dataset.cancel});
+ $("shotDialog").addEventListener("close",()=>{if($("editDialog").open&&!$("shotDialog").dataset.cancel)commit();else{pending=false;if(batch){const rest=batch.list.length-batch.i;batch=null;tell("残りの"+rest+"枚は登録していません。")}}delete $("shotDialog").dataset.cancel});
+ for(const which of ["front","back"])$(which).addEventListener("cancel",()=>{if(batch&&!$("shotDialog").open)present()});
 })();
 </script>
 <script>
@@ -776,7 +926,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
 "use strict";
 // Swipe right: back to the list. Swipe down: put away the screen on top. Buttons keep working.
 (()=>{
- const topDialog=()=>["shotDialog","editDialog","backupDialog"].map($).find(d=>d.open);
+ const topDialog=()=>["camDialog","shotDialog","editDialog","backupDialog"].map($).find(d=>d.open);
  let start=null;
  function minimize(){const d=$("editDialog"),name=$("name").value.trim();$("draftName").textContent=($("editTitle").textContent)+(name?"："+name:"")+"（上へ払うと戻ります）";d.close();$("draftBar").hidden=false}
  $("draftBar").onclick=restoreDraft;
@@ -792,7 +942,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  // Android back button and browser back close the screen on top instead of leaving the app.
  let held=false;
  function hold(){if(!held&&(topDialog()||document.body.classList.contains("viewing"))){history.pushState({card:true},"");held=true}}
- const watch=new MutationObserver(hold);watch.observe(document.body,{attributes:true,attributeFilter:["class"]});for(const id of ["shotDialog","editDialog","backupDialog"])watch.observe($(id),{attributes:true,attributeFilter:["open"]});
+ const watch=new MutationObserver(hold);watch.observe(document.body,{attributes:true,attributeFilter:["class"]});for(const id of ["camDialog","shotDialog","editDialog","backupDialog"])watch.observe($(id),{attributes:true,attributeFilter:["open"]});
  addEventListener("popstate",()=>{held=false;closeTop();setTimeout(hold,0)});
 })();
 </script>
