@@ -83,6 +83,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:
 #toTop{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:6;width:46px;height:46px;padding:0;border-radius:50%;background:white;color:var(--ruri);font-size:22px;box-shadow:0 4px 14px #1c203040}#toTop[hidden]{display:none}
 #detail .images{margin:12px 0;gap:8px}#detail .image{min-height:0}#detail .image span{padding:2px}
 @media(max-width:760px){body.viewing .header{padding:0}body.viewing .brand,body.viewing .header .sub{display:none}body.viewing header{border-radius:0;min-height:env(safe-area-inset-top)}body.viewing .shell{padding:8px 8px 16px}body.viewing #detail{padding:12px}#detail .back{margin-bottom:8px}}
+#detail .image img{cursor:zoom-in}#viewDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden!important;animation:none;touch-action:none;user-select:none;-webkit-user-select:none}#viewImage{position:absolute;left:50%;top:50%;max-width:none;-webkit-touch-callout:none;pointer-events:none}#viewBar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between}#viewBar button{background:#ffffffe6;color:#111}
 #camDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden;animation:none}
 #camVideo,#camOver{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#camOver{pointer-events:none}#camHint{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}#camFail{position:absolute;left:24px;right:24px;top:35%;color:#fff;text-align:center;line-height:1.7}
 #camBar{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;gap:12px}#camClose{justify-self:start;background:#0008;color:#fff}#camPhone{justify-self:end;background:#fff;color:#111}#camShoot{width:74px;height:74px;min-height:0;padding:0;border-radius:50%;background:#fff;border:5px solid #ffffff80;background-clip:padding-box}#camShoot:disabled{opacity:.35}
@@ -111,8 +112,9 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-w
 <label>メモ<textarea id="memo" maxlength="9000"></textarea></label>
 <div id="editPhotos" class="fields" hidden></div><label id="reasonWrap" hidden>変更した理由<input id="reason" maxlength="500" autocomplete="off"></label>
 <p id="editError" class="muted" role="alert"></p><button id="save" class="primary" type="submit">保存</button></form></dialog>
+<dialog id="viewDialog" aria-label="名刺の写真"><img id="viewImage" alt="" draggable="false"><div id="viewBar"><button type="button" id="viewClose">閉じる</button><button type="button" id="viewSide" hidden></button></div></dialog>
 <dialog id="camDialog" aria-label="名刺を撮る"><video id="camVideo" playsinline muted></video><canvas id="camOver" aria-hidden="true"></canvas><p id="camHint" role="status"></p><p id="camFail" role="alert" hidden></p><div id="camBar"><button type="button" id="camClose">やめる</button><button type="button" id="camShoot" aria-label="撮る"></button><button type="button" id="camPhone" hidden>端末のカメラで撮る</button></div></dialog>
-<dialog id="shotDialog" aria-labelledby="shotTitle"><div class="form"><h2 id="shotTitle">表面の確認</h2><div class="stage"><canvas id="shotCanvas" aria-label="名刺の切り抜き範囲"></canvas></div><p id="shotHint" class="muted"></p><p id="shotWarn" role="alert" hidden>文字がぼやけています。撮り直すと読みやすくなります。</p><button type="button" id="shotRetake">撮り直す</button><button type="button" id="shotBack">裏面も撮る</button><button type="button" id="shotSkip" hidden>この名刺は登録しない</button><button type="button" id="shotDone" class="primary">撮り終わり（保存）</button><button type="button" id="shotNext" class="primary">保存して次の名刺へ</button></div></dialog>
+<dialog id="shotDialog" aria-labelledby="shotTitle"><div class="form"><h2 id="shotTitle">表面の確認</h2><div class="stage"><canvas id="shotCanvas" aria-label="名刺の切り抜き範囲"></canvas></div><p id="shotHint" class="muted"></p><p id="shotSize" class="muted"></p><p id="shotWarn" role="alert" hidden>文字がぼやけています。撮り直すと読みやすくなります。</p><button type="button" id="shotRetake">撮り直す</button><button type="button" id="shotBack">裏面も撮る</button><button type="button" id="shotSkip" hidden>この名刺は登録しない</button><button type="button" id="shotDone" class="primary">撮り終わり（保存）</button><button type="button" id="shotNext" class="primary">保存して次の名刺へ</button></div></dialog>
 <dialog id="googleDialog" aria-labelledby="googleTitle"><div class="form"><h2 id="googleTitle">Googleコンタクトとの接続</h2><p id="googleWhy"></p><button type="button" id="googleAllow" class="primary">接続を許可する</button><button type="button" id="googleLater">あとで</button></div></dialog>
 <dialog id="backupDialog" aria-labelledby="backupTitle"><div class="line"><h2 id="backupTitle">バックアップ・復元</h2><button id="backupClose">閉じる</button></div>
 <div class="form"><label>バックアップ用パスフレーズ<input id="pass" type="password" autocomplete="new-password"></label><p class="muted">12文字以上のパスフレーズ、生成した復旧鍵、または紙の復旧コードを入力。端末には保存しません。</p>
@@ -342,7 +344,7 @@ async function mutate(fn){const result=await transaction(fn);state=result.state;
 function layoutDetail(c){
  const root=$("detail");root.replaceChildren();if(c){const back=elem("button","← 一覧に戻る","back");back.onclick=()=>{selected=null;render();scrollTo(0,listY)};root.append(back)}if(!c){root.append(elem("p",state.cards.length?"検索条件に合う名刺を選択してください。":"まだ名刺がありません。「名刺を登録」から始められます。","empty"));return}
  const top=elem("div",undefined,"line"),head=elem("div");head.append(elem("h1",c.current.name),elem("p",c.current.org||"組織未入力","muted"));const actions=elem("div",undefined,"toolbar"),edit=elem("button","編集"),del=elem("button","削除","danger");edit.id="editSelected";del.id="deleteSelected";edit.onclick=()=>openEdit(c.id);del.onclick=()=>deleteCard(c.id);actions.append(edit,del);top.append(head,actions);root.append(top);root.append(contactLinks(c));if(c.legacyUnbound)root.append(elem("p","旧版画像：取込み時の名刺ID・面の照合値なし（要再確認）","muted"));
- const images=elem("div",undefined,"images");for(const side of ["front","back"]){const box=elem("div",undefined,"image"),label=side==="front"?"表面":"裏面";if(c[side]){const img=elem("img");img.alt=label+"の名刺画像";img.src=c[side];box.append(img)}else box.append(elem("p","画像未取得","muted"));box.append(elem("span",label));images.append(box)}root.append(images);
+ const images=elem("div",undefined,"images"),photos=[];for(const side of ["front","back"]){const box=elem("div",undefined,"image"),label=side==="front"?"表面":"裏面";if(c[side]){const img=elem("img");img.alt=label+"の名刺画像";img.src=c[side];const place=photos.push({src:c[side],label})-1;img.onclick=()=>openViewer(photos,place);box.append(img)}else box.append(elem("p","画像未取得","muted"));box.append(elem("span",label));images.append(box)}root.append(images);
  const fields=elem("div",undefined,"fields");for(const k of ["given","place","memo"]){const shown=k==="given"?cardDate(c):k==="memo"?splitMemo(c.current.memo).memo:c.current[k];if(k!=="given"&&!shown)continue;const group=elem("div",undefined,k==="memo"?"full":"");group.append(elem("h3",labels[k]),elem("p",shown||"未入力"));fields.append(group)}root.append(fields);{const more=elem("details",undefined,"divider");more.append(elem("summary","人物の紐付け"),personDetail(c));root.append(more)}
  if(c.history.length){const area=elem("details",undefined,"divider"),summary=elem("summary","訂正履歴（"+c.history.length+"件）"),list=elem("ol",undefined,"history");for(const h of [...c.history].reverse()){const li=elem("li",h.at.replace("T"," ").slice(0,19)+" UTC · "+(h.action==="cancel"?"取消 · ":"")+h.reason);for(const change of h.changes)li.append(elem("div",labels[change.field]+": "+change.old+" → "+change.new));list.append(li)}const wipe=elem("button","訂正履歴を削除して原本に戻す","danger");wipe.onclick=()=>deletePart(c.id,"corrections");area.append(summary,list);if(c.history.at(-1).action!=="cancel"){const undo=elem("button","最新訂正を取消");undo.onclick=()=>cancelEdit(c.id);area.append(undo)}area.append(wipe);root.append(area)}
 }
@@ -408,7 +410,7 @@ const AI_URL="https://api.anthropic.com/v1/messages",AI_MODEL="claude-opus-5-5",
 try{localStorage.removeItem("card-app-gemini-key")}catch{}
 let aiRun=0;
 function aiKey(){try{return localStorage.getItem(AI_STORE)||""}catch{return ""}}
-async function aiImage(input){const value=await imageFile(input);if(!value)return null;const picture=await loadImage(value),scale=Math.min(1,1600/Math.max(picture.width,picture.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(picture.width*scale));canvas.height=Math.max(1,Math.round(picture.height*scale));canvas.getContext("2d").drawImage(picture,0,0,canvas.width,canvas.height);return {type:"image",source:{type:"base64",media_type:"image/jpeg",data:canvas.toDataURL("image/jpeg",0.85).split(",")[1]}}}
+async function aiImage(input){const value=await imageFile(input);if(!value)return null;const picture=await loadImage(value),scale=Math.min(1,2400/Math.max(picture.width,picture.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(picture.width*scale));canvas.height=Math.max(1,Math.round(picture.height*scale));canvas.getContext("2d").drawImage(picture,0,0,canvas.width,canvas.height);return {type:"image",source:{type:"base64",media_type:"image/jpeg",data:canvas.toDataURL("image/jpeg",0.85).split(",")[1]}}}
 async function turned(value,degrees){if(![90,180,270].includes(degrees))return value;const picture=await loadImage(value),flat=degrees===180,canvas=document.createElement("canvas");canvas.width=flat?picture.width:picture.height;canvas.height=flat?picture.height:picture.width;const g=canvas.getContext("2d");g.translate(canvas.width/2,canvas.height/2);g.rotate(degrees*Math.PI/180);g.drawImage(picture,-picture.width/2,-picture.height/2);return canvas.toDataURL("image/jpeg",0.9)}
 async function turnPhoto(side,degrees){if(![90,180,270].includes(degrees))return;const value=await imageFile($(side));if(!value)return;const url=await turned(value,degrees),dt=new DataTransfer();dt.items.add(new File([Uint8Array.from(atob(url.split(",")[1]),c=>c.charCodeAt(0))],side+".jpg",{type:"image/jpeg"}));$(side).files=dt.files;$(side+"Preview").src=url;$(side+"Preview").hidden=false}
 async function askClaude(key,images){
@@ -460,13 +462,14 @@ let waiting=0,queue=Promise.resolve();
 function showWaiting(){$("pending").hidden=!waiting;$("pending").textContent="保存中 "+waiting+"枚（アプリを閉じないでください）"}
 addEventListener("beforeunload",e=>{if(waiting)e.preventDefault()});
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function finishCapture(next,then=null){
- const key=aiKey();
+let stepBack=()=>false,openViewer=()=>{};
+function captured(next){
  const typed=Object.fromEntries([...C.FIELDS,"role","dept","nameOther","mobilePhone","officePhone"].map(k=>[k,$(k).value]));
- const job={key,typed,front:$("front").files[0]??null,back:$("back").files[0]??null,show:!next&&!then};
- if(!then)$("shotDialog").close();
- waiting++;showWaiting();queue=queue.then(()=>saveCapture(job));
- if(then){then();return}
+ return {key:aiKey(),typed,front:$("front").files[0]??null,back:$("back").files[0]??null,show:!next}
+}
+function saveLater(job){waiting++;showWaiting();queue=queue.then(()=>saveCapture(job))}
+function finishCapture(next){
+ const job=captured(next);$("shotDialog").close();saveLater(job);
  // the camera has to be opened inside the tap itself
  if(next){if(openEdit()!==false)takeShot("front",true)}else $("editDialog").close()
 }
@@ -555,7 +558,19 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
    for(const t of pool){if(cards.length>=12)break;if(cards.some(k=>clash(t.c,k.c)||clash(k.c,t.c)))continue;const s=settle(t,pool);if(cards.some(k=>clash(s.c,k.c)))continue;cards.push(s)}
   }
   const rest=cards.slice(1).sort((a,b)=>{const y=p=>p.c.reduce((n,q)=>n+q[1],0)/4,x=p=>p.c.reduce((n,q)=>n+q[0],0)/4,row=Math.max(12,h*0.06);return Math.abs(y(a)-y(b))>row?y(a)-y(b):x(a)-x(b)});
-  return [cards[0],...rest].map(t=>({q:refine(t.c),score:t.total+t.far0,ink:ink(t.c),...plain(t.c),weak:t.weak,even:t.even}));
+  return [cards[0],...rest].map(t=>({q:refine(trim(t.c)),score:t.total+t.far0,ink:ink(t.c),...plain(t.c),weak:t.weak,even:t.even}));
+  // a strip of desk left along one side: it ends in a straight edge, and at its two ends the same colour simply runs on outside the outline (a printed stripe stops there)
+  function trim(c){
+   const at=(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=w||y>=h?null:[ch[0][y*w+x],ch[1][y*w+x],ch[2][y*w+x]]},gap=(p,q)=>p&&q?Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])/1.73:0,mid=v=>{v=v.filter(Boolean);return v.length?[0,1,2].map(k=>v.map(p=>p[k]).sort((a,b)=>a-b)[v.length>>1]):null};
+   for(let e=0;e<4;e++){const A=c[e],B=c[(e+1)%4],C=c[(e+2)%4],D=c[(e+3)%4],P=(u,v)=>[(A[0]*(1-u)+B[0]*u)*(1-v)+(D[0]*(1-u)+C[0]*u)*v,(A[1]*(1-u)+B[1]*u)*(1-v)+(D[1]*(1-u)+C[1]*u)*v],wide=Math.hypot(A[0]-B[0],A[1]-B[1]),tall=(Math.hypot(A[0]-D[0],A[1]-D[1])+Math.hypot(B[0]-C[0],B[1]-C[1]))/2,step=1/tall,near=Math.max(3*step,0.02),hits=[];let tried=0;
+    for(let u=0.05;u<0.96;u+=0.03){tried++;const own=at(...P(u,near));if(!own)continue;for(let v=near+step;v<0.34;v+=step){if(gap(at(...P(u,v)),own)>11&&gap(at(...P(u,v+2*step)),own)>14){hits.push([u,v]);break}}}
+    if(hits.length<tried*0.8)continue;
+    // middle slope of all pairs, so text or a glare spot does not bend the line
+    const slopes=[];for(let i=0;i<hits.length;i++)for(let j=i+8;j<hits.length;j++)slopes.push((hits[j][1]-hits[i][1])/(hits[j][0]-hits[i][0]));slopes.sort((a,b)=>a-b);const k=slopes[slopes.length>>1]??0,rest=hits.map(p=>p[1]-k*p[0]).sort((a,b)=>a-b),m=rest[rest.length>>1];
+    if(Math.abs(k)>0.15||hits.filter(p=>Math.abs(p[1]-k*p[0]-m)<Math.max(0.02,2.5*step)).length<tried*0.76)continue;const l=m,r=m+k;if(Math.min(l,r)<0.025||Math.max(l,r)>0.33)continue;
+    const n=4/wide,ends=[[-n,n,l],[1+n,1-n,r]].map(([o,i,t])=>{const strip=[0.3,0.45,0.6].map(f=>f*t),paper=[0.06,0.1,0.14,0.18].map(f=>t+f);return {strip:gap(mid(strip.map(v=>at(...P(o,v)))),mid(strip.map(v=>at(...P(i,v))))),paper:gap(mid(paper.map(v=>at(...P(o,v)))),mid(paper.map(v=>at(...P(i,v)))))}});
+    if(ends.every(x=>x.strip<9&&x.paper>x.strip+6)){const q=[...c];q[e]=P(0,l);q[(e+1)%4]=P(1,r);c=q}}
+   return c}
   // share of the inside that is printed: text, a logo, lines
   function ink(c){let n=0,hit=0;for(let u=0.1;u<0.91;u+=0.01)for(let v=0.12;v<0.89;v+=0.015){const x=Math.round((c[0][0]*(1-u)+c[1][0]*u)*(1-v)+(c[3][0]*(1-u)+c[2][0]*u)*v),y=Math.round((c[0][1]*(1-u)+c[1][1]*u)*(1-v)+(c[3][1]*(1-u)+c[2][1]*u)*v);if(x<0||y<0||x>=w||y>=h)continue;n++;if(mag[y*w+x]>6)hit++}return n?hit/n:0}
   // blank: share of the inside that is empty paper; same: on how many sides the desk further out has the colour of the inside
@@ -620,7 +635,7 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
   const mid=c=>[c.q.reduce((n,p)=>n+p[0],0)/4,c.q.reduce((n,p)=>n+p[1],0)/4],row=best.reduce((n,c)=>n+c.short,0)/best.length*0.5;
   return best.slice(0,12).sort((a,b)=>{const [ax,ay]=mid(a),[bx,by]=mid(b);return Math.abs(ay-by)>row?ay-by:ax-bx}).map(c=>clip(c.q,image))
  }
- function draw(){
+ function draw(){view.classList.toggle("adjusting",adjust);
   if(!adjust){const room=view.parentElement.clientWidth||320,k=Math.min(room/result.width,innerHeight*0.46/result.height),ratio=Math.min(2,devicePixelRatio||1);view.style.width=result.width*k+"px";view.style.height=result.height*k+"px";view.width=Math.round(result.width*k*ratio);view.height=Math.round(result.height*k*ratio);ctx.drawImage(result,0,0,view.width,view.height);return}
   const room=view.parentElement.clientWidth||320,k=Math.min(room/source.width,innerHeight*0.46/source.height),ratio=Math.min(2,devicePixelRatio||1);
   view.style.width=source.width*k+"px";view.style.height=source.height*k+"px";view.width=Math.round(source.width*k*ratio);view.height=Math.round(source.height*k*ratio);
@@ -631,7 +646,7 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
   for(const p of corners){ctx.beginPath();ctx.arc(p[0]*s,p[1]*s,10*ratio,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.lineWidth=3*ratio;ctx.stroke()}
  }
  function straighten(){
-  const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),[a,b,c,d]=corners;let w=Math.max(len(a,b),len(d,c)),h=Math.max(len(a,d),len(b,c));const k=Math.min(1,1600/Math.max(w,h));w=Math.max(16,Math.round(w*k));h=Math.max(16,Math.round(h*k));
+  const len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),[a,b,c,d]=corners;let w=Math.max(len(a,b),len(d,c)),h=Math.max(len(a,d),len(b,c));const k=Math.min(1,2400/Math.max(w,h));w=Math.max(16,Math.round(w*k));h=Math.max(16,Math.round(h*k));
   // projective map from the flat output back to the photo
   const dx1=b[0]-c[0],dx2=d[0]-c[0],sx=a[0]-b[0]+c[0]-d[0],dy1=b[1]-c[1],dy2=d[1]-c[1],sy=a[1]-b[1]+c[1]-d[1],den=dx1*dy2-dx2*dy1||1e-9,g=(sx*dy2-dx2*sy)/den,q=(dx1*sy-sx*dy1)/den;
   const m=[b[0]-a[0]+g*b[0],d[0]-a[0]+q*d[0],a[0],b[1]-a[1]+g*b[1],d[1]-a[1]+q*d[1],a[1]];
@@ -656,39 +671,48 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
   return range<30?1:at(edge,0.997)/range
  }
  function commit(){
-  if(!pending)return;pending=false;
-  const url=straighten().toDataURL("image/jpeg",0.9),bytes=Uint8Array.from(atob(url.split(",")[1]),c=>c.charCodeAt(0)),dt=new DataTransfer();dt.items.add(new File([bytes],side+".jpg",{type:"image/jpeg"}));$(side).files=dt.files;$(side+"Preview").src=url;$(side+"Preview").hidden=false
+  if(!pending)return;pending=false;if(shown)shown.corners=corners.map(p=>[...p]);
+  const url=straighten().toDataURL("image/jpeg",0.92),bytes=Uint8Array.from(atob(url.split(",")[1]),c=>c.charCodeAt(0)),dt=new DataTransfer();dt.items.add(new File([bytes],side+".jpg",{type:"image/jpeg"}));$(side).files=dt.files;$(side+"Preview").src=url;$(side+"Preview").hidden=false
  }
  // Several cards in one picture are confirmed one at a time; every card is saved by its own tap.
- let batch=null;
- const several=()=>side==="front"&&!batch&&["name","org","role","dept","nameOther","mobilePhone","officePhone","email","place","memo"].every(k=>!$(k).value);
+ let batch=null,frontItem=null,byCamera=false,shown=null;
+ const blank=()=>["name","org","role","dept","nameOther","mobilePhone","officePhone","email","place","memo"].every(k=>!$(k).value),several=()=>side==="front"&&!batch&&blank();
  showShot=async function(which,src,spare=null,sure=false){
-  const image=typeof src==="string"?await loadImage(src):src,k=Math.min(1,3600/Math.max(image.width,image.height));side=which;shotSide=which;
+  const image=typeof src==="string"?await loadImage(src):src,k=Math.min(1,4032/Math.max(image.width,image.height));side=which;shotSide=which;if(which==="front"&&!batch)byCamera=typeof src!=="string";
   const sheet=document.createElement("canvas");sheet.width=Math.round(image.width*k);sheet.height=Math.round(image.height*k);sheet.getContext("2d",{willReadFrequently:true}).drawImage(image,0,0,sheet.width,sheet.height);
   const z=Math.min(1,1800/Math.max(sheet.width,sheet.height)),small=document.createElement("canvas");small.width=Math.round(sheet.width*z);small.height=Math.round(sheet.height*z);{const g=small.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(sheet,0,0,small.width,small.height)}
   let list=[];try{list=several()?detectAll(small):[detect(small)].filter(Boolean)}catch{}
   list=list.map(q=>q.map(p=>[p[0]/z,p[1]/z]));if(!list.length&&sure)list=[spare];
   if(list.length>1){batch={list:list.map(quad=>({sheet,quad})),i:0};present();return}
-  const item={sheet,quad:list[0]??null,spare};if(batch&&which==="front")batch.list[batch.i]=item;show(item)
+  const item={sheet,quad:list[0]??null,spare};if(which==="front"){if(batch)batch.list[batch.i]=item;else frontItem=item}show(item)
  };
- function present(){side="front";shotSide="front";show(batch.list[batch.i])}
- function advance(){batch.i++;if(batch.i<batch.list.length){openEdit();present();return}batch=null;$("shotDialog").close();$("editDialog").close()}
- function show({sheet,quad,spare}){
+ // going back to a card that was already confirmed shows it as it was left; nothing is saved until the last one, so nothing is saved twice
+ function present(){const item=batch.list[batch.i];side="front";shotSide="front";if(item.job){for(const which of ["front","back"]){if(!item.job[which])continue;const dt=new DataTransfer();dt.items.add(item.job[which]);$(which).files=dt.files}}show(item)}
+ function advance(){batch.i++;if(batch.i<batch.list.length){openEdit();present();return}flush();batch=null;$("shotDialog").close();$("editDialog").close()}
+ function flush(){for(const item of batch?.list??[])if(item.job&&!item.sent){item.sent=true;saveLater(item.job)}}
+ stepBack=function(){
+  if(side==="back"){const item=batch?batch.list[batch.i]:frontItem;if(!item)return false;pending=false;$("back").value="";$("backPreview").hidden=true;$("backPreview").removeAttribute("src");if(item.job)item.job.back=null;if(batch)present();else{side="front";shotSide="front";show(item)}return true}
+  if(batch&&batch.i>0&&!batch.list[batch.i-1].sent){pending=false;batch.i--;openEdit();present();return true}
+  if(!byCamera||batch?.list.some(item=>item.sent)||!blank())return false;
+  batch=null;pending=false;$("shotDialog").close();if(openEdit()!==false)takeShot("front",true);return true
+ };
+ function show(item){const {sheet,quad,spare}=item;shown=item;
   source=sheet;corners=quad??spare??full(source.width,source.height);pending=true;drag=-1;
-  if(quad){const cx=quad.reduce((n,p)=>n+p[0],0)/4,cy=quad.reduce((n,p)=>n+p[1],0)/4;corners=quad.map(p=>[p[0]+(cx-p[0])*0.008,p[1]+(cy-p[1])*0.008])}else corners=corners.map(p=>[...p]);
+  if(quad){const cx=quad.reduce((n,p)=>n+p[0],0)/4,cy=quad.reduce((n,p)=>n+p[1],0)/4;corners=quad.map(p=>[p[0]+(cx-p[0])*0.008,p[1]+(cy-p[1])*0.008])}else corners=corners.map(p=>[...p]);if(item.corners)corners=item.corners.map(p=>[...p]);
   const front=side==="front",last=batch&&batch.i===batch.list.length-1;
   $("shotTitle").textContent=batch?(front?"この名刺を登録しますか":"この裏面でいいですか")+"（"+(batch.i+1)+"／"+batch.list.length+"枚）":"この写真でいいですか（"+(front?"表面":"裏面")+"）";
-  $("shotHint").textContent=quad?"名刺を切り抜きました。ずれていたら写真をタップすると直せます。":"名刺の枠を見つけられませんでした。名刺の端が切れていたら撮り直してください。写っていれば、角の丸を四隅に合わせてください。";
+  $("shotHint").textContent=quad||item.corners?"名刺を切り抜きました。ずれていたら写真をタップすると直せます。":"名刺の枠を見つけられませんでした。名刺の端が切れていたら撮り直してください。写っていれば、角の丸を四隅に合わせてください。";
   $("shotBack").hidden=!front;$("shotSkip").hidden=!batch||!front;$("shotNext").hidden=!!batch;$("shotDone").textContent=!batch?"撮り終わり（保存）":last?"登録する":"登録して次の名刺へ";
-  result=straighten();adjust=!quad;const sharp=result.sharp;$("shotHint").dataset.sharp=sharp.toFixed(3);$("shotWarn").hidden=sharp>=0.3;
+  result=straighten();adjust=!quad&&!item.corners;const sharp=result.sharp;$("shotHint").dataset.sharp=sharp.toFixed(3);$("shotSize").textContent="名刺の細かさ "+result.width+"×"+result.height+"（写真 "+source.width+"×"+source.height+"）";$("shotWarn").hidden=sharp>=0.3;
   if(!$("shotDialog").open)$("shotDialog").showModal();draw()
  }
  const at=e=>{const r=view.getBoundingClientRect();return [(e.clientX-r.left)/r.width*source.width,(e.clientY-r.top)/r.height*source.height]};
- view.addEventListener("pointerdown",e=>{if(!adjust){adjust=true;$("shotHint").textContent="角の丸を名刺の四隅に合わせてください。";draw();e.preventDefault();return}const p=at(e);drag=0;for(let i=1;i<4;i++)if(Math.hypot(corners[i][0]-p[0],corners[i][1]-p[1])<Math.hypot(corners[drag][0]-p[0],corners[drag][1]-p[1]))drag=i;try{view.setPointerCapture(e.pointerId)}catch{}e.preventDefault()});
+ view.addEventListener("click",()=>{if(adjust)return;adjust=true;$("shotHint").textContent="角の丸を名刺の四隅に合わせてください。";draw()});
+ view.addEventListener("pointerdown",e=>{if(!adjust)return;const p=at(e);drag=0;for(let i=1;i<4;i++)if(Math.hypot(corners[i][0]-p[0],corners[i][1]-p[1])<Math.hypot(corners[drag][0]-p[0],corners[drag][1]-p[1]))drag=i;try{view.setPointerCapture(e.pointerId)}catch{}e.preventDefault()});
  view.addEventListener("pointermove",e=>{if(drag<0)return;const p=at(e);corners[drag]=[Math.min(source.width,Math.max(0,p[0])),Math.min(source.height,Math.max(0,p[1]))];draw()});
  for(const type of ["pointerup","pointercancel"])view.addEventListener(type,()=>{drag=-1});
  // Own camera screen: one tap takes the picture, without the phone's extra "use this photo" step, and the card outline is shown live.
- const cam=$("camDialog"),video=$("camVideo"),over=$("camOver"),octx=over.getContext("2d"),probe=document.createElement("canvas");let stream=null,timer=0,idle=0,seen=null,taken=false,fromList=false,lens="",turn=0;
+ const cam=$("camDialog"),video=$("camVideo"),over=$("camOver"),octx=over.getContext("2d"),probe=document.createElement("canvas");let stream=null,timer=0,idle=0,seen=null,far=false,taken=false,fromList=false,lens="",turn=0;
  function release(){clearTimeout(idle);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null}
  const ask=extra=>navigator.mediaDevices.getUserMedia({audio:false,video:{...extra,width:{ideal:4032},height:{ideal:3024},aspectRatio:{ideal:4/3}}});
  async function openLens(){
@@ -698,18 +722,20 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
   try{const best=(await navigator.mediaDevices.enumerateDevices()).find(d=>d.kind==="videoinput"&&/triple|dual wide|トリプル|デュアル広角/i.test(d.label));if(best?.deviceId&&best.deviceId!==first.getVideoTracks()[0].getSettings().deviceId){first.getTracks().forEach(t=>t.stop());try{const s=await ask({deviceId:{exact:best.deviceId}});lens=best.deviceId;return s}catch{return await ask({facingMode:{ideal:"environment"}})}}}catch{}
   return first
  }
- // 16:9 video leaves out the sides of the picture when the phone is upright, so ask again for the full 4:3 view of the normal camera
- async function widen(s){const t=s.getVideoTracks()[0],long=()=>{const c=t.getSettings();return Math.max(c.width,c.height)/Math.min(c.width,c.height)};for(const [width,height] of [[4032,3024],[2592,1944],[1920,1440]]){if(!(long()>1.5))break;try{await t.applyConstraints({width:{exact:width},height:{exact:height}})}catch{}}return s}
+ // 16:9 video leaves out the sides of the picture when the phone is upright, so ask for the full 4:3 view of the normal camera
+async function widen(s){const t=s.getVideoTracks()[0];for(const [width,height] of [[4032,3024],[3264,2448],[2592,1944],[1920,1440]]){const c=t.getSettings(),long=Math.max(c.width,c.height),short=Math.min(c.width,c.height);
+  // never give up detail for the wider view: small print matters more
+  if(long/short<1.5&&short>=height||height<=short)break;try{await t.applyConstraints({width:{exact:width},height:{exact:height}})}catch{}}return s}
  // where the whole picture lies on the screen: nothing is cut off, so what is shown is what is taken
  function frame(){const W=video.clientWidth,H=video.clientHeight,k=Math.min(W/video.videoWidth,H/video.videoHeight),w=video.videoWidth*k,h=video.videoHeight*k;return {x:(W-w)/2,y:(H-h)/2,w,h}}
  function guide(W,H){const w=Math.min(W*0.8,H*0.55*1.65),h=w/1.65;return [[(W-w)/2,(H-h)/2],[(W+w)/2,(H-h)/2],[(W+w)/2,(H+h)/2],[(W-w)/2,(H+h)/2]]}
  function look(){
   if(!cam.open)return;
-  if(video.videoWidth&&video.clientWidth){const vw=video.videoWidth,vh=video.videoHeight,k=320/Math.max(vw,vh),w=Math.round(vw*k),h=Math.round(vh*k);if(probe.width!==w||probe.height!==h){probe.width=w;probe.height=h}const g=probe.getContext("2d",{willReadFrequently:true});g.drawImage(video,0,0,w,h);let list=[];try{list=findCards(g.getImageData(0,0,w,h).data,w,h,70,several()).filter((f,i,all)=>all.length>1?isCard(f):f.weak>=4&&f.same<3&&f.ink>=0.012)}catch{}seen=list.length?list.map(f=>f.q.map(p=>[p[0]/w,p[1]/h])):null;paint()}
+  if(video.videoWidth&&video.clientWidth){const vw=video.videoWidth,vh=video.videoHeight,k=320/Math.max(vw,vh),w=Math.round(vw*k),h=Math.round(vh*k);if(probe.width!==w||probe.height!==h){probe.width=w;probe.height=h}const g=probe.getContext("2d",{willReadFrequently:true});g.drawImage(video,0,0,w,h);let list=[];try{list=findCards(g.getImageData(0,0,w,h).data,w,h,70,several()).filter((f,i,all)=>all.length>1?isCard(f):f.weak>=4&&f.same<3&&f.ink>=0.012)}catch{}seen=list.length?list.map(f=>f.q.map(p=>[p[0]/w,p[1]/h])):null;far=list.some(f=>sides(f.q).long/k<1000);paint()}
   timer=setTimeout(look,160)
  }
  function paint(){const W=video.clientWidth,H=video.clientHeight,r=Math.min(2,devicePixelRatio||1);over.width=W*r;over.height=H*r;octx.setTransform(r,0,0,r,0,0);octx.lineWidth=seen?4:2;octx.strokeStyle=seen?"#4d7cff":"#fffc";octx.setLineDash(seen?[]:[10,8]);octx.fillStyle="#4d7cff33";const f=frame();for(const q of seen?seen.map(q=>q.map(p=>[f.x+p[0]*f.w,f.y+p[1]*f.h])):[guide(f.w,f.h).map(p=>[f.x+p[0],f.y+p[1]])]){octx.beginPath();q.forEach((p,i)=>octx[i?"lineTo":"moveTo"](...p));octx.closePath();if(seen)octx.fill();octx.stroke()}
-  $("camHint").textContent=seen?.length>1?"名刺が"+seen.length+"枚見えています。まとめて撮れます。":seen?"名刺を見つけました。撮ってください。":batch?(side==="front"?"この名刺だけを撮ってください。":"この名刺の裏面を撮ってください。"):side==="front"?"名刺の四隅が全部入るように写してください。":"裏面を枠に合わせてください。"}
+  $("camHint").textContent=seen?.length>1?"名刺が"+seen.length+"枚見えています。"+(far?"もう少し近づけると文字がはっきりします。":"まとめて撮れます。"):seen?(far?"もう少し近づけると文字がはっきりします。":"名刺を見つけました。撮ってください。"):batch?(side==="front"?"この名刺だけを撮ってください。":"この名刺の裏面を撮ってください。"):side==="front"?"名刺の四隅が全部入るように写してください。":"裏面を枠に合わせてください。"}
  function usePhone(which){const input=$(which);input.setAttribute("capture","environment");input.click()}
  takeShot=async function(which,list=false){
   side=which;shotSide=which;fromList=list;
@@ -720,19 +746,27 @@ $("aiKeyClear").onclick=()=>{localStorage.removeItem(AI_STORE);$("aiStatus").tex
    video.srcObject=stream;await video.play();if(mine!==turn||!cam.open)return;$("camShoot").disabled=false;clearTimeout(timer);look()
   }catch(error){if(mine!==turn||!cam.open)return;release();$("camHint").textContent="";$("camFail").textContent=error.name==="NotAllowedError"?"カメラの使用が許可されていません。端末の設定でBizCard（またはブラウザ）のカメラを許可するか、下のボタンで撮ってください。":"この端末ではカメラ画面を開けませんでした。下のボタンで撮ってください。";$("camFail").hidden=false;$("camPhone").hidden=false}
  };
- $("camShoot").onclick=()=>{
-  if(!video.videoWidth)return;const vw=video.videoWidth,vh=video.videoHeight,k=Math.min(1,3600/Math.max(vw,vh)),shot=document.createElement("canvas");shot.width=Math.round(vw*k);shot.height=Math.round(vh*k);shot.getContext("2d",{willReadFrequently:true}).drawImage(video,0,0,shot.width,shot.height);
-  const spare=(seen?.[0]??guide(1000,1000*vh/vw).map(p=>[p[0]/1000,p[1]/(1000*vh/vw)])).map(p=>[p[0]*shot.width,p[1]*shot.height]),sure=!!seen;taken=true;cam.close();showShot(side,shot,spare,sure)
+ const grab=source=>{const vw=source.videoWidth||source.width,vh=source.videoHeight||source.height,k=Math.min(1,4032/Math.max(vw,vh)),c=document.createElement("canvas");c.width=Math.round(vw*k);c.height=Math.round(vh*k);c.getContext("2d",{willReadFrequently:true}).drawImage(source,0,0,c.width,c.height);return c};
+ // a real still photo where the phone offers it to web apps
+ async function still(){if(!("ImageCapture" in window))return null;try{const late=new Promise(r=>setTimeout(r,3500,null)),blob=await Promise.race([new ImageCapture(stream.getVideoTracks()[0]).takePhoto(),late]);if(!blob?.size)return null;const photo=grab(await loadImage(await readDataURL(blob)));return Math.abs(photo.width/photo.height-video.videoWidth/video.videoHeight)<0.02&&photo.width>=video.videoWidth?photo:null}catch{return null}}
+ // otherwise the steadiest of a few video pictures
+ function crisp(c,q){const xs=q.map(p=>p[0]*c.width),ys=q.map(p=>p[1]*c.height),x=Math.max(0,Math.min(...xs)),y=Math.max(0,Math.min(...ys)),w=Math.max(16,Math.min(c.width,Math.max(...xs))-x),h=Math.max(16,Math.min(c.height,Math.max(...ys))-y),W=Math.round(Math.min(w,700)),H=Math.round(Math.min(h,500)),d=c.getContext("2d").getImageData(Math.round(x+(w-W)/2),Math.round(y+(h-H)/2),W,H).data;let sum=0;for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const o=(j*W+i)*4+1,v=4*d[o]-d[o-4]-d[o+4]-d[o-W*4]-d[o+W*4];sum+=v*v}return sum/(W*H)}
+ $("camShoot").onclick=async()=>{
+  if(!video.videoWidth||$("camShoot").disabled)return;const mine=turn;$("camShoot").disabled=true;clearTimeout(timer);$("camHint").textContent="撮っています。動かさないでください…";
+  const vw=video.videoWidth,vh=video.videoHeight,found=seen,first=found?.[0]??guide(1000,1000*vh/vw).map(p=>[p[0]/1000,p[1]/(1000*vh/vw)]);let shot=grab(video),best=crisp(shot,first);
+  const photo=await still();if(photo)shot=photo;else for(let i=0;i<3;i++){await new Promise(r=>setTimeout(r,90));if(mine!==turn||!cam.open)return;const c=grab(video),v=crisp(c,first);if(v>best){best=v;shot=c}}
+  if(mine!==turn||!cam.open)return;const same=Math.abs(shot.width/shot.height-vw/vh)<0.02;
+  taken=true;cam.close();showShot(side,shot,same?first.map(p=>[p[0]*shot.width,p[1]*shot.height]):null,same&&!!found)
  };
  $("camClose").onclick=()=>cam.close();$("camPhone").onclick=()=>{taken=true;cam.close();usePhone(side)};
  cam.addEventListener("close",()=>{if(cam.open)return;turn++;clearTimeout(timer);if(taken){idle=setTimeout(release,60000);return}release();if(batch){if(!$("shotDialog").open)present();return}if(fromList&&$("editDialog").open&&!$("front").files.length)$("editDialog").close()});
- document.addEventListener("visibilitychange",()=>{if(document.hidden){if(cam.open){taken=false;cam.close()}else release()}});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){flush();if(cam.open){taken=false;cam.close()}else release()}});
  $("shotRetake").onclick=()=>takeShot(side);
  $("shotBack").onclick=()=>{commit();$("shotDialog").close();takeShot("back")};
- $("shotDone").onclick=()=>{commit();finishCapture(false,batch?advance:null)};
- $("shotSkip").onclick=()=>{pending=false;advance()};
+ $("shotDone").onclick=()=>{commit();if(batch){batch.list[batch.i].job=captured(true);advance()}else finishCapture(false)};
+ $("shotSkip").onclick=()=>{pending=false;batch.list[batch.i].job=null;advance()};
  $("shotNext").onclick=()=>{commit();finishCapture(true)};
- $("shotDialog").addEventListener("close",()=>{if($("editDialog").open&&!$("shotDialog").dataset.cancel)commit();else{pending=false;if(batch){const rest=batch.list.length-batch.i;batch=null;tell("残りの"+rest+"枚は登録していません。")}}delete $("shotDialog").dataset.cancel});
+ $("shotDialog").addEventListener("close",()=>{if($("editDialog").open&&!$("shotDialog").dataset.cancel)commit();else{pending=false;if(batch){flush();const rest=batch.list.filter(item=>!item.job).length;batch=null;if(rest)tell("残りの"+rest+"枚は登録していません。")}}delete $("shotDialog").dataset.cancel});
  for(const which of ["front","back"])$(which).addEventListener("cancel",()=>{if(batch&&!$("shotDialog").open)present()});
 })();
 </script>
@@ -932,7 +966,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
 "use strict";
 // Swipe right: back to the list. Swipe down: put away the screen on top. Buttons keep working.
 (()=>{
- const topDialog=()=>["camDialog","shotDialog","editDialog","backupDialog"].map($).find(d=>d.open);
+ const topDialog=()=>["viewDialog","camDialog","shotDialog","editDialog","backupDialog"].map($).find(d=>d.open);
  let start=null;
  function minimize(){const d=$("editDialog"),name=$("name").value.trim();$("draftName").textContent=($("editTitle").textContent)+(name?"："+name:"")+"（上へ払うと戻ります）";d.close();$("draftBar").hidden=false}
  $("draftBar").onclick=restoreDraft;
@@ -940,16 +974,42 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  const untouched=()=>!editing&&["name","org","role","dept","nameOther","mobilePhone","officePhone","email","place","memo"].every(k=>!$(k).value)&&!$("front").files.length&&!$("back").files.length;
  // leaving the camera without a photo returns to where the owner was
  for(const side of ["front","back"])$(side).addEventListener("cancel",()=>{if($("editDialog").open&&untouched())$("editDialog").close()});
+ // one screen back; the phone’s own back gesture and the swipe may both report the same movement
+ let lastBack=0;function goBack(){if(performance.now()-lastBack<400)return;lastBack=performance.now();if(topDialog()?.id==="shotDialog"&&stepBack())return;closeTop()}
  function closeTop(){const d=topDialog();if(d){if(d.id==="shotDialog"){d.dataset.cancel="1";d.close();$(shotSide).value="";$(shotSide+"Preview").hidden=true;$(shotSide+"Preview").removeAttribute("src");if($("editDialog").open&&untouched())$("editDialog").close()}else if(d.id==="editDialog"&&!untouched())minimize();else d.close();return}const back=document.querySelector("#detail .back");if(back&&document.body.classList.contains("viewing"))back.click()}
- addEventListener("touchstart",e=>{start=null;if(e.touches.length!==1||e.target.closest("input,textarea,select,canvas,#draftBar"))return;const d=topDialog();start={x:e.touches[0].clientX,y:e.touches[0].clientY,d,atTop:d?d.scrollTop<=0:scrollY<=0}},{passive:true});
+ addEventListener("touchstart",e=>{start=null;if(e.touches.length!==1||e.target.closest("input,textarea,select,canvas.adjusting,#draftBar,#viewDialog"))return;const d=topDialog();start={x:e.touches[0].clientX,y:e.touches[0].clientY,d,atTop:d?d.scrollTop<=0:scrollY<=0}},{passive:true});
  addEventListener("touchmove",e=>{if(!start?.d||!start.atTop)return;const dy=e.touches[0].clientY-start.y,dx=e.touches[0].clientX-start.x;start.axis??=Math.hypot(dx,dy)<8?undefined:dy>Math.abs(dx)?"y":"x";start.d.style.transform=dy>0&&start.axis==="y"?"translateY("+Math.min(dy,200)+"px)":""},{passive:true});
- function end(e){if(!start)return;const {x,y,d,atTop,axis}=start;start=null;if(d)d.style.transform="";if(e.type==="touchcancel")return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y,down=atTop&&axis!=="x"&&dy>90&&dy>Math.abs(dx)*1.5,right=!d&&dx>70&&dx>Math.abs(dy)*1.5;if(down||right)closeTop()}
+ function end(e){if(!start)return;const {x,y,d,atTop,axis}=start;start=null;if(d)d.style.transform="";if(e.type==="touchcancel")return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y,down=atTop&&axis!=="x"&&dy>90&&dy>Math.abs(dx)*1.5,right=dx>70&&dx>Math.abs(dy)*1.5;if(right)goBack();else if(down)closeTop()}
  addEventListener("touchend",end);addEventListener("touchcancel",end);
  // Android back button and browser back close the screen on top instead of leaving the app.
  let held=false;
  function hold(){if(!held&&(topDialog()||document.body.classList.contains("viewing"))){history.pushState({card:true},"");held=true}}
- const watch=new MutationObserver(hold);watch.observe(document.body,{attributes:true,attributeFilter:["class"]});for(const id of ["camDialog","shotDialog","editDialog","backupDialog"])watch.observe($(id),{attributes:true,attributeFilter:["open"]});
- addEventListener("popstate",()=>{held=false;closeTop();setTimeout(hold,0)});
+ const watch=new MutationObserver(hold);watch.observe(document.body,{attributes:true,attributeFilter:["class"]});for(const id of ["viewDialog","camDialog","shotDialog","editDialog","backupDialog"])watch.observe($(id),{attributes:true,attributeFilter:["open"]});
+ addEventListener("popstate",()=>{held=false;goBack();setTimeout(hold,0)});
+})();
+</script>
+<script>
+"use strict";
+// Full-screen look at a card photo: pinch or double-tap to zoom, drag to move, swipe sideways for the other side, swipe down to close.
+(()=>{
+ const box=$("viewDialog"),img=$("viewImage"),fingers=new Map();let sides=[],at=0,k=1,x=0,y=0,from=null,tap=0,moved=false;
+ const base=()=>{const f=Math.min(box.clientWidth/img.naturalWidth,box.clientHeight/img.naturalHeight)||1;return {w:img.naturalWidth*f,h:img.naturalHeight*f}};
+ function place(){const b=base(),mx=Math.max(0,(b.w*k-box.clientWidth)/2),my=Math.max(0,(b.h*k-box.clientHeight)/2);if(k>1){x=Math.min(mx,Math.max(-mx,x));y=Math.min(my,Math.max(-my,y))}img.style.width=b.w+"px";img.style.height=b.h+"px";img.style.transform="translate(-50%,-50%) translate("+x+"px,"+y+"px) scale("+k+")"}
+ function zoom(next,px,py){next=Math.min(10,Math.max(1,next));const cx=px-box.clientWidth/2,cy=py-box.clientHeight/2;x=cx-(cx-x)*next/k;y=cy-(cy-y)*next/k;k=next;if(k===1)x=y=0;place()}
+ function load(i){at=i;k=1;x=y=0;img.onload=place;img.src=sides[i].src;img.alt=sides[i].label+"の名刺画像";$("viewSide").textContent=sides.length>1?(i?"表面を見る":"裏面を見る"):"";$("viewSide").hidden=sides.length<2;if(img.complete)place()}
+ openViewer=(list,i)=>{sides=list;fingers.clear();from=null;if(!box.open)box.showModal();load(i)};
+ const pair=()=>{const [a,b]=[...fingers.values()];return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+ box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{box.setPointerCapture(e.pointerId)}catch{}if(fingers.size===1){moved=false;from={x:e.clientX,y:e.clientY,ox:x,oy:y}}else{moved=true;from=null}});
+ box.addEventListener("pointermove",e=>{if(!fingers.has(e.pointerId))return;
+  if(fingers.size===2){const a=pair();fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=pair();x+=b.x-a.x;y+=b.y-a.y;zoom(k*b.d/a.d,b.x,b.y);return}
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!from)return;const dx=e.clientX-from.x,dy=e.clientY-from.y;if(Math.hypot(dx,dy)>8)moved=true;if(!moved)return;if(k>1){x=from.ox+dx;y=from.oy+dy}else if(Math.abs(dx)>Math.abs(dy)){x=dx;y=0}else{x=0;y=Math.max(0,dy)}place()});
+ function up(e){if(!fingers.delete(e.pointerId))return;if(fingers.size){const p=[...fingers.values()][0];from={x:p.x,y:p.y,ox:x,oy:y};return}const start=from;from=null;if(e.type==="pointercancel"||!start){if(k===1){x=y=0;place()}return}const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(!moved){const now=performance.now();if(now-tap<320){tap=0;zoom(k>1?1:3,e.clientX,e.clientY)}else tap=now;return}
+  if(k===1){x=y=0;if(dy>90&&dy>Math.abs(dx)*1.5){box.close();return}if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&sides.length>1){load(1-at);return}place()}}
+ box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+ box.addEventListener("wheel",e=>{e.preventDefault();zoom(k*Math.exp(-e.deltaY/300),e.clientX,e.clientY)},{passive:false});
+ addEventListener("resize",()=>{if(box.open)place()});
+ $("viewClose").onclick=()=>box.close();$("viewSide").onclick=()=>load(1-at);box.addEventListener("close",()=>{img.removeAttribute("src");fingers.clear()});
 })();
 </script>
 <script>
