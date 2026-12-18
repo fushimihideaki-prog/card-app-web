@@ -124,7 +124,7 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-w
 <div id="pinBox" hidden><p class="muted">復元時に必要な照合コード（最新のものを管理ファイルとは別に保管）</p><code id="pin"></code></div>
 <div id="paperBox" hidden><p class="muted">紙の復旧コード：以下の1行を正確に記録し、暗号化バックアップ・管理ファイルとは別に保管してください。次の世代では再生成が必要です。</p><code id="paperCode"></code></div>
 <p id="ledgerStatus" class="muted"></p>
-</div><div class="divider form"><h3>myBridgeから移す</h3><label>myBridgeで書き出したExcelファイル<input type="file" id="moveFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><label class="check"><input type="checkbox" id="moveYomi" checked>よみがなも付ける（氏名とメールアドレスだけをClaudeに送ります）</label><p id="moveStatus" class="muted" role="status"></p><button type="button" id="moveGo" class="primary" hidden></button></div><div class="divider form"><h3>バックアップの復元</h3><label>暗号化バックアップファイル<input type="file" id="importBackup" accept=".json,application/json"></label><label>最新の削除管理ファイル（空の環境・新しい世代には必須）<input type="file" id="importLedger" accept=".json,application/json"></label><label>最新の照合コード（紙の復旧コードに含まれる場合は省略可）<input id="importPin" autocomplete="off" maxlength="64"></label><label class="check"><input type="checkbox" id="allowOld">古い世代からの取り込みを明示的に許可する</label><p class="muted">現在ある名刺・訂正を上書きせず、削除済みIDは取り込みません。</p><button id="restore">復元する</button></div><div id="downloadLinks" aria-label="暗号化ファイルの保存リンク"></div><p id="backupError" role="alert" class="muted"></p></dialog>
+</div><div class="divider form"><h3>myBridgeから移す</h3><label>myBridgeのExcel、または写真のファイル<input type="file" id="moveFile" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><label class="check"><input type="checkbox" id="moveYomi" checked>よみがなも付ける（氏名とメールアドレスだけをClaudeに送ります）</label><p id="moveStatus" class="muted" role="status"></p><button type="button" id="moveGo" class="primary" hidden></button></div><div class="divider form"><h3>バックアップの復元</h3><label>暗号化バックアップファイル<input type="file" id="importBackup" accept=".json,application/json"></label><label>最新の削除管理ファイル（空の環境・新しい世代には必須）<input type="file" id="importLedger" accept=".json,application/json"></label><label>最新の照合コード（紙の復旧コードに含まれる場合は省略可）<input id="importPin" autocomplete="off" maxlength="64"></label><label class="check"><input type="checkbox" id="allowOld">古い世代からの取り込みを明示的に許可する</label><p class="muted">現在ある名刺・訂正を上書きせず、削除済みIDは取り込みません。</p><button id="restore">復元する</button></div><div id="downloadLinks" aria-label="暗号化ファイルの保存リンク"></div><p id="backupError" role="alert" class="muted"></p></dialog>
 <script id="core">
 "use strict";
 const CardCore = (() => {
@@ -154,7 +154,7 @@ const CardCore = (() => {
  function image(x){if(x===null)return null;
   if(typeof x!=="string"||x.length>Math.ceil(LIMIT/3)*4+40)fail("画像が大きすぎます。");
   const m=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(x);if(!m)fail("画像形式が不正です。");
-  const b=unb64(m[2]);if(b.length>LIMIT||b.length<12)fail("画像サイズが不正です。");
+  const t=m[2];if(t.length%4!==0||! /^[A-Za-z0-9+/]*={0,2}$/.test(t))fail("ファイル形式が不正です。");const size=t.length/4*3-(t.endsWith("==")?2:t.endsWith("=")?1:0);if(size>LIMIT||size<12)fail("画像サイズが不正です。");const b=unb64(t.slice(0,16));
   const ok=m[1]==="png"?[137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v):m[1]==="jpeg"?b[0]===255&&b[1]===216&&b[2]===255: String.fromCharCode(...b.slice(0,4))==="RIFF"&&String.fromCharCode(...b.slice(8,12))==="WEBP";
   if(!ok)fail("画像形式と内容が一致しません。");return x
  }
@@ -182,6 +182,7 @@ const CardCore = (() => {
  function add(s,raw,front,back,hashes){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const f=fields(raw);if(!exact(hashes,["id","front","back","boundFront","boundBack"])||!validID(hashes.id)||!preparedImages.has(hashes)||preparedImages.get(hashes).front!==front||preparedImages.get(hashes).back!==back)fail("画像取込みの照合情報がありません。");const id=hashes.id;if(s.deleted.some(d=>typeof d==="string"?d===id:d.id===id)||s.cards.some(c=>c.id===id))fail("IDが重複しました。");s.cards.push({id,original:f,current:{...f},front:image(front),back:image(back),hashes:{front:hashes.front,back:hashes.back},bindings:{front:hashes.boundFront,back:hashes.boundBack},created:new Date().toISOString(),history:[]});s.rev++;return id}
  // many cards without photos at once: the whole state is checked before and after, not once per card
  function addTexts(s,list){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const at=new Date().toISOString();for(const raw of list){const f=fields(raw);s.cards.push({id:newID(),original:f,current:{...f},front:null,back:null,hashes:{front:null,back:null},bindings:{front:null,back:null},created:at,history:[]});s.rev++}validate(s)}
+ function addPhotos(s,list){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");for(const p of list){const c=s.cards.find(c=>c.id===p.hashes?.id),made=preparedImages.get(p.hashes);if(!c||!made||made.front!==p.front||made.back!==p.back||!c.bindings)fail("画像取込みの照合情報がありません。");let put=false;for(const side of ["front","back"]){if(p[side]===null)continue;if(c[side]!==null)fail("写真はもう付いています。");c[side]=p[side];c.hashes[side]=p.hashes[side];c.bindings[side]=p.hashes[side==="front"?"boundFront":"boundBack"];put=true}if(put)s.rev++}validate(s)}
  function edit(s,id,raw,reason){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");const f=fields(raw),changes=FIELDS.filter(k=>f[k]!==c.current[k]).map(k=>({field:k,old:c.current[k],new:f[k]}));if(!changes.length)return false;if(!str(reason,500)||!reason.trim())fail("訂正理由を入力してください。");c.history.push({at:new Date().toISOString(),reason:reason.trim(),changes});c.current=f;s.rev++;return true}
  function cancelCorrection(s,id,reason){
   validate(s);const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");
@@ -319,7 +320,7 @@ const CardCore = (() => {
  async function seal(data,p,kind){if(kind==="backup"){validate(data);await verifyImages(data)}else if(kind==="ledger")validateLedger(data);else fail("不正なファイル種別です。");const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await key(p,salt);const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad(kind,data.version)},k,enc.encode(JSON.stringify(data)));return JSON.stringify({format:"card-app",version:data.version,kind,salt:b64(salt),iv:b64(iv),cipher:b64(new Uint8Array(ct))})}
  async function open(text,p,kind,onDroppedSettings=()=>{}){passOK(p);let envelope;try{envelope=JSON.parse(text)}catch{fail("JSON形式が不正です。")};if(!exact(envelope,["format","version","kind","salt","iv","cipher"])||envelope.format!=="card-app"||![1,2,VERSION].includes(envelope.version)||envelope.kind!==kind)fail("ファイル種別または版が違います。");const salt=unb64(envelope.salt),iv=unb64(envelope.iv),ct=unb64(envelope.cipher);if(salt.length!==16||iv.length!==12||ct.length<16)fail("暗号化ファイルが破損しています。");let value;try{const k=await key(p,salt);value=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:aad(kind,envelope.version)},k,ct)))}catch{fail("パスフレーズが違うか、ファイルが破損しています。")};if(value?.version!==envelope.version)fail("封筒と保存形式の版が一致しません。");if(kind==="backup"){let dropped=0;if(value.version===VERSION){const cleaned=cleanSettings(value.settings);value.settings=cleaned.settings;dropped=cleaned.dropped}validate(value);await verifyImages(value);if(dropped)onDroppedSettings(dropped);return value}return validateLedger(value)}
  async function verifyLedger(text,p,pin){if(!/^[0-9a-f]{64}$/i.test(pin)||await digest(text)!==pin.toLowerCase())fail("削除管理ファイルと照合コードが一致しません。");return open(text,p,"ledger")}
- return {empty,validate,upgrade,add,addTexts,edit,cancelCorrection,remove,removePart,relations,createPerson,linkPerson,unlinkPerson,deletePerson,reviewSnapshot,evidenceFor,search,searchWarning,meetingMatches,meetingQuery,contactPreview,cleanSettings,setSettings,ledger,combine,seal,open,digest,verifyLedger,recoveryKey,paperCode,parsePaper,paperLedger,normalizeRecovery,image,imageHashes,verifyImages,FIELDS,LIMIT}
+ return {empty,validate,upgrade,add,addTexts,addPhotos,edit,cancelCorrection,remove,removePart,relations,createPerson,linkPerson,unlinkPerson,deletePerson,reviewSnapshot,evidenceFor,search,searchWarning,meetingMatches,meetingQuery,contactPreview,cleanSettings,setSettings,ledger,combine,seal,open,digest,verifyLedger,recoveryKey,paperCode,parsePaper,paperLedger,normalizeRecovery,image,imageHashes,verifyImages,FIELDS,LIMIT}
 })();
 </script>
 <script>
@@ -1106,7 +1107,27 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
 // Only when the owner leaves the box ticked, names and mail addresses go to Claude to get their readings.
 (()=>{
  const file=$("moveFile"),button=$("moveGo"),says=$("moveStatus"),wish=$("moveYomi"),one=v=>(v??"").normalize("NFC").replace(/[\u0000-\u001f\u007f\s]+/g," ").trim();
- const read=new Map();let list=[];
+ const read=new Map();let list=[],shots=[];
+ // Photos: one file holding the pictures with the name and mail address printed on each card.
+ // A picture is attached only when exactly one card here and exactly one picture fit together.
+ const keysOf=(name,mail)=>[mail&&JSON.stringify([same(name),mail]),mail&&"m"+mail,"n"+same(name)].filter(Boolean);
+ function pair(all){
+  const rest=new Map(all.map((p,i)=>[i,p])),left=new Map(state.cards.filter(c=>c.bindings).map(c=>[c.id,c])),pairs=[],shotsAll=new Map(rest),cardsAll=new Map(left);let had=0;
+  for(const level of [0,1,2]){const group=(entries,get)=>{const g=new Map();for(const [id,x] of entries){const [name,mail]=get(x),k=level===2?"n"+same(name):mail?keysOf(name,mail)[level]:"";if(k)g.set(k,[...(g.get(k)??[]),id])}return g},p=group(shotsAll,x=>[x.name,x.email]),c=group(cardsAll,x=>[x.current.name,x.current.email.trim().toLowerCase()]);
+   for(const [k,ids] of p){const to=c.get(k);if(ids.length!==1||to?.length!==1||!rest.has(ids[0])||!left.has(to[0]))continue;const shot=rest.get(ids[0]),card=left.get(to[0]);if(level===2&&shot.email&&card.current.email&&shot.email!==card.current.email.trim().toLowerCase())continue;
+    rest.delete(ids[0]);left.delete(to[0]);const front=card.front?null:shot.front,back=card.back||!shot.back?null:shot.back;if(front||back)pairs.push({id:card.id,front,back});else had++}}
+  return {pairs,had,lone:[...rest.values()]}
+ }
+ async function pictures(f){
+  let d;try{d=JSON.parse(await f.text())}catch{}if(d?.kind!=="bizcard-photos"||!Array.isArray(d.cards))throw new Error("写真のファイルではないようです。");
+  return d.cards.map(c=>{if(typeof c?.name!=="string"||typeof c.email!=="string")throw new Error("写真のファイルが壊れているようです。");const pic=v=>v==null?null:C.image("data:image/jpeg;base64,"+v);return {name:one(c.name),email:one(c.email).toLowerCase(),front:pic(c.front),back:pic(c.back)}})
+ }
+ const showShots=()=>{const r=pair(shots),n=r.pairs.length;button.hidden=!n;button.textContent=n+"枚に写真を付ける";say(shots.length+"枚分の写真が見つかりました。"+(r.had?r.had+"枚は、もう写真が付いています。":"")+(r.lone.length?"次の"+r.lone.length+"枚は、合う名刺が1つに決まらないので付けません："+r.lone.map(p=>p.name||"名前なし").join("、"):""));};
+ async function attach(){
+  const {pairs}=pair(shots);if(!pairs.length){showShots();return}
+  if(!confirm(pairs.length+"枚の名刺に写真を付けます。\n\n写真はGoogleドライブの「BizCard 名刺写真」にも自動で入ります。\n\n続けますか？"))return;
+  guard(async()=>{button.disabled=file.disabled=true;try{say("写真を付けています…");const ready=[];for(const p of pairs)ready.push({front:p.front,back:p.back,hashes:await C.imageHashes(p.front,p.back,p.id)});await mutate(s=>{C.addPhotos(s,ready);return {value:null}});shots=[];file.value="";button.hidden=true;say(ready.length+"枚に写真を付けました。");$("backupDialog").close();tell(ready.length+"枚の名刺に写真を付けました。Googleへの保存は、このまま少しずつ進みます。アプリを開いたままにしてください。");scrollTo(0,0)}finally{button.disabled=file.disabled=false}},m=>say(m+" まだ1枚も付けていません。",true))
+ }
  async function unzip(blob){
   const all=new Uint8Array(await blob.arrayBuffer()),v=new DataView(all.buffer),bad=()=>{throw new Error("Excelのファイルとして読めませんでした。myBridgeで「Excel」を選んで書き出したファイルを選んでください。")};
   let end=all.length-22;while(end>=0&&v.getUint32(end,true)!==0x06054b50)end--;if(end<0)bad();
@@ -1137,12 +1158,13 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  const say=(t,bad=false)=>{says.textContent=t;says.classList.toggle("error",bad)};
  const show=()=>{const n=list.length?fresh().length:0;button.hidden=!n;button.textContent=n+"枚を入れる";if(list.length)say(list.length+"枚の名刺が見つかりました。"+(list.length-n?(list.length-n)+"枚はもう入っているので、入れません。":""))};
  file.onchange=async()=>{
-  list=[];button.hidden=true;const f=file.files[0];if(!f||!state)return;say("ファイルを読んでいます…");
+  list=[];shots=[];button.hidden=true;const f=file.files[0];if(!f||!state)return;say("ファイルを読んでいます…");
   try{
+   if(await f.slice(0,1).text()==="{"){if(f.size>200e6)throw new Error("ファイルが大きすぎます。");shots=await pictures(f);showShots();return}
    if(f.size>30e6)throw new Error("ファイルが大きすぎます。");const rows=await table(f),head=rows.shift()??{},col={};for(const k in head)col[one(head[k])]??=k;
    if(!col["名前"]||!col["会社名"])throw new Error("myBridgeのExcelではないようです。「名前」と「会社名」の列が見つかりません。");
    list=rows.map(r=>card(k=>r[col[k]]??"")).filter(f=>f.name);if(!list.length)throw new Error("名刺が1枚も入っていませんでした。");show()
-  }catch(error){list=[];say(error.message,true)}
+  }catch(error){list=[];shots=[];say(error.message,true)}
  };
  // the reading, and the space between family and given name, for up to 60 people at a time
  async function readings(all){
@@ -1154,7 +1176,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   const ends=await Promise.allSettled([work(),work(),work()]),lost=ends.find(e=>e.status==="rejected");if(lost)throw lost.reason
  }
  button.onclick=()=>{
-  if(busy||!state)return;const all=fresh();if(!all.length){show();return}
+  if(busy||!state)return;if(shots.length){attach();return}const all=fresh();if(!all.length){show();return}
   if(wish.checked&&!aiKey()){say("よみがなを付けるには、先に「手入力」→「読み取りの設定」でキーを保存してください。よみがななしで入れるなら、チェックを外してください。",true);return}
   if(!confirm(all.length+"枚をBizCardに入れます。\n\nそのあと、Googleコンタクトと「BizCard 名刺一覧」の表にも自動で登録します。もう居る人は追加しません。\n\n続けますか？"))return;
   guard(async()=>{
