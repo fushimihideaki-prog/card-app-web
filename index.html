@@ -1062,21 +1062,39 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  box.addEventListener("input",e=>{turn++;searching=false;clearTimeout(pause);const text=box.value.trim();if(!text){found=null;render();return}
   if([...text].length>1){searching=!!aiKey()&&navigator.onLine;pause=setTimeout(look,e.isComposing?1500:1000)}put(text,answered===state.rev&&answers.get(text)||[])});
  // Voice: tap, speak, and the search starts by itself when the voice stops. A second tap ends it early.
- const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;let live=null;
+ // iPhones can leave the first listening half open, and the next one then hears nothing: every listening is
+ // closed for certain before another starts, and one that stays deaf is replaced without the owner noticing.
+ const Voice=window.SpeechRecognition||window.webkitSpeechRecognition,later=ms=>new Promise(r=>setTimeout(r,ms));let live=null,open=null,worked=false;
+ const close=()=>{const old=open;if(!old)return Promise.resolve();open=null;for(const k of ["onstart","onresult","onerror","onspeechstart","onsoundstart"])old[k]=null;
+  return new Promise(done=>{const t=setTimeout(done,700);old.onend=()=>{clearTimeout(t);done()};if(old.over){clearTimeout(t);done()}else try{old.abort()}catch{clearTimeout(t);done()}})};
+ let closing=Promise.resolve(),waiting=0;const release=()=>{waiting++;return closing=Promise.all([closing,close()]).then(()=>{waiting--})};
  mic.onclick=()=>{
   if(live){live.finish();return}
   if(!Voice){tell("この端末のブラウザには、声を聞き取る機能がありません。",true);return}
-  box.blur();let timer=0,heard=false;const v=new Voice();v.lang="ja-JP";v.interimResults=true;v.continuous=false;
-  const end=problem=>{if(live!==session)return;live=null;clearTimeout(timer);mic.classList.remove("on");mic.setAttribute("aria-pressed","false");box.placeholder=hint;if(heard){tell("");go()}else tell(problem||"聞き取れませんでした。",true)};
-  const wait=(ms,problem)=>{clearTimeout(timer);timer=setTimeout(()=>{try{v.abort()}catch{}end(problem)},ms)};
-  const session={finish(){try{v.stop()}catch{}wait(1500)}};live=session;
-  v.onstart=()=>wait(12000);
-  v.onresult=e=>{if(live!==session)return;heard=true;box.value=[...e.results].map(r=>r[0].transcript).join("");render();clearTimeout(timer);timer=setTimeout(()=>session.finish(),1800)};
-  v.onerror=e=>{if(e.error==="no-speech"||e.error==="aborted")end();else end(e.error==="not-allowed"?"マイクの使用が許可されていません。端末の設定で、マイクを許可してください。":"マイクを使えませんでした（"+e.error+"）。")};
-  v.onend=()=>end();
-  mic.classList.add("on");mic.setAttribute("aria-pressed","true");box.value="";box.placeholder="聞いています…";tell("");render();
-  wait(8000,"マイクを使えませんでした（no-start）。");try{v.start()}catch(error){end("マイクを使えませんでした（"+error.name+"）。")}
+  box.blur();turn++;searching=false;clearTimeout(pause);let timer=0,deaf=0,heard=false,tries=0,trail="";
+  const session={finish(){try{open?.stop()}catch{}wait(1500)},drop(){live=null;quiet()}};live=session;
+  const quiet=()=>{clearTimeout(timer);clearTimeout(deaf);mic.classList.remove("on");mic.setAttribute("aria-pressed","false");box.placeholder=hint;release()};
+  const end=problem=>{if(live!==session)return;live=null;quiet();if(heard){worked=true;tell("");go()}else tell(problem||"聞き取れませんでした（"+trail+"）。もう一度マイクを押してください。",true)};
+  const wait=(ms,problem)=>{clearTimeout(timer);timer=setTimeout(()=>end(problem),ms)};
+  const again=async()=>{if(live!==session||heard||tries>2)return;release();await closing;
+   if(tries===2&&worked)try{const s=await navigator.mediaDevices.getUserMedia({audio:true});for(const t of s.getTracks())t.stop();trail+="g"}catch{trail+="x"}
+   await later(250);if(live===session&&!heard)begin()};
+  const begin=()=>{
+   const v=new Voice();open=v;tries++;trail+=tries;v.lang="ja-JP";v.interimResults=true;v.continuous=false;const mine=()=>live===session&&open===v;
+   const listen=()=>{clearTimeout(deaf);if(tries<3)deaf=setTimeout(again,3500)};
+   v.onstart=()=>{if(mine()){trail+="s";wait(14000);listen()}};
+   v.onspeechstart=()=>{if(mine()){trail+="v";clearTimeout(deaf);deaf=setTimeout(again,6000)}};
+   v.onresult=e=>{if(!mine())return;const text=[...e.results].map(r=>r[0].transcript).join("");if(!text.trim())return;heard=true;clearTimeout(deaf);box.value=text;render();clearTimeout(timer);timer=setTimeout(()=>session.finish(),1800)};
+   v.onerror=e=>{v.over=true;if(!mine())return;trail+="-"+e.error;if(heard)end();else if(e.error==="not-allowed")end("マイクの使用が許可されていません。端末の設定で、マイクを許可してください。");else if(tries<3&&e.error!=="no-speech"&&e.error!=="service-not-allowed")again();else end()};
+   v.onend=()=>{v.over=true;if(!mine())return;trail+="e";if(heard||tries>2)end();else again()};
+   listen();try{v.start()}catch(error){v.over=true;trail+="-"+error.name;if(tries<3)again();else end()}
+  };
+  mic.classList.add("on");mic.setAttribute("aria-pressed","true");box.value="";found=null;box.placeholder="聞いています…";tell("");render();wait(16000);
+  // started inside the tap itself whenever nothing is left to close
+  if(!open&&!waiting)begin();else release().then(()=>{if(live===session)begin()})
  };
+ box.addEventListener("input",()=>live?.drop());
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){live?.drop();release()}});
 })();
 </script>
 <script>
