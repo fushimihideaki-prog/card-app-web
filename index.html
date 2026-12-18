@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#265e46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>名刺帖 — オフライン名刺管理</title>
+<style>
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:#20332c;background:#f4f6f2;--accent:#265e46;--border:#d6ded6;--muted:#62736a}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button,input,textarea{border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;color:inherit;background:white}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #708eec;outline-offset:2px}button.primary{color:white;background:var(--accent);border-color:var(--accent);font-weight:650}button.danger{color:#a72e32}header{background:#fff;border-bottom:1px solid var(--border)}.header{max-width:1280px;margin:auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:750;letter-spacing:.04em}.sub{font-size:13px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.shell{max-width:1280px;margin:auto;padding:28px 32px;display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:24px}.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;min-width:0}.search{display:flex;flex-direction:column;gap:10px}h1,h2,h3,p{margin:0}h1{font-size:24px}h2{font-size:19px}h3{font-size:14px}.items{display:grid;gap:8px;max-height:70vh;overflow:auto;margin-top:10px}.item{display:block;text-align:left;width:100%;border-radius:10px;padding:12px}.item[aria-current=true]{border:2px solid var(--accent);background:#eef5ee;padding:11px}.item strong{display:block;font-size:16px}.item span{display:block;color:var(--muted);overflow-wrap:anywhere}.empty{padding:36px 10px;color:var(--muted);text-align:center}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.images{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.image{border:1px solid var(--border);border-radius:10px;overflow:hidden;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f6f4}.image img{display:block;width:100%;max-height:320px;object-fit:contain}.image span{color:var(--muted);font-size:12px;padding:6px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.fields div{min-width:0}.fields p{overflow-wrap:anywhere;white-space:pre-wrap}.full{grid-column:1/-1}.muted{color:var(--muted);font-size:13px}.notice{max-width:1216px;margin:12px auto 0;padding:12px 18px;background:#e6f1e7;border:1px solid #bfd3c4;border-radius:10px}.notice.error{background:#fff0e8;border-color:#e5b6a1}.notice[hidden], [hidden]{display:none!important}dialog{width:min(700px,calc(100vw - 30px));max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:16px;color:inherit;padding:24px;box-shadow:0 20px 60px #0003}dialog::backdrop{background:#18362988}.form{display:grid;gap:12px;margin-top:14px}.form label{display:grid;gap:5px;font-weight:600}.form input,.form textarea{width:100%;font-weight:400}.form input[type=checkbox]{width:auto}.form .check{display:flex;align-items:center;font-weight:400}.form textarea{min-height:90px;resize:vertical}.divider{border-top:1px solid var(--border);margin-top:18px;padding-top:16px}.history{font-size:13px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.history li{margin-bottom:8px}code{overflow-wrap:anywhere;user-select:all}footer{max-width:1280px;margin:auto;padding:0 32px 25px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.shell{grid-template-columns:1fr;padding:15px}.header{padding:15px;align-items:flex-start;flex-direction:column}.items{max-height:35vh}.panel{padding:16px}.images,.fields{grid-template-columns:1fr}.notice{margin:8px 15px}footer{padding:0 15px 25px}}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}header{padding-top:env(safe-area-inset-top)}
+@media(max-width:760px){input,textarea,button{font-size:16px}dialog{max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto}}
+#downloadLinks a{display:block;overflow-wrap:anywhere;padding:.5rem 0;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="header"><div><div class="brand">名刺帖</div><div class="sub">名刺は端末内に保存 · データ送信なし</div></div><div class="toolbar"><button id="backupOpen" disabled>バックアップ・復元</button><button id="new" class="primary" disabled>＋ 名刺を登録</button></div></div></header>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<main class="shell">
+<section class="panel search" aria-label="名刺一覧"><div class="line"><h2>名刺一覧</h2><span id="count" class="muted"></span></div><label for="query" class="muted">氏名・組織・会った日・場所・メモ</label><input id="query" placeholder="名刺を検索" type="search" disabled><label for="meetingPeriod" class="muted">会った時期（YYYY-MM または YYYY-MM-DD）</label><input id="meetingPeriod" placeholder="例：2026-11" disabled><label for="dateScope" class="muted">対象日</label><select id="dateScope" disabled><option value="both">名刺交換日・初回面談日</option><option value="given">名刺交換日</option><option value="firstMet">初回面談日</option></select><label for="imageFilter" class="muted">画像取得状況</label><select id="imageFilter" disabled><option value="all">すべて</option><option value="none">画像なし（両面未取得）</option><option value="partial">片面のみ</option></select><p id="searchContext" class="muted"></p><div id="items" class="items"></div></section>
+<section id="detail" class="panel" aria-label="名刺の詳細"><p class="empty">読み込み中です。</p></section>
+</main>
+<footer><p id="offlineStatus" role="status">オフライン準備状態を確認中…</p>ブラウザのデータ削除・別プロファイル・端末故障に備え、暗号化バックアップと最新の削除管理ファイルを別途保管してください。</footer>
+<dialog id="editDialog" aria-labelledby="editTitle"><div class="line"><h2 id="editTitle">名刺を登録</h2><button id="editClose" type="button">閉じる</button></div><form id="cardForm" class="form">
+<div class="fields"><label>氏名<input id="name" required maxlength="200" autocomplete="off"></label><label>組織<input id="org" maxlength="300" autocomplete="off"></label><label>会った日（種別未指定・旧版互換）<input id="met" type="date"></label><label>名刺交換日（年月または年月日）<input id="given" placeholder="YYYY-MM[-DD]" maxlength="10"></label><label>初回面談日（年月または年月日）<input id="firstMet" placeholder="YYYY-MM[-DD]" maxlength="10"></label><label>電話（名刺記載）<input id="phone" maxlength="200"></label><label>メール（名刺記載）<input id="email" maxlength="320"></label><label>場所<input id="place" maxlength="300"></label></div>
+<label>メモ<textarea id="memo" maxlength="10000"></textarea></label>
+<div id="imageInputs" class="fields"><label>表面画像（任意）<input id="front" type="file" accept="image/*"></label><label>裏面画像（任意）<input id="back" type="file" accept="image/*"></label><p class="full muted">スマホの画像選択からカメラ撮影または写真を選べます（端末によります）。JPEG・PNG・WebP、各8 MBまで。HEIC等は対応形式に変換してから選択してください。登録後の画像は原本として保持します。</p></div>
+<label id="reasonWrap" hidden>訂正理由<input id="reason" maxlength="500" autocomplete="off"></label>
+<p id="editError" class="muted" role="alert"></p><button id="save" class="primary" type="submit">保存</button></form></dialog>
+<dialog id="backupDialog" aria-labelledby="backupTitle"><div class="line"><h2 id="backupTitle">バックアップ・復元</h2><button id="backupClose">閉じる</button></div>
+<div class="form"><label>バックアップ用パスフレーズ<input id="pass" type="password" autocomplete="new-password"></label><p class="muted">12文字以上のパスフレーズ、生成した復旧鍵、または紙の復旧コードを入力。端末には保存しません。</p>
+<button id="generateRecovery" type="button">新しい復旧鍵を生成</button><div id="keyBox" hidden><p class="muted">復旧鍵（新しい暗号化ファイルを作るための鍵。安全な別の場所に保管。既存の暗号化ファイルには以前の鍵が必要です。）</p><code id="recoveryKey"></code></div>
+<button id="exportBackup" class="primary">暗号化バックアップを保存</button><button id="exportLedger">最新の削除管理ファイルを保存</button>
+<div id="pinBox" hidden><p class="muted">復元時に必要な照合コード（最新のものを管理ファイルとは別に保管）</p><code id="pin"></code></div>
+<div id="paperBox" hidden><p class="muted">紙の復旧コード：以下の1行を正確に記録し、暗号化バックアップ・管理ファイルとは別に保管してください。次の世代では再生成が必要です。</p><code id="paperCode"></code></div>
+<p id="ledgerStatus" class="muted"></p>
+</div><div class="divider form"><h3>バックアップの復元</h3><label>暗号化バックアップファイル<input type="file" id="importBackup" accept=".json,application/json"></label><label>最新の削除管理ファイル（空の環境・新しい世代には必須）<input type="file" id="importLedger" accept=".json,application/json"></label><label>最新の照合コード（紙の復旧コードに含まれる場合は省略可）<input id="importPin" autocomplete="off" maxlength="64"></label><label class="check"><input type="checkbox" id="allowOld">古い世代からの取り込みを明示的に許可する</label><p class="muted">現在ある名刺・訂正を上書きせず、削除済みIDは取り込みません。</p><button id="restore">復元する</button></div><div id="downloadLinks" aria-label="暗号化ファイルの保存リンク"></div><p id="backupError" role="alert" class="muted"></p></dialog>
+<script id="core">
+"use strict";
+const CardCore = (() => {
+ const VERSION=3, OLD_FIELDS=["name","org","met","place","memo"], FIELDS=[...OLD_FIELDS,"given","firstMet","phone","email"], MAX=[200,300,10,300,10000,10,10,200,320], LIMIT=8*1024*1024, ITER=600000;
+ const enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+ const fail=m=>{throw new Error(m)};
+ const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+ const exact=(x,keys)=>obj(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+ const str=(x,max)=>typeof x==="string"&&x.length<=max;
+ const validID=x=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
+ const integer=x=>Number.isSafeInteger(x)&&x>=0;
+ const validDate=x=>x===""||(/^\d{4}-\d{2}-\d{2}$/.test(x)&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x);
+ const validMeeting=x=>x===""||(/^\d{4}-\d{2}$/.test(x)?validDate(x+"-01"):validDate(x));
+ const validTime=x=>typeof x==="string"&&!Number.isNaN(Date.parse(x))&&new Date(x).toISOString()===x;
+ const b64=bytes=>{let s="";for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)};
+ const unb64=s=>{if(typeof s!=="string"||s.length%4!==0||! /^[A-Za-z0-9+/]*={0,2}$/.test(s))fail("ファイル形式が不正です。");return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+ const validHash=x=>typeof x==="string"&&/^[0-9a-f]{64}$/.test(x);
+ const hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+ const digest=async value=>hex(await crypto.subtle.digest("SHA-256",typeof value==="string"?enc.encode(value):value));
+ const newID=()=>crypto.randomUUID();
+ const preparedImages=new WeakMap();
+ function defaultSettings(){return {dateScope:"both",imageFilter:"all"}}
+ function cleanSettings(input){if(!obj(input))fail("設定形式が不正です。");const settings=defaultSettings();let dropped=0;for(const k of Object.keys(input)){if(k==="dateScope"&&["both","given","firstMet"].includes(input[k]))settings[k]=input[k];else if(k==="imageFilter"&&["all","none","partial"].includes(input[k]))settings[k]=input[k];else dropped++}return {settings,dropped}}
+ function setSettings(s,raw){validate(s);if(s.version!==VERSION)fail("設定には最新版が必要です。");const c=cleanSettings(raw);if(c.dropped)fail("未対応の設定です。");if(!exact(raw,Object.keys(defaultSettings())))fail("設定項目が不足しています。");if(JSON.stringify(c.settings)===JSON.stringify(s.settings))return false;s.settings=c.settings;s.rev++;return true}
+ function empty(){return {version:VERSION,vault:newID(),rev:0,cards:[],deleted:[],relations:{people:[],links:[],history:[]},settings:defaultSettings()}}
+ function fields(raw,version=VERSION){const out={},keys=version<3?OLD_FIELDS:FIELDS;for(const [i,key] of keys.entries()){const v=raw[key]===undefined&&i>=OLD_FIELDS.length?"":raw[key];if(!str(v,MAX[i]))fail("入力項目が長すぎるか不正です。");out[key]=v.trim()}if(!out.name||!validDate(out.met)||(version>=3&&(!validMeeting(out.given)||!validMeeting(out.firstMet))))fail("氏名と日付を確認してください。");return out}
+ function image(x){if(x===null)return null;
+  if(typeof x!=="string"||x.length>Math.ceil(LIMIT/3)*4+40)fail("画像が大きすぎます。");
+  const m=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(x);if(!m)fail("画像形式が不正です。");
+  const b=unb64(m[2]);if(b.length>LIMIT||b.length<12)fail("画像サイズが不正です。");
+  const ok=m[1]==="png"?[137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v):m[1]==="jpeg"?b[0]===255&&b[1]===216&&b[2]===255: String.fromCharCode(...b.slice(0,4))==="RIFF"&&String.fromCharCode(...b.slice(8,12))==="WEBP";
+  if(!ok)fail("画像形式と内容が一致しません。");return x
+ }
+ async function imageHashes(front,back,id=newID()){
+  if(!validID(id))fail("名刺IDが不正です。");const out={id,front:null,back:null,boundFront:null,boundBack:null};
+  for(const [side,raw] of [["front",front],["back",back]])if(raw!==null){out[side]=await digest(image(raw));out[side==="front"?"boundFront":"boundBack"]=await digest("card-app-image|"+id+"|"+side+"|"+raw)}
+  Object.freeze(out);preparedImages.set(out,{front,back});return out
+ }
+ async function verifyImages(state){validate(state);for(const c of state.cards){const h=await imageHashes(c.front,c.back,c.id);if(h.front!==c.hashes.front||h.back!==c.hashes.back||(c.bindings&&(h.boundFront!==c.bindings.front||h.boundBack!==c.bindings.back)))fail("名刺画像の照合に失敗しました。")}}
+ function validate(state){
+  if(!((state?.version===1&&exact(state,["version","vault","rev","cards","deleted"]))||(state?.version===2&&exact(state,["version","vault","rev","cards","deleted","relations"]))||(state?.version===VERSION&&exact(state,["version","vault","rev","cards","deleted","relations","settings"])))||!validID(state.vault)||!integer(state.rev)||!Array.isArray(state.cards)||!Array.isArray(state.deleted))fail("未対応または破損した保存形式です。");
+  const seen=new Set(),deleted=validateMarkers(state.deleted,state.rev),keys=state.version<3?OLD_FIELDS:FIELDS;
+  if(state.version===VERSION&&(!exact(state.settings,Object.keys(defaultSettings()))||cleanSettings(state.settings).dropped))fail("設定項目が不正です。");
+  for(const c of state.cards){
+   if(!((state.version===1&&exact(c,["id","original","current","front","back","hashes","created","history"]))||(state.version>=2&&((exact(c,["id","original","current","front","back","hashes","bindings","created","history"])&&c.bindings!==null)||(exact(c,["id","original","current","front","back","hashes","bindings","legacyUnbound","created","history"])&&c.legacyUnbound===true&&c.bindings===null))))||!validID(c.id)||seen.has(c.id)||deleted.has("card:"+c.id)||!validTime(c.created)||!Array.isArray(c.history))fail("名刺データが不正です。");
+   seen.add(c.id);for(const f of [c.original,c.current]){if(!exact(f,keys)||JSON.stringify(fields(f,state.version))!==JSON.stringify(Object.fromEntries(keys.map(k=>[k,f[k]]))))fail("名刺項目が不正です。")}
+   image(c.front);image(c.back);if(!exact(c.hashes,["front","back"])||!["front","back"].every(side=>c[side]===null?c.hashes[side]===null:validHash(c.hashes[side])))fail("画像の照合情報が不正です。");if(c.bindings&&(!exact(c.bindings,["front","back"])||!["front","back"].every(side=>c[side]===null?c.bindings[side]===null:validHash(c.bindings[side]))))fail("面と名刺IDの照合情報が不正です。");let reconstruction={...c.original},prior=null;
+   for(const h of c.history){if(!(exact(h,["at","reason","changes"])||(exact(h,["at","reason","changes","action"])&&h.action==="cancel"))||!validTime(h.at)||!str(h.reason,500)||!h.reason.trim()||!Array.isArray(h.changes)||!h.changes.length)fail("訂正履歴が不正です。");
+    const used=new Set();for(const change of h.changes){if(!exact(change,["field","old","new"])||!keys.includes(change.field)||used.has(change.field)||change.old!==reconstruction[change.field]||change.old===change.new||!str(change.new,MAX[FIELDS.indexOf(change.field)]))fail("訂正履歴が不正です。");used.add(change.field);reconstruction[change.field]=change.new}fields(reconstruction,state.version);
+    if(h.action==="cancel"&&(!prior||prior.action==="cancel"||prior.changes.length!==h.changes.length||!h.changes.every(ch=>prior.changes.some(p=>p.field===ch.field&&p.old===ch.new&&p.new===ch.old))))fail("取消履歴が不正です。");prior=h;
+   }
+   if(keys.some(k=>reconstruction[k]!==c.current[k]))fail("訂正履歴と現在値が一致しません。");
+  }validateRelations(state,deleted);return state
+ }
+ function add(s,raw,front,back,hashes){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const f=fields(raw);if(!exact(hashes,["id","front","back","boundFront","boundBack"])||!validID(hashes.id)||!preparedImages.has(hashes)||preparedImages.get(hashes).front!==front||preparedImages.get(hashes).back!==back)fail("画像取込みの照合情報がありません。");const id=hashes.id;if(s.deleted.some(d=>typeof d==="string"?d===id:d.id===id)||s.cards.some(c=>c.id===id))fail("IDが重複しました。");s.cards.push({id,original:f,current:{...f},front:image(front),back:image(back),hashes:{front:hashes.front,back:hashes.back},bindings:{front:hashes.boundFront,back:hashes.boundBack},created:new Date().toISOString(),history:[]});s.rev++;return id}
+ function edit(s,id,raw,reason){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");const f=fields(raw),changes=FIELDS.filter(k=>f[k]!==c.current[k]).map(k=>({field:k,old:c.current[k],new:f[k]}));if(!changes.length)return false;if(!str(reason,500)||!reason.trim())fail("訂正理由を入力してください。");c.history.push({at:new Date().toISOString(),reason:reason.trim(),changes});c.current=f;s.rev++;return true}
+ function cancelCorrection(s,id,reason){
+  validate(s);const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");
+  const last=c.history.at(-1);if(!last||last.action==="cancel")fail("取消できる最新訂正がありません。");
+  if(!str(reason,500)||!reason.trim())fail("取消理由を入力してください。");
+  const changes=last.changes.map(ch=>({field:ch.field,old:ch.new,new:ch.old}));const current={...c.current};for(const ch of changes)current[ch.field]=ch.new;
+  fields(current);c.history.push({at:new Date().toISOString(),reason:reason.trim(),changes,action:"cancel"});c.current=current;s.rev++;return true
+ }
+ function remove(s,id){validate(s);if(!s.cards.some(c=>c.id===id))fail("名刺がありません。");s.cards=s.cards.filter(c=>c.id!==id);if(s.relations){s.relations.links=s.relations.links.filter(x=>x.cardId!==id);s.relations.history=s.relations.history.filter(x=>x.cardId!==id)}if(!s.deleted.includes(id))s.deleted.push(id);s.rev++}
+ const PARTS=["image-front","image-back","memo","corrections","person","link","link-history"];
+ function markerKey(d,rev){
+  if(validID(d))return "card:"+d;
+  if(!exact(d,["kind","id","rev"])||!PARTS.includes(d.kind)||!validID(d.id)||!integer(d.rev)||d.rev<1||d.rev>rev)fail("削除管理情報が不正です。未知の削除種類は復元できません。");
+  return d.kind+":"+d.id+":"+d.rev
+ }
+ function validateMarkers(list,rev){
+  if(!Array.isArray(list))fail("削除管理情報が不正です。");
+  const keys=new Set(list.map(d=>markerKey(d,rev)));
+  if(keys.size!==list.length)fail("削除管理情報が重複しています。");
+  return keys
+ }
+ function redact(card,kind){
+  if(kind==="image-front"||kind==="image-back"){const side=kind.slice(6);card[side]=null;card.hashes[side]=null;if(card.bindings)card.bindings[side]=null}
+  else if(kind==="memo"){
+   const texts=[card.original.memo,card.current.memo,...card.history.flatMap(h=>h.changes.filter(ch=>ch.field==="memo").flatMap(ch=>[ch.old,ch.new]))].filter(Boolean);
+   card.original.memo="";card.current.memo="";
+   card.history=card.history.flatMap(h=>{const changes=h.changes.filter(ch=>ch.field!=="memo");const sensitive=changes.length!==h.changes.length||texts.some(t=>h.reason.includes(t));return changes.length?[{...h,reason:sensitive?"メモ削除により理由を除去":h.reason,changes}]:[]})
+  }else if(kind==="corrections"){card.history=[];card.current={...card.original}}
+  else fail("未知の削除種類です。")
+ }
+ function removePart(s,id,kind){
+  validate(s);if(!["image-front","image-back","memo","corrections"].includes(kind))fail("未知の削除種類です。");
+  const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");
+  const next=structuredClone(c);redact(next,kind);
+  if(JSON.stringify(next)===JSON.stringify(c))return false;
+  s.rev++;s.deleted.push({kind,id,rev:s.rev});s.cards=s.cards.map(c=>c.id===id?next:c);validate(s);return true
+ }
+ function relations(s){return s.relations??{people:[],links:[],history:[]}}
+ function ensureRelations(s){return s.relations??=relations(s)}
+ function validateRelations(s,markers){
+  if(!Object.hasOwn(s,"relations"))return;
+  const r=s.relations;if(!exact(r,["people","links","history"])||![r.people,r.links,r.history].every(Array.isArray))fail("人物と紐付けの保存形式が不正です。");
+  const people=new Set(),cards=new Set(s.cards.map(c=>c.id)),linked=new Set(),events=new Set();
+  for(const p of r.people){if(!exact(p,["id","name","org"])||!validID(p.id)||people.has(p.id)||!str(p.name,200)||!p.name.trim()||!str(p.org,300)||s.deleted.some(d=>typeof d!=="string"&&d.kind==="person"&&d.id===p.id))fail("人物の保存形式が不正です。");people.add(p.id)}
+  for(const l of r.links){if(!exact(l,["cardId","personId","status"])||!cards.has(l.cardId)||!people.has(l.personId)||linked.has(l.cardId)||!["confirmed","review"].includes(l.status))fail("紐付け情報が不正です。");linked.add(l.cardId)}
+  for(const h of r.history){if(!exact(h,["id","cardId","from","to","at","action","reason","evidence"])||!validID(h.id)||events.has(h.id)||!cards.has(h.cardId)||!(h.from===null||people.has(h.from))||!(h.to===null||people.has(h.to))||!validTime(h.at)||!["assign","reassign","unlink","confirm"].includes(h.action)||!str(h.reason,500)||!h.reason.trim()||!Array.isArray(h.evidence)||h.evidence.some(x=>!["name","org","override"].includes(x))||new Set(h.evidence).size!==h.evidence.length)fail("紐付け履歴が不正です。");events.add(h.id)}
+ }
+ function createPerson(s,cardId){validate(s);const c=s.cards.find(c=>c.id===cardId);if(!c)fail("名刺がありません。");const p={id:newID(),name:c.current.name,org:c.current.org};ensureRelations(s).people.push(p);s.rev++;return p.id}
+ function evidenceFor(c,p){const norm=x=>x.normalize("NFKC").toLowerCase().trim();return ["name","org"].filter(k=>c.current[k]&&p[k]&&norm(c.current[k])===norm(p[k]))}
+ function linkPerson(s,cardId,personId,override=false,reason=""){
+  validate(s);const r=ensureRelations(s),c=s.cards.find(c=>c.id===cardId),p=r.people.find(p=>p.id===personId);if(!c||!p)fail("名刺または人物がありません。");
+  if(!str(reason,500))fail("理由が不正です。");const evidence=evidenceFor(c,p),strong=evidence.includes("name")&&evidence.includes("org");
+  if(!strong&&(override!==true||!str(reason,500)||!reason.trim()))fail("一致根拠が不足しています。明示上書きと理由が必要です。");
+  if(!strong)evidence.push("override");const old=r.links.find(l=>l.cardId===cardId);
+  r.links=r.links.filter(l=>l.cardId!==cardId);r.links.push({cardId,personId,status:"confirmed"});
+  r.history.push({id:newID(),cardId,from:old?.personId??null,to:personId,at:new Date().toISOString(),action:old?(old.personId===personId?"confirm":"reassign"):"assign",reason:reason.trim()||"氏名・組織一致",evidence});s.rev++;return true
+ }
+ function unlinkPerson(s,cardId,reason,eraseHistory=false){
+  validate(s);if(!s.cards.some(c=>c.id===cardId)||!str(reason,500)||!reason.trim())fail("名刺と解除理由が必要です。");const r=ensureRelations(s),old=r.links.find(l=>l.cardId===cardId);if(!old&&!eraseHistory)fail("紐付けがありません。");
+  r.links=r.links.filter(l=>l.cardId!==cardId);s.rev++;s.deleted.push({kind:"link",id:cardId,rev:s.rev});
+  if(eraseHistory){r.history=r.history.filter(h=>h.cardId!==cardId);s.deleted.push({kind:"link-history",id:cardId,rev:s.rev})}
+  else r.history.push({id:newID(),cardId,from:old.personId,to:null,at:new Date().toISOString(),action:"unlink",reason:reason.trim(),evidence:[]});
+  validate(s)
+ }
+ function deletePerson(s,id){validate(s);const r=ensureRelations(s);if(!r.people.some(p=>p.id===id))fail("人物がありません。");r.people=r.people.filter(p=>p.id!==id);r.links=r.links.filter(l=>l.personId!==id);r.history=r.history.filter(h=>h.from!==id&&h.to!==id);s.rev++;s.deleted.push({kind:"person",id,rev:s.rev});validate(s)}
+ function reviewSnapshot(s,ids){validate(s);if(!Array.isArray(ids)||!ids.every(validID)||new Set(ids).size!==ids.length)fail("取得結果が不正です。");const r=ensureRelations(s),seen=new Set(ids);let changed=false;for(const l of r.links)if(!seen.has(l.personId)&&l.status!=="review"){l.status="review";changed=true}if(changed)s.rev++;return changed}
+ function mergeRelations(local,saved,deleted,generation,cards,fresh){
+  const people=new Map(),links=new Map(),history=new Map(),live=new Set(cards.map(c=>c.id)),deadPeople=new Set(deleted.filter(d=>typeof d!=="string"&&d.kind==="person").map(d=>d.id));
+  for(const source of fresh?[saved]:[saved,local]){
+   const r=relations(source),keys=validateMarkers(source.deleted,source.rev);
+   for(const p of r.people)if(!deadPeople.has(p.id))people.set(p.id,structuredClone(p));
+   for(const l of r.links)if(live.has(l.cardId)&&!deadPeople.has(l.personId)&&!deleted.some(d=>typeof d!=="string"&&d.kind==="link"&&d.id===l.cardId&&!keys.has(markerKey(d,generation))))links.set(l.cardId,structuredClone(l));
+   for(const h of r.history)if(live.has(h.cardId)&&!deadPeople.has(h.from)&&!deadPeople.has(h.to)&&!deleted.some(d=>typeof d!=="string"&&d.kind==="link-history"&&d.id===h.cardId&&!keys.has(markerKey(d,generation))))history.set(h.id,structuredClone(h));
+  }
+  return {people:[...people.values()],links:[...links.values()].filter(l=>people.has(l.personId)),history:[...history.values()]}
+ }
+ function searchWarning(q){return /先週|先々月|一昨年|来月/.test(q.normalize("NFKC"))?"この期間表現は解釈できません。年月日（YYYY-MM-DD）や文字検索を使用してください。":""}
+ function meetingMatches(c,period,scope="both"){if(!period)return [];if(!validMeeting(period)||!["both","given","firstMet"].includes(scope))fail("検索日付・対象を確認してください。");return (scope==="both"?["given","firstMet"]:[scope]).filter(k=>c.current[k]&&c.current[k].startsWith(period))}
+ function meetingQuery(raw,explicit="",year=new Date().getFullYear()){const q=raw.normalize("NFKC").trim();const m=/^(?:(\d{4})年)?(\d{1,2})月(?:([0-9]{1,2})日)?に会った(?:人)?(?:\s+(.+))?$/.exec(q);const period=m?[m[1]||String(year),m[2].padStart(2,"0"),...(m[3]?[m[3].padStart(2,"0")]:[])].join("-"):explicit.trim();return {q:m?(m[4]||""):q,period,warning:(m&&explicit.trim()&&explicit.trim()!==period)||!validMeeting(period)?"検索日付を一つ、YYYY-MM または YYYY-MM-DD で指定してください。":searchWarning(q)}}
+ function search(s,q,options={}){const scope=options.scope??s.settings?.dateScope??"both",filter=options.imageFilter??s.settings?.imageFilter??"all",parsed=meetingQuery(q,options.period??"",options.year);if(parsed.warning||!["both","given","firstMet"].includes(scope)||!["all","none","partial"].includes(filter))return [];const words=parsed.q.toLowerCase().trim().split(/\s+/).filter(Boolean);const matches=(text,word)=>/^[a-z]$/.test(word)?text.split(/[^a-z0-9]+/).includes(word):text.includes(word);return s.cards.filter(c=>(filter==="all"||(filter==="none"?!c.front&&!c.back:!c.front!==!c.back))&&(!parsed.period||meetingMatches(c,parsed.period,scope).length>0)&&words.every(word=>FIELDS.some(k=>matches((c.current[k]??"").normalize("NFKC").toLowerCase(),word)))).sort((a,b)=>b.created.localeCompare(a.created))}
+ function contactPreview(card,method){if(!["phone","whatsapp","email"].includes(method))fail("連絡手段が不正です。");const value=card.current[method==="email"?"email":"phone"]??"";if(!value)return null;return {method,value,source:"historical-card",simulation:true}}
+ function ledger(s){validate(s);return {version:s.version,vault:s.vault,rev:s.rev,deleted:[...s.deleted]}}
+ function validateLedger(l){if(!exact(l,["version","vault","rev","deleted"])||![1,2,VERSION].includes(l.version)||!validID(l.vault)||!integer(l.rev)||!Array.isArray(l.deleted))fail("削除管理ファイルが不正です。");validateMarkers(l.deleted,l.rev);return l}
+ function combine(local,saved,latest,allowOld=false){
+  validate(local);validate(saved);if(latest)validateLedger(latest);
+  const fresh=local.rev===0&&!local.cards.length&&!local.deleted.length, same=local.vault===saved.vault;
+  if(!fresh&&!same)fail("異なる名刺帳のバックアップは混在できません。");
+  if(latest&&(latest.vault!==saved.vault||latest.rev<saved.rev||(!fresh&&latest.rev<local.rev)))fail("最新の削除管理ファイルとバックアップを確認してください。");
+  if((fresh||saved.rev>local.rev)&&!latest)fail("最新の削除管理ファイルと照合コードが必要です。");
+  const generation=Math.max(fresh?0:local.rev,latest?.rev??0);
+  if(saved.rev<generation&&allowOld!==true)fail("古い世代です。取り込みを明示的に許可してください。");
+  const known=[...(fresh?[]:local.deleted),...saved.deleted], markerMap=new Map(known.map(d=>[markerKey(d,generation),d]));
+  if(latest){const latestKeys=validateMarkers(latest.deleted,latest.rev);if([...markerMap.keys()].some(k=>!latestKeys.has(k)))fail("最新の削除管理ファイルに既知の削除記録が欠けています。");for(const d of latest.deleted)markerMap.set(markerKey(d,generation),d)}
+  const deleted=[...markerMap.values()];
+  const byID=new Map(saved.cards.map(c=>[c.id,{card:c,source:saved}]));if(!fresh)for(const c of local.cards)byID.set(c.id,{card:c,source:local});
+  const cards=[];for(const [id,{card,source}] of byID){
+   if(markerMap.has("card:"+id))continue;
+   const next=upgradeCard(card,source.version),sourceKeys=validateMarkers(source.deleted,source.rev);
+   for(const d of deleted.filter(d=>typeof d!=="string"&&d.id===id&&["image-front","image-back","memo","corrections"].includes(d.kind)).sort((a,b)=>a.rev-b.rev))if(!sourceKeys.has(markerKey(d,generation)))redact(next,d.kind);
+   cards.push(next)
+  }
+  const result={version:VERSION,vault:saved.vault,rev:Math.max(generation,saved.rev)+1,cards,deleted,relations:mergeRelations(local,saved,deleted,generation,cards,fresh),settings:structuredClone((fresh?saved:local).settings??defaultSettings())};return validate(result)
+ }
+ function upgradeCard(c,version){const next=structuredClone(c);if(version===1){next.bindings=null;next.legacyUnbound=true}if(version<3){for(const k of FIELDS.slice(OLD_FIELDS.length)){next.original[k]="";next.current[k]=""}}return next}
+ function upgrade(s){validate(s);if(s.version===VERSION)return s;return validate({...s,version:VERSION,cards:s.cards.map(c=>upgradeCard(c,s.version)),relations:structuredClone(relations(s)),settings:defaultSettings()})}
+ function passOK(p){if(typeof p!=="string"||p.length<12||p.length>1024)fail("パスフレーズは12〜1024文字で入力してください。")}
+ async function recoveryKey(){
+  const token=hex(crypto.getRandomValues(new Uint8Array(32)));
+  return "CARDKEY1-"+token+"-"+(await digest("CARDKEY1-"+token)).slice(0,8)
+ }
+ function normalizeRecovery(value){if(typeof value!=="string")return value;const t=value.trim();return /^CARDREC1[:：]/.test(t)?t.replaceAll("：",":"):t.startsWith("CARDKEY1-")?t:value}
+ async function checkRecoveryKey(value){value=normalizeRecovery(value);
+  const m=/^CARDKEY1-([0-9a-f]{64})-([0-9a-f]{8})$/.exec(value);
+  if(!m||m[2]!== (await digest("CARDKEY1-"+m[1])).slice(0,8))fail("復旧鍵の形式またはチェック値が違います。");return value
+ }
+ async function paperCode(value,l,pin){
+  validateLedger(l);if(!validHash(pin))fail("照合コードが不正です。");
+  const k=await checkRecoveryKey(value),body=["CARDREC1",k,l.vault,String(l.rev),pin].join(":");
+  return body+":"+(await digest(body)).slice(0,16)
+ }
+ async function parsePaper(value){
+  const parts=normalizeRecovery(value).split(":");
+  if(parts.length!==6||parts[0]!=="CARDREC1"||!validID(parts[2])||!/^\d+$/.test(parts[3])||!integer(Number(parts[3]))||String(Number(parts[3]))!==parts[3]||!validHash(parts[4])||parts[5]!== (await digest(parts.slice(0,5).join(":"))).slice(0,16))fail("紙の復旧コードの形式またはチェック値が違います。");
+  return {key:await checkRecoveryKey(parts[1]),vault:parts[2],rev:Number(parts[3]),pin:parts[4]}
+ }
+ async function access(value){
+  value=normalizeRecovery(value);passOK(value);
+  if(value.startsWith("CARDREC1:"))return (await parsePaper(value)).key;
+  if(value.startsWith("CARDKEY1-"))return checkRecoveryKey(value);
+  return value
+ }
+ async function paperLedger(text,value){const p=await parsePaper(value),l=await verifyLedger(text,p.key,p.pin);if(l.vault!==p.vault||l.rev!==p.rev)fail("紙の復旧コードと管理ファイルの名刺帳・世代が一致しません。");return l}
+ async function key(p,salt){const material=await crypto.subtle.importKey("raw",enc.encode(await access(p)),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+ function aad(kind,version=VERSION){return enc.encode("card-app|"+version+"|"+kind+"|PBKDF2-SHA256-"+ITER)}
+ async function seal(data,p,kind){if(kind==="backup"){validate(data);await verifyImages(data)}else if(kind==="ledger")validateLedger(data);else fail("不正なファイル種別です。");const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await key(p,salt);const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad(kind,data.version)},k,enc.encode(JSON.stringify(data)));return JSON.stringify({format:"card-app",version:data.version,kind,salt:b64(salt),iv:b64(iv),cipher:b64(new Uint8Array(ct))})}
+ async function open(text,p,kind,onDroppedSettings=()=>{}){passOK(p);let envelope;try{envelope=JSON.parse(text)}catch{fail("JSON形式が不正です。")};if(!exact(envelope,["format","version","kind","salt","iv","cipher"])||envelope.format!=="card-app"||![1,2,VERSION].includes(envelope.version)||envelope.kind!==kind)fail("ファイル種別または版が違います。");const salt=unb64(envelope.salt),iv=unb64(envelope.iv),ct=unb64(envelope.cipher);if(salt.length!==16||iv.length!==12||ct.length<16)fail("暗号化ファイルが破損しています。");let value;try{const k=await key(p,salt);value=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:aad(kind,envelope.version)},k,ct)))}catch{fail("パスフレーズが違うか、ファイルが破損しています。")};if(value?.version!==envelope.version)fail("封筒と保存形式の版が一致しません。");if(kind==="backup"){let dropped=0;if(value.version===VERSION){const cleaned=cleanSettings(value.settings);value.settings=cleaned.settings;dropped=cleaned.dropped}validate(value);await verifyImages(value);if(dropped)onDroppedSettings(dropped);return value}return validateLedger(value)}
+ async function verifyLedger(text,p,pin){if(!/^[0-9a-f]{64}$/i.test(pin)||await digest(text)!==pin.toLowerCase())fail("削除管理ファイルと照合コードが一致しません。");return open(text,p,"ledger")}
+ return {empty,validate,upgrade,add,edit,cancelCorrection,remove,removePart,relations,createPerson,linkPerson,unlinkPerson,deletePerson,reviewSnapshot,evidenceFor,search,searchWarning,meetingMatches,meetingQuery,contactPreview,cleanSettings,setSettings,ledger,combine,seal,open,digest,verifyLedger,recoveryKey,paperCode,parsePaper,paperLedger,normalizeRecovery,image,imageHashes,verifyImages,FIELDS,LIMIT}
+})();
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), C=CardCore;
+const labels={name:"氏名",org:"組織",met:"会った日（種別未指定）",place:"場所",memo:"メモ",given:"名刺交換日",firstMet:"初回面談日",phone:"電話（名刺記載）",email:"メール（名刺記載）"};
+let db,state,selected=null,editing=null,editingSnapshot=null,busy=false,ledgerExportRevision=null;
+function tell(message,error=false){$("notice").textContent=message;$("notice").classList.toggle("error",error);$("notice").hidden=!message}
+function elem(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function requestDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open("offline-card-app-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("state");r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error("別のタブを閉じてください。"));r.onsuccess=()=>resolve(r.result)})}
+function transaction(fn){return new Promise((resolve,reject)=>{
+ let tx;try{tx=db.transaction("state","readwrite")}catch(e){reject(e);return}const store=tx.objectStore("state"),get=store.get("vault");let result,error;
+ get.onsuccess=()=>{try{let current=C.upgrade(get.result??C.empty());const output=fn(current);const next=output?.state??current;C.validate(next);result={state:next,value:output?.value};store.put(next,"vault")}catch(e){error=e;tx.abort()}};
+ tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(error??tx.error??new Error("保存が中断されました。"));tx.onerror=()=>{};
+})}
+async function mutate(fn){const result=await transaction(fn);state=result.state;render();return result.value}
+function layoutDetail(c){
+ const root=$("detail");root.replaceChildren();if(!c){root.append(elem("p",state.cards.length?"検索条件に合う名刺を選択してください。":"まだ名刺がありません。「名刺を登録」から始められます。","empty"));return}
+ const top=elem("div",undefined,"line"),head=elem("div");head.append(elem("h1",c.current.name),elem("p",c.current.org||"組織未入力","muted"));const actions=elem("div",undefined,"toolbar"),edit=elem("button","訂正"),del=elem("button","削除","danger");edit.id="editSelected";del.id="deleteSelected";edit.onclick=()=>openEdit(c.id);del.onclick=()=>deleteCard(c.id);actions.append(edit,del);top.append(head,actions);root.append(top);if(c.legacyUnbound)root.append(elem("p","旧版画像：取込み時の名刺ID・面の照合値なし（要再確認）","muted"));
+ const images=elem("div",undefined,"images");for(const side of ["front","back"]){const box=elem("div",undefined,"image"),label=side==="front"?"表面":"裏面";if(c[side]){const img=elem("img");img.alt=label+"の名刺画像";img.src=c[side];box.append(img);const wipe=elem("button","画像を削除","danger");wipe.onclick=()=>deletePart(c.id,"image-"+side);box.append(wipe)}else box.append(elem("p","画像未取得","muted"));box.append(elem("span",label));images.append(box)}root.append(images);
+ const fields=elem("div",undefined,"fields");for(const k of ["given","firstMet","met","place","phone","email","memo"]){const group=elem("div",undefined,k==="memo"?"full":"");group.append(elem("h3",labels[k]),elem("p",c.current[k]||"未入力"));if(k==="memo"&&(c.original.memo||c.current.memo||c.history.some(h=>h.changes.some(ch=>ch.field==="memo")))){const wipe=elem("button","メモを削除","danger");wipe.onclick=()=>deletePart(c.id,"memo");group.append(wipe)}fields.append(group)}root.append(fields);const contact=elem("section",undefined,"divider");contact.append(elem("h3","連絡操作（模擬）"),elem("p","現在の連絡先は未確認です。旧名刺の値を使う場合も明示確認が必要です。外部アプリは起動しません。","muted"));for(const [method,label] of [["phone","電話"],["whatsapp","WhatsApp"],["email","メール"]]){const p=C.contactPreview(c,method);if(!p)continue;const b=elem("button",label+"（模擬）: "+p.value);b.onclick=()=>{if(busy)return;const current=state.cards.find(x=>x.id===c.id);const now=current&&C.contactPreview(current,method);if(!now||now.value!==p.value){tell("連絡先が変更されました。再確認してください。",true);return}if(confirm(label+"：旧名刺記載 "+p.value+"（現在未確認）での操作を模擬しますか？"))tell("模擬操作が完了しました。発信・送信・外部起動は行っていません。")};contact.append(b)}root.append(contact);root.append(personDetail(c));
+ if(c.history.length){const area=elem("details",undefined,"divider"),summary=elem("summary","訂正履歴（"+c.history.length+"件）"),list=elem("ol",undefined,"history");for(const h of [...c.history].reverse()){const li=elem("li",h.at.replace("T"," ").slice(0,19)+" UTC · "+(h.action==="cancel"?"取消 · ":"")+h.reason);for(const change of h.changes)li.append(elem("div",labels[change.field]+": "+change.old+" → "+change.new));list.append(li)}const wipe=elem("button","訂正履歴を削除して原本に戻す","danger");wipe.onclick=()=>deletePart(c.id,"corrections");area.append(summary,list);if(c.history.at(-1).action!=="cancel"){const undo=elem("button","最新訂正を取消");undo.onclick=()=>cancelEdit(c.id);area.append(undo)}area.append(wipe);root.append(area)}
+}
+function personDetail(c){
+ const box=elem("section",undefined,"divider"),r=C.relations(state),link=r.links.find(l=>l.cardId===c.id),person=r.people.find(p=>p.id===link?.personId);
+ box.append(elem("h3","人物の紐付け"),elem("p",person?person.name+" · "+(person.org||"組織未入力")+"（"+(link.status==="review"?"要再確認":"確認済み")+"）":"未紐付け","muted"));
+ const tools=elem("div",undefined,"toolbar"),create=elem("button","新しい人物に紐付け"),choose=elem("button","既存人物を選ぶ");create.onclick=()=>assignFromUI(c.id,true);choose.onclick=()=>assignFromUI(c.id,false);tools.append(create,choose);
+ if(link){const unlink=elem("button","解除"),del=elem("button","人物情報を削除","danger");unlink.onclick=()=>unlinkFromUI(c.id,false);del.onclick=()=>{if(busy||!confirm("この人物情報と紐付けを削除します。名刺の原本は保持します。"))return;guard(async()=>{await mutate(s=>C.deletePerson(s,person.id));tell("人物情報を削除しました。最新の削除管理ファイルを保存してください。")},m=>tell(m,true))};tools.append(unlink,del)}
+ const hist=r.history.filter(h=>h.cardId===c.id);if(hist.length){const erase=elem("button","紐付け履歴ごと削除","danger");erase.onclick=()=>unlinkFromUI(c.id,true);tools.append(erase)}
+ box.append(tools);if(hist.length){const d=elem("details"),summary=elem("summary","紐付け履歴（"+hist.length+"件）");d.append(summary);for(const h of hist){const label=id=>r.people.find(p=>p.id===id)?.name??"未紐付け";d.append(elem("p",h.at+" · "+label(h.from)+" → "+label(h.to)+" · "+h.reason+" · 根拠:"+h.evidence.join("、"),"muted"))}box.append(d)}return box
+}
+function assignFromUI(cardId,create){
+ if(busy)return;const c=state.cards.find(c=>c.id===cardId);if(!c)return;let personId=null,reason="",override=false;
+ if(!create){const people=C.relations(state).people;if(!people.length){tell("既存の人物情報がありません。",true);return}const v=prompt(people.map((p,i)=>(i+1)+". "+p.name+" / "+p.org).join("\n")+"\n人物番号を入力してください。");if(v===null)return;const p=people[Number(v)-1];if(!p||!/^\d+$/.test(v.trim())){tell("番号が不正です。",true);return}personId=p.id;const evidence=C.evidenceFor(c,p);override=evidence.length!==2;if(override){if(!confirm("一致根拠が不足しています。本人の確認により上書きしますか？"))return;reason=prompt("上書き理由を入力してください。")??"";if(!reason.trim())return}else if(!confirm("氏名・組織一致。選んだ人物に紐付けますか？"))return}
+ else{if(!confirm("この名刺を基に新しい人物を作り、紐付けますか？"))return;override=!c.current.org;reason=override?"本人による新規人物作成（組織未入力）":"新規人物作成"}
+ const snap=JSON.stringify(c);guard(async()=>{await mutate(s=>{if(JSON.stringify(s.cards.find(x=>x.id===cardId))!==snap)throw new Error("名刺が更新されました。開き直してください。");const id=create?C.createPerson(s,cardId):personId;C.linkPerson(s,cardId,id,override,reason)});tell("紐付けを保存しました。")},m=>tell(m,true))
+}
+function unlinkFromUI(id,erase){if(busy||!confirm(erase?"紐付けとその履歴を削除しますか？":"紐付けを解除し、履歴を残しますか？"))return;const reason=prompt("理由を入力してください。");if(!reason?.trim())return;guard(async()=>{await mutate(s=>C.unlinkPerson(s,id,reason,erase));tell("紐付けを解除しました。最新の削除管理ファイルを保存してください。")},m=>tell(m,true))}
+function render(){if(!state)return;const parsed=C.meetingQuery($("query").value,$("meetingPeriod").value),warning=parsed.warning,scope=state.settings.dateScope; $("dateScope").value=scope;$("imageFilter").value=state.settings.imageFilter;const results=C.search(state,$("query").value,{period:$("meetingPeriod").value});$("searchContext").textContent=parsed.period?(scope==="both"?"名刺交換日・初回面談日":labels[scope])+"："+parsed.period+"。種別未指定・日付不明は期間一致に含めません。":"日付条件なし";$("count").textContent=warning?"検索条件を確認":results.length+" / "+state.cards.length+" 枚";if(!results.some(c=>c.id===selected))selected=results[0]?.id??null;const list=$("items");list.replaceChildren();for(const c of results){const b=elem("button",undefined,"item");b.dataset.id=c.id;b.setAttribute("aria-current",String(c.id===selected));b.append(elem("strong",c.current.name),elem("span",c.current.org||"組織未入力"),elem("span",[...(parsed.period?C.meetingMatches(c,parsed.period,scope).map(k=>labels[k]+" "+c.current[k]):[c.current.given?"交換 "+c.current.given:"",c.current.firstMet?"初回 "+c.current.firstMet:"",c.current.met?"種別未指定 "+c.current.met:""]),c.current.place].filter(Boolean).join(" · ")||"日付・場所未入力"));b.onclick=()=>{selected=c.id;render()};list.append(b)}if(!results.length)list.append(elem("p",warning||"該当する名刺がありません。","empty"));layoutDetail(state.cards.find(c=>c.id===selected));$("ledgerStatus").textContent=ledgerExportRevision===state.rev?"この画面で最新世代の管理ファイルを生成しました。実際に保存されたことを確認してください。":"世代 "+state.rev+"：最新の管理ファイルと照合コードを保存してください。"}
+function openEdit(id=null){if(busy)return;editing=id;const c=state.cards.find(c=>c.id===id);editingSnapshot=c?JSON.stringify(c):null;$("cardForm").reset();$("editTitle").textContent=c?"名刺を訂正":"名刺を登録";$("imageInputs").hidden=!!c;$("reasonWrap").hidden=!c;$("reason").required=!!c;$("editError").textContent="";for(const k of C.FIELDS)$(k).value=c?.current[k]??"";$("editDialog").showModal();$("name").focus()}
+function imageFile(input){const file=input.files[0];if(!file)return Promise.resolve(null);if(file.size>C.LIMIT||!["image/png","image/jpeg","image/webp"].includes(file.type))return Promise.reject(new Error("画像の形式またはサイズを確認してください。"));return new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=()=>reject(new Error("画像を読み込めません。"));r.onload=()=>{try{const value=C.image(r.result);const probe=new Image();probe.onload=()=>resolve(value);probe.onerror=()=>reject(new Error("画像が破損しています。"));probe.src=value}catch(e){reject(e)}};r.readAsDataURL(file)})}
+async function guard(fn,err){if(busy)return;busy=true;const controls=[$("save"),$("deleteSelected"),$("restore"),$("exportBackup"),$("exportLedger"),$("generateRecovery"),$("new"),$("backupOpen")].filter(Boolean);controls.forEach(e=>e.disabled=true);try{await fn()}catch(e){err(e instanceof Error?e.message:String(e))}finally{busy=false;controls.forEach(e=>e.disabled=false)}}
+$("cardForm").onsubmit=e=>{e.preventDefault();guard(async()=>{const data=Object.fromEntries(C.FIELDS.map(k=>[k,$(k).value]));if(editing){const id=editing,reason=$("reason").value;await mutate(s=>{if(JSON.stringify(s.cards.find(c=>c.id===id))!==editingSnapshot)throw new Error("別の操作で名刺が更新されました。一度閉じて開き直してください。");C.edit(s,id,data,reason);return {value:id}});selected=id}else{const [front,back]=await Promise.all([imageFile($("front")),imageFile($("back"))]);const hashes=await C.imageHashes(front,back);selected=await mutate(s=>({value:C.add(s,data,front,back,hashes)}))}$("query").value="";render();$("editDialog").close();tell("名刺を保存しました。")},m=>$("editError").textContent=m)};
+function deleteCard(id){if(!confirm("この名刺と画像・訂正履歴を削除します。削除済みIDは復元から除外されます。続けますか？"))return;guard(async()=>{await mutate(s=>{C.remove(s,id)});tell("名刺を削除しました。最新の削除管理ファイルと照合コードを保存してください。")},m=>tell(m,true))}
+function cancelEdit(id){if(busy)return;const snapshot=JSON.stringify(state.cards.find(c=>c.id===id)),reason=prompt("最新の訂正内容を取り消します。取消理由を入力してください。");if(reason===null)return;guard(async()=>{await mutate(s=>{if(JSON.stringify(s.cards.find(c=>c.id===id))!==snapshot)throw new Error("別の操作で名刺が更新されました。一度閉じて開き直してください。");C.cancelCorrection(s,id,reason)});tell("最新訂正を取消し、旧値・新値・理由・日時を履歴に追加しました。")},m=>tell(m,true))}
+function deletePart(id,kind){const labels={"image-front":"表面画像","image-back":"裏面画像","memo":"メモ（元のメモと訂正履歴中のメモも含む）","corrections":"訂正履歴（原本の値に戻します）"};if(busy||!confirm(labels[kind]+"を完全に削除し、過去のバックアップからも復活させないよう記録しますか？"))return;guard(async()=>{await mutate(s=>{C.removePart(s,id,kind)});tell("削除しました。最新の削除管理ファイルと照合コードを保存してください。")},m=>tell(m,true))}
+// Keep encrypted file links available for a direct user tap on mobile Safari.
+const downloadURLs=new Map();
+function clearDownloads(){for(const a of downloadURLs.values())URL.revokeObjectURL(a.href);downloadURLs.clear();$("downloadLinks").replaceChildren()}
+function download(name,text){const kind=name.startsWith("card-ledger-")?"ledger":"backup",old=downloadURLs.get(kind);if(old){URL.revokeObjectURL(old.href);old.remove()}const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));const a=elem("a",name+" を保存");a.href=url;a.download=name;downloadURLs.set(kind,a);$("downloadLinks").append(a);a.click()}
+async function readFile(id){const f=$(id).files[0];if(!f)throw new Error("ファイルを選択してください。");if(f.size>256*1024*1024)throw new Error("ファイルが大きすぎます。");return f.text()}
+$("generateRecovery").onclick=()=>guard(async()=>{if(!confirm("新しい暗号化バックアップ用の復旧鍵を生成します。既存のバックアップの鍵は変わりません。続けますか？"))return;const key=await C.recoveryKey();$("pass").value=key;$("recoveryKey").textContent=key;$("keyBox").hidden=false;$("paperBox").hidden=true;$("paperCode").textContent="";$("backupError").textContent="この鍵でバックアップと最新の削除管理ファイルを保存してください。"},m=>$("backupError").textContent=m);
+$("exportBackup").onclick=()=>guard(async()=>{const snapshot=(await transaction(s=>({value:structuredClone(s)}))).value;const encrypted=await C.seal(snapshot,$("pass").value,"backup");download("card-backup-"+snapshot.rev+".json",encrypted);$("backupError").textContent="暗号化バックアップを生成しました。最新の削除管理ファイルも保存してください。"},m=>$("backupError").textContent=m);
+$("exportLedger").onclick=()=>guard(async()=>{const snapshot=(await transaction(s=>({value:structuredClone(s)}))).value;const value=C.normalizeRecovery($("pass").value),l=C.ledger(snapshot),encrypted=await C.seal(l,value,"ledger");const pin=await C.digest(encrypted);
+ $("paperBox").hidden=true;$("paperCode").textContent="";
+ if(value.startsWith("CARDKEY1-")||value.startsWith("CARDREC1:")){const key=value.startsWith("CARDREC1:")?(await C.parsePaper(value)).key:value;$("paperCode").textContent=await C.paperCode(key,l,pin);$("paperBox").hidden=false}download("card-ledger-"+snapshot.rev+".json",encrypted);$("pin").textContent=pin;$("pinBox").hidden=false;ledgerExportRevision=snapshot.rev;render();$("backupError").textContent="管理ファイルを生成しました。照合コードを別途保管してください。"},m=>$("backupError").textContent=m);
+$("restore").onclick=()=>guard(async()=>{let dropped=0;const pass=C.normalizeRecovery($("pass").value),allow=$("allowOld").checked,saved=await C.open(await readFile("importBackup"),pass,"backup",n=>{dropped=n});let latest=null;if(pass.startsWith("CARDREC1:")){const paper=await C.parsePaper(pass);if($("importPin").value.trim()&&$("importPin").value.trim().toLowerCase()!==paper.pin)throw new Error("紙の復旧コードと入力された照合コードが一致しません。");latest=await C.paperLedger(await readFile("importLedger"),pass)}else if($("importLedger").files.length||$("importPin").value.trim())latest=await C.verifyLedger(await readFile("importLedger"),pass,$("importPin").value.trim());await mutate(s=>({state:C.combine(s,saved,latest,allow)}));$("query").value="";render();$("backupDialog").close();tell("復元が完了しました。削除済みの名刺は除外し、現在の名刺は保持しています。最新の管理ファイルを作成してください。"+(dropped?" 未対応または不正な設定 "+dropped+" 件を除外しました（内容は記録しません）。":""))},m=>$("backupError").textContent=m);
+$("query").oninput=render;$("meetingPeriod").oninput=render;for(const id of ["dateScope","imageFilter"])$(id).onchange=()=>{const value=$(id).value;guard(async()=>{await mutate(s=>C.setSettings(s,{...s.settings,[id]:value}))},m=>{render();tell(m,true)})};$("new").onclick=()=>openEdit();$("editClose").onclick=()=>$("editDialog").close();$("backupOpen").onclick=()=>{$("backupError").textContent="";$("backupDialog").showModal()};$("backupClose").onclick=()=>$("backupDialog").close();$("backupDialog").addEventListener("close",()=>{clearDownloads();$("pass").value="";$("importBackup").value="";$("importLedger").value="";$("importPin").value="";$("allowOld").checked=false;$("pin").textContent="";$("pinBox").hidden=true;$("keyBox").hidden=true;$("paperBox").hidden=true;$("recoveryKey").textContent="";$("paperCode").textContent=""});
+(async()=>{try{if(!globalThis.indexedDB||!crypto?.subtle)throw new Error("このブラウザでは安全な保存または暗号化を利用できません。");db=await requestDB();db.onversionchange=()=>{db.close();tell("別のタブで保存形式が更新されました。再読み込みしてください。",true)};await mutate(s=>({value:null}));for(const id of ["new","backupOpen","query","meetingPeriod","dateScope","imageFilter"])$(id).disabled=false}catch(e){$("detail").replaceChildren(elem("p","保存を開始できません。ブラウザの設定・ファイルの場所を確認してください。","empty"));tell(e.message,true)}})();
+</script>
+<script>
+(async()=>{
+ const status=document.getElementById("offlineStatus");
+ if(location.protocol==="file:"){status.textContent="ローカルHTMLモード（ホーム画面追加にはHTTPS版が必要）";return}
+ if(!isSecureContext||!("serviceWorker" in navigator)){status.textContent="オフライン起動には対応ブラウザとHTTPSが必要です。";return}
+ function ready(){status.textContent=navigator.serviceWorker.controller?"オフライン起動の準備完了。端末の保存領域消去に備えバックアップを保管してください。":"準備完了後、一度開き直すとオフライン起動できます。"}
+ navigator.serviceWorker.addEventListener("controllerchange",ready);
+ if(navigator.serviceWorker.controller)ready();
+ try{const registration=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});
+ const timer=setTimeout(()=>{if(!registration.active&&!navigator.serviceWorker.controller)status.textContent="オフライン起動の準備が完了していません。オンラインで開き直してください。"},15000);
+ await navigator.serviceWorker.ready;clearTimeout(timer);ready();
+ }catch{if(!navigator.serviceWorker.controller)status.textContent="オフライン起動の準備に失敗しました。オンラインで開き直してください。"}
+})();
+</script>
+</body></html>
