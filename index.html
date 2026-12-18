@@ -924,8 +924,11 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  }
  async function find(key){const r=await cloud(DRIVE_URL+"?"+new URLSearchParams({q:"trashed=false and appProperties has { key='bizcard' and value='"+key+"' }",fields:"files(id,webViewLink)",orderBy:"createdTime",pageSize:"1"}));return r.files?.[0]??null}
  async function place(key,name,mimeType){return await find(key)??await cloud(DRIVE_URL+"?fields=id,webViewLink","POST",{name,mimeType,appProperties:{bizcard:key}})}
+ let lock=null,saving=false;
+ const awake=async on=>{try{if(on){if(!lock&&navigator.wakeLock&&document.visibilityState==="visible"){lock=await navigator.wakeLock.request("screen");lock.addEventListener("release",()=>{lock=null})}}else if(lock){const l=lock;lock=null;await l.release()}}catch{}};
+ const photoKey=(card,side)=>card.id+"-"+side+"-"+card.hashes[side].slice(0,16);
  async function photo(card,side,folder){
-  const key=card.id+"-"+side+"-"+card.hashes[side].slice(0,16),old=await find(key);if(old)return old.webViewLink;
+  const key=photoKey(card,side);
   const [head,data]=card[side].split(","),mime=head.slice(5,head.indexOf(";")),mark="bizcard-"+crypto.randomUUID();
   const info=JSON.stringify({name:card.current.name+(side==="front"?"_表":"_裏")+"."+mime.slice(6).replace("jpeg","jpg"),mimeType:mime,parents:[folder],appProperties:{bizcard:key}});
   const body=new Blob(["--"+mark+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+info+"\r\n--"+mark+"\r\nContent-Type: "+mime+"\r\n\r\n",Uint8Array.from(atob(data),c=>c.charCodeAt(0)),"\r\n--"+mark+"--"]);
@@ -938,13 +941,18 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  let failed="";
  const settled=()=>{if(failed&&$("notice").textContent===failed)tell("Googleへの書き込みが終わりました。");failed=""};
  async function sheet(){
-  if(running)return;running=true;let problem="";
+  if(running)return;running=true;let problem="";const left=sheetTodo().length;if(left>20||saving){saving=true;awake(true);tell("写真と一覧をGoogleドライブに保存しています。残り"+left+"枚。終わるまで、この画面を開いたままにしてください。")}
   try{
    const kept=load(SHEET,{id:"",rows:{}});let id=kept.id;
    if(id){try{if((await cloud(DRIVE_URL+"/"+id+"?fields=id,trashed")).trashed)id=""}catch(error){if(!/404/.test(error.message))throw error;id=""}}
    if(!id){id=(await place("list","BizCard 名刺一覧","application/vnd.google-apps.spreadsheet")).id;if(id!==kept.id)kept.rows={};kept.id=id;keep(SHEET,kept)}
    const cards=sheetTodo().slice(0,20),links={};
-   if(cards.some(c=>c.front||c.back)){const folder=(await place("photos","BizCard 名刺写真","application/vnd.google-apps.folder")).id;for(const c of cards){const all=[];for(const side of ["front","back"])if(c[side])all.push(await photo(c,side,folder));links[c.id]=all.join("\n")}}
+   if(cards.some(c=>c.front||c.back)){const folder=(await place("photos","BizCard 名刺写真","application/vnd.google-apps.folder")).id;
+    const have=new Map((await listed("trashed=false and '"+folder+"' in parents","webViewLink,appProperties")).map(f=>[f.appProperties?.bizcard,f.webViewLink])),jobs=cards.flatMap(c=>["front","back"].filter(side=>c[side]).map(side=>({c,side}))),got={};
+    // a photo of a card written earlier may have been moved elsewhere by the owner: look for it before sending it again
+    const work=async()=>{for(let j;j=jobs.shift();)(got[j.c.id]??={})[j.side]=have.get(photoKey(j.c,j.side))??(kept.rows[j.c.id]?(await find(photoKey(j.c,j.side)))?.webViewLink:null)??await photo(j.c,j.side,folder)};
+    const ends=await Promise.allSettled([work(),work(),work(),work(),work()]),lost=ends.find(e=>e.status==="rejected");if(lost)throw lost.reason;
+    for(const c of cards)links[c.id]=["front","back"].map(side=>got[c.id]?.[side]).filter(Boolean).join("\n")}
    const at=SHEETS_URL+id,read=async()=>(await cloud(at+"/values:batchGet?ranges=A1:N1&ranges=A:A")).valueRanges.map(r=>r.values??[]);
    let [head,ids]=await read();
    if(!ids.length){
@@ -959,7 +967,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
    if(data.length){await cloud(at+"/values:batchUpdate","POST",{valueInputOption:"RAW",data});for(const c of cards)if(lines.has(c.id))kept.rows[c.id]=done[c.id];keep(SHEET,kept)}
    if(fresh.length){await cloud(at+"/values/A1:N1:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS","POST",{values:fresh});Object.assign(kept.rows,done);keep(SHEET,kept)}
   }catch(error){problem=error.name==="TimeoutError"||error instanceof TypeError?"通信が途切れました。つながったら、名刺の一覧表への書き込みを続けます。":error.message;if(/（429）/.test(problem)){problem="Googleの1分あたりの上限に達したので、1分休んで続けます。";pause=Date.now()+65000}else{pause=Date.now()+rest;rest*=2}}
-  running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;settled();if(sheetTodo().length)soon()}
+  running=false;if(problem){awake(false);failed=problem;tell(problem,true)}else{rest=60000;settled();if(sheetTodo().length)soon();else if(saving){saving=false;awake(false);tell("写真と一覧を、Googleドライブに全部保存しました。")}}
  }
  // Later edits reach only contacts this app created, and only the parts edited here; anything the owner added in Google stays.
  const synced=()=>load(SYNCED,{}),setSynced=(id,at)=>{const all=synced();all[id]=at;keep(SYNCED,all)};
@@ -1018,14 +1026,15 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   const missing=load(MISSING,{});if(!Object.keys(missing).length)return 0;const folder=await find("photos");if(!folder)return 0;
   const files=new Map((await listed("trashed=false and '"+folder.id+"' in parents","id,appProperties")).map(f=>[f.appProperties?.bizcard,f.id])),jobs=[];
   for(const id in missing)for(const side of sides){const want=missing[id][side],file=want&&files.get(id+"-"+side+"-"+want.hash.slice(0,16));if(file)jobs.push({id,side,want,file})}
-  let count=0;
-  while(jobs.length&&idle()&&token&&Date.now()<until){
+  let count=0;const many=jobs.length>24;
+  try{while(jobs.length&&idle()&&token&&Date.now()<until){
+   if(many){awake(true);tell("写真を受け取っています。残り"+jobs.length+"枚。終わるまで、この画面を開いたままにしてください。")}
    const got={},part=jobs.splice(0,24),work=async()=>{for(let j;j=part.shift();){const bytes=new Uint8Array(await (await fetched(j.file)).arrayBuffer());let text="";for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));const url="data:"+j.want.type+";base64,"+btoa(text);if(await C.digest(url)===j.want.hash)(got[j.id]??={})[j.side]=url}};
    const ends=await Promise.allSettled([work(),work(),work(),work()]),ready=[];
    for(const id in got){const c=state.cards.find(c=>c.id===id),front=c&&!c.front?got[id].front??null:null,back=c&&!c.back?got[id].back??null:null;if(front||back)ready.push({front,back,hashes:await C.imageHashes(front,back,id)})}
    if(ready.length&&idle()){await mutate(s=>{const here=ready.filter(p=>s.cards.some(c=>c.id===p.hashes.id));if(here.length)C.addPhotos(s,here);return {value:null}});const left=load(MISSING,{});for(const p of ready){for(const side of sides)if(p[side])delete left[p.hashes.id]?.[side];if(left[p.hashes.id]&&!Object.keys(left[p.hashes.id]).length)delete left[p.hashes.id]}keep(MISSING,left);count+=ready.length}
    const lost=ends.find(e=>e.status==="rejected");if(lost)throw lost.reason
-  }
+  }}finally{if(many)awake(false)}
   return count
  }
  const TIDY="card-app-home-done",FOLDER="application/vnd.google-apps.folder";
@@ -1043,8 +1052,9 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  }
  const due=()=>Date.now()-load(CHECKED,0)>(token&&Date.now()<until?60000:600000);
  let written="";
+ let tidyAfter=0;
  async function together(){
-  if(running||!idle())return;running=true;let problem="",came=[],gone=0,shots=0;
+  if(running||!idle())return;running=true;let spare="",problem="",came=[],gone=0,shots=0;
   try{
    const me=load(DEVICE,"")||(keep(DEVICE,crypto.randomUUID()),load(DEVICE,"")),files=await listed("trashed=false and appProperties has { key='bizcard' and value='sync' }","id,md5Checksum,size,appProperties"),seen=load(SEEN,{});
    for(const f of files){
@@ -1066,9 +1076,10 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
    }
    for(const id of own)if(id!==file)try{await cloud(DRIVE_URL+"/"+id+"?fields=id","PATCH",{trashed:true})}catch(error){if(!/404/.test(error.message))throw error}
    keep(SEEN,Object.fromEntries(files.filter(f=>seen[f.id]).map(f=>[f.id,seen[f.id]])));
-   written=text;shots=await pictures();await gather();keep(CHECKED,Date.now())
+   written=text;shots=await pictures();keep(CHECKED,Date.now());
+   if(Date.now()>tidyAfter)try{await gather();tidyAfter=0}catch(error){if(!token||/（429）/.test(error.message))throw error;tidyAfter=Date.now()+600000;spare="フォルダの整理とアプリ本体の予備は、まだ終わっていません。"+(error instanceof TypeError||error.name==="TimeoutError"?"通信が途切れました。":error.message)+"10分後にもう一度試します。名刺と写真の保存は続けます。"}
   }catch(error){problem=error.name==="TimeoutError"||error instanceof TypeError?"通信が途切れました。つながったら、もう1台との受け渡しを続けます。":error.message;if(/（429）/.test(problem)){problem="Googleの1分あたりの上限に達したので、1分休んで続けます。";pause=Date.now()+65000}else{pause=Date.now()+rest;rest*=2}}
-  running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;settled();const said=[came.length?came.length+"枚の名刺":"",shots?shots+"枚分の写真":""].filter(Boolean).join("と");if(said||gone)tell([said?"もう1台のスマホから、"+said+"を受け取りました。":"",gone?"もう1台で削除した"+gone+"枚を、ここでも削除しました。":""].join(""))}
+  running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;settled();const said=[came.length?came.length+"枚の名刺":"",shots?shots+"枚分の写真":""].filter(Boolean).join("と");if(spare)tell(spare,true);else if(said||gone)tell([said?"もう1台のスマホから、"+said+"を受け取りました。":"",gone?"もう1台で削除した"+gone+"枚を、ここでも削除しました。":""].join(""))}
   if(came.length||gone||shots)render()
  }
  // Reading and registering run by themselves. Nothing here needs a tap once the owner has connected.
@@ -1078,7 +1089,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   const tried=load(READ,[]);
   // one automatic try per card, so an unreadable photo cannot use up the monthly credit
   if(aiKey()&&unread().some(c=>!tried.includes(c.id))){keep(READ,[...new Set([...tried,...unread().map(c=>c.id)])].slice(-2000));await readUnread();return}
-  if(!GOOGLE_CLIENT_ID)return;const live=token&&Date.now()<until,share=due()||live&&idle()&&written!==mine();if(!(share||todo().length||editTodo().length||sheetTodo().length))return;
+  if(!GOOGLE_CLIENT_ID)return;const live=token&&Date.now()<until,share=due()||live&&idle()&&sheetTodo().length<=20&&written!==mine();if(!(share||todo().length||editTodo().length||sheetTodo().length))return;
   if(!load(CONNECTED,0)&&!token){ask();return}
   if(token&&Date.now()<until){if(share){await together();if(Date.now()<pause||!token)return}if(todo().length)await register(todo().map(c=>c.id),false,true);if(Date.now()>=pause&&token&&editTodo().length)await revise();if(Date.now()>=pause&&token&&sheetTodo().length)await sheet()}
   else if(idle())login([],true)
