@@ -1,7 +1,7 @@
 "use strict";
 // Only immutable application assets, never card data, IndexedDB or encrypted exports.
 // The version is checked by test_pwa.cjs; refresh it when any shell asset changes.
-const VERSION="d1ea50ec3af2c61d5f64a97a";
+const VERSION="1395fd65935ecccc0ecff0de";
 const BASE=new URL(self.registration.scope);
 const PREFIX="card-app-shell:"+BASE.href+":";
 const CACHE=PREFIX+VERSION;

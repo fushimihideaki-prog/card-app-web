@@ -84,7 +84,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:
 #detail .images{margin:12px 0;gap:8px}#detail .image{min-height:0}#detail .image span{padding:2px}
 @media(max-width:760px){body.viewing .header{padding:0}body.viewing .brand,body.viewing .header .sub{display:none}body.viewing header{border-radius:0;min-height:env(safe-area-inset-top)}body.viewing .shell{padding:8px 8px 16px}body.viewing #detail{padding:12px}#detail .back{margin-bottom:8px}}
 #shotHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}#shotMoves{display:flex;align-items:center;gap:4px;flex:none;font-weight:600;font-size:14px}#shotHead:has(#shotMoves:not([hidden])) h2{font-size:17px}#shotMoves button{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}#shotMoves button:disabled{opacity:.3}#shotMoves svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#detail .image img{cursor:zoom-in}#viewDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden!important;animation:none;touch-action:none;user-select:none;-webkit-user-select:none}#detail>.fields>div:last-child{border-bottom:0!important}#find{position:relative;margin-top:14px}#find #query{margin-top:0}body.viewing #find{display:none}.search{position:relative}.search>details{min-height:36px}.search>details>summary{line-height:26px}.search>.line{justify-content:flex-start}#searchContext:empty{display:none}#sort{position:absolute;right:0;top:0;display:inline-flex;background:#dfe2ec;border-radius:10px;padding:2px}#sort[hidden]{display:none}#sort button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:.4rem .8rem;border-radius:8px}#sort button[aria-pressed=true]{background:white;color:var(--ruri)}#jump{position:fixed;right:0;top:calc(env(safe-area-inset-top) + 12px);bottom:calc(96px + env(safe-area-inset-bottom));width:42px;z-index:4;display:flex;flex-direction:column;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}#jump[hidden],body.viewing #jump{display:none}#jumpNow{position:fixed;right:64px;transform:translateY(-50%);width:76px;height:76px;border-radius:50%;background:var(--ruri);color:white;font-size:36px;font-weight:700;display:grid;place-items:center;z-index:5;pointer-events:none}#jumpNow[hidden]{display:none}#jump button{flex:0 1 40px;min-height:0;width:100%;padding:0;border:0;background:transparent;color:var(--ruri);font-size:15px;font-weight:700;line-height:1;display:grid;place-items:center;pointer-events:none}#jump button.on{background:var(--ruri);color:white;border-radius:8px}body.jumping:not(.viewing) #items{padding-right:26px}body.jumping #toTop{right:56px}.item .frame:has(.blank){display:none}.item:has(.blank){background:white;border-radius:14px;padding:14px 16px}#viewDialog{outline:none}#viewDialog::backdrop{background:#000}#viewCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#viewBar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between}#viewBar button{background:#ffffffe6;color:#111}
+#detail .image img{cursor:zoom-in}#viewDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden!important;animation:none;touch-action:none;user-select:none;-webkit-user-select:none}#detail>.fields>div:last-child{border-bottom:0!important}#find{position:relative;margin-top:14px}#find #query{margin-top:0}body.viewing #find{display:none}.search{position:relative}.search>details{min-height:36px}.search>details>summary{line-height:26px}.search>.line{justify-content:flex-start}#searchContext:empty{display:none}#sort{position:absolute;right:0;top:0;display:inline-flex;background:#dfe2ec;border-radius:10px;padding:2px}#sort[hidden]{display:none}#sort button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:.4rem .8rem;border-radius:8px}#sort button[aria-pressed=true]{background:white;color:var(--ruri)}#jump{position:fixed;right:0;top:calc(env(safe-area-inset-top) + 12px);bottom:calc(96px + env(safe-area-inset-bottom));width:42px;z-index:4;display:flex;flex-direction:column;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}#jump[hidden],body.viewing #jump{display:none}#jumpNow{position:fixed;right:64px;transform:translateY(-50%);width:76px;height:76px;border-radius:50%;background:var(--ruri);color:white;font-size:36px;font-weight:700;display:grid;place-items:center;z-index:5;pointer-events:none}#jumpNow[hidden]{display:none}#jump button{flex:0 1 40px;min-height:0;width:100%;padding:0;border:0;background:transparent;color:var(--ruri);font-size:15px;font-weight:700;line-height:1;display:grid;place-items:center;pointer-events:none}#jump button.on{background:var(--ruri);color:white;border-radius:8px}body.jumping:not(.viewing) #items{padding-right:26px}body.jumping #toTop{right:56px}.item .frame:has(.blank){display:none}.item:has(.blank){background:white;border-radius:14px;padding:14px 16px}#setupBody ol{margin:0;padding-left:1.4em;display:grid;gap:8px}#setupBody h3{margin:6px 0 0;font-size:15px}#setupBody a{overflow-wrap:anywhere}#setupBody p,#setupCount{margin:0}#setupBody .error{color:#b3261e}#viewDialog{outline:none}#viewDialog::backdrop{background:#000}#viewCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#viewBar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between}#viewBar button{background:#ffffffe6;color:#111}
 #camDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden;animation:none}
 #camVideo,#camOver{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#camOver{pointer-events:none}#camHint{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}#camFail{position:absolute;left:24px;right:24px;top:35%;color:#fff;text-align:center;line-height:1.7}
 #camBar{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;gap:12px}#camClose{justify-self:start;background:#0008;color:#fff}#camPhone{justify-self:end;background:#fff;color:#111}#camShoot{width:74px;height:74px;min-height:0;padding:0;border-radius:50%;background:#fff;border:5px solid #ffffff80;background-clip:padding-box}#camShoot:disabled{opacity:.35}
@@ -99,7 +99,7 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-w
 </style>
 </head>
 <body>
-<header><div class="header"><div><div class="brand">BizCard</div><div class="sub">名刺はこの端末に保存します</div></div><div class="toolbar"><button id="new" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>手入力</button><button id="scan" class="primary" disabled><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></i>名刺を撮る</button><button id="backupOpen" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>バックアップ</button></div><div id="find"><input enterkeyhint="search" id="query" placeholder="名前・会社・ヒントで検索" type="search" aria-label="名刺を検索" disabled></div></div></header>
+<header><div class="header"><div><div class="brand">BizCard</div><div class="sub">名刺はこの端末とGoogleドライブに保存します</div></div><div class="toolbar"><button id="new" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>手入力</button><button id="scan" class="primary" disabled><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></i>名刺を撮る</button><button id="backupOpen" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>バックアップ</button></div><div id="find"><input enterkeyhint="search" id="query" placeholder="名前・会社・ヒントで検索" type="search" aria-label="名刺を検索" disabled></div></div></header>
 <button type="button" id="draftBar" hidden><i></i><span id="draftName"></span></button>
 <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 <main class="shell">
@@ -116,7 +116,7 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-w
 <dialog id="viewDialog" tabindex="-1" aria-label="名刺の写真"><canvas id="viewCanvas" role="img"></canvas><div id="viewBar"><button type="button" id="viewClose">閉じる</button><button type="button" id="viewSide" hidden></button></div></dialog>
 <dialog id="camDialog" aria-label="名刺を撮る"><video id="camVideo" playsinline muted></video><canvas id="camOver" aria-hidden="true"></canvas><p id="camHint" role="status"></p><p id="camFail" role="alert" hidden></p><div id="camBar"><button type="button" id="camClose">やめる</button><button type="button" id="camShoot" aria-label="撮る"></button><button type="button" id="camPhone" hidden>端末のカメラで撮る</button></div></dialog>
 <dialog id="shotDialog" aria-labelledby="shotTitle"><div class="form"><div id="shotHead"><h2 id="shotTitle">表面の確認</h2><div id="shotMoves" hidden><button type="button" id="shotPrev" aria-label="前の名刺へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="shotCount"></span><button type="button" id="shotFollow" aria-label="次の名刺へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="stage"><canvas id="shotCanvas" aria-label="名刺の切り抜き範囲"></canvas></div><p id="shotHint" class="muted"></p><p id="shotWarn" role="alert" hidden>文字がぼやけています。撮り直すと読みやすくなります。</p><button type="button" id="shotRetake">撮り直す</button><button type="button" id="shotBack">裏面も撮る</button><button type="button" id="shotSkip" hidden>この名刺は登録しない</button><button type="button" id="shotDone" class="primary">撮り終わり（保存）</button><button type="button" id="shotNext" class="primary">保存して次の名刺へ</button></div></dialog>
-<dialog id="googleDialog" aria-labelledby="googleTitle"><div class="form"><h2 id="googleTitle">Googleコンタクトとの接続</h2><p id="googleWhy"></p><button type="button" id="googleAllow" class="primary">接続を許可する</button><button type="button" id="googleLater">あとで</button></div></dialog>
+<dialog id="setupDialog" aria-labelledby="setupTitle"><div class="form"><p id="setupCount" class="muted"></p><h2 id="setupTitle"></h2><div id="setupBody" class="form"></div></div></dialog><dialog id="googleDialog" aria-labelledby="googleTitle"><div class="form"><h2 id="googleTitle">Googleコンタクトとの接続</h2><p id="googleWhy"></p><button type="button" id="googleAllow" class="primary">接続を許可する</button><button type="button" id="googleLater">あとで</button></div></dialog>
 <dialog id="backupDialog" aria-labelledby="backupTitle"><div class="line"><h2 id="backupTitle">バックアップ・復元</h2><button id="backupClose">閉じる</button></div>
 <div class="form"><label>バックアップ用パスフレーズ<input id="pass" type="password" autocomplete="new-password"></label><p class="muted">12文字以上のパスフレーズ、生成した復旧鍵、または紙の復旧コードを入力。端末には保存しません。</p>
 <button id="generateRecovery" type="button">新しい復旧鍵を生成</button><div id="keyBox" hidden><p class="muted">復旧鍵（新しい暗号化ファイルを作るための鍵。安全な別の場所に保管。既存の暗号化ファイルには以前の鍵が必要です。）</p><code id="recoveryKey"></code></div>
@@ -124,7 +124,7 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-w
 <div id="pinBox" hidden><p class="muted">復元時に必要な照合コード（最新のものを管理ファイルとは別に保管）</p><code id="pin"></code></div>
 <div id="paperBox" hidden><p class="muted">紙の復旧コード：以下の1行を正確に記録し、暗号化バックアップ・管理ファイルとは別に保管してください。次の世代では再生成が必要です。</p><code id="paperCode"></code></div>
 <p id="ledgerStatus" class="muted"></p>
-</div><div class="divider form"><h3>myBridgeから移す</h3><label>myBridgeのExcel、または写真のファイル<input type="file" id="moveFile" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><label class="check"><input type="checkbox" id="moveYomi" checked>よみがなも付ける（氏名とメールアドレスだけをClaudeに送ります）</label><p id="moveStatus" class="muted" role="status"></p><button type="button" id="moveGo" class="primary" hidden></button></div><div class="divider form"><h3>バックアップの復元</h3><label>暗号化バックアップファイル<input type="file" id="importBackup" accept=".json,application/json"></label><label>最新の削除管理ファイル（空の環境・新しい世代には必須）<input type="file" id="importLedger" accept=".json,application/json"></label><label>最新の照合コード（紙の復旧コードに含まれる場合は省略可）<input id="importPin" autocomplete="off" maxlength="64"></label><label class="check"><input type="checkbox" id="allowOld">古い世代からの取り込みを明示的に許可する</label><p class="muted">現在ある名刺・訂正を上書きせず、削除済みIDは取り込みません。</p><button id="restore">復元する</button></div><div id="downloadLinks" aria-label="暗号化ファイルの保存リンク"></div><p id="backupError" role="alert" class="muted"></p></dialog>
+</div><div class="divider form"><h3>はじめの設定</h3><p class="muted">ホーム画面、Google、自動読み取りの準備を順番に案内します。</p><button type="button" id="setupAgain">はじめの設定を開く</button></div><div class="divider form"><h3>myBridgeから移す</h3><label>myBridgeのExcel、または写真のファイル<input type="file" id="moveFile" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><label class="check"><input type="checkbox" id="moveYomi" checked>よみがなも付ける（氏名とメールアドレスだけをClaudeに送ります）</label><p id="moveStatus" class="muted" role="status"></p><button type="button" id="moveGo" class="primary" hidden></button></div><div class="divider form"><h3>バックアップの復元</h3><label>暗号化バックアップファイル<input type="file" id="importBackup" accept=".json,application/json"></label><label>最新の削除管理ファイル（空の環境・新しい世代には必須）<input type="file" id="importLedger" accept=".json,application/json"></label><label>最新の照合コード（紙の復旧コードに含まれる場合は省略可）<input id="importPin" autocomplete="off" maxlength="64"></label><label class="check"><input type="checkbox" id="allowOld">古い世代からの取り込みを明示的に許可する</label><p class="muted">現在ある名刺・訂正を上書きせず、削除済みIDは取り込みません。</p><button id="restore">復元する</button></div><div id="downloadLinks" aria-label="暗号化ファイルの保存リンク"></div><p id="backupError" role="alert" class="muted"></p></dialog>
 <script id="core">
 "use strict";
 const CardCore = (() => {
@@ -183,6 +183,37 @@ const CardCore = (() => {
  // many cards without photos at once: the whole state is checked before and after, not once per card
  function addTexts(s,list){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const at=new Date().toISOString();for(const raw of list){const f=fields(raw);s.cards.push({id:newID(),original:f,current:{...f},front:null,back:null,hashes:{front:null,back:null},bindings:{front:null,back:null},created:at,history:[]});s.rev++}validate(s)}
  function addPhotos(s,list){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");for(const p of list){const c=s.cards.find(c=>c.id===p.hashes?.id),made=preparedImages.get(p.hashes);if(!c||!made||made.front!==p.front||made.back!==p.back||!c.bindings)fail("画像取込みの照合情報がありません。");let put=false;for(const side of ["front","back"]){if(p[side]===null)continue;if(c[side]!==null)fail("写真はもう付いています。");c[side]=p[side];c.hashes[side]=p.hashes[side];c.bindings[side]=p.hashes[side==="front"?"boundFront":"boundBack"];put=true}if(put)s.rev++}validate(s)}
+ // Two lists of corrections for one card: the shared beginning stays, later corrections of both are replayed in order of time.
+ function blend(original,a,b){
+  let n=0;while(n<a.length&&n<b.length&&JSON.stringify(a[n])===JSON.stringify(b[n]))n++;if(n===b.length)return a;if(n===a.length)return b;
+  const now={...original},tail=new Map(),out=a.slice(0,n);for(const h of out)for(const ch of h.changes)now[ch.field]=ch.new;
+  for(const h of [...a.slice(n),...b.slice(n)]){const e=tail.get(h.at)??{reason:h.reason,set:{}};if(h.reason<e.reason)e.reason=h.reason;for(const ch of h.changes)if(!(ch.field in e.set)||ch.new>e.set[ch.field])e.set[ch.field]=ch.new;tail.set(h.at,e)}
+  for(const at of [...tail.keys()].sort()){const e=tail.get(at),changes=FIELDS.filter(k=>k in e.set&&e.set[k]!==now[k]).map(k=>({field:k,old:now[k],new:e.set[k]}));if(!changes.length)continue;for(const ch of changes)now[ch.field]=ch.new;out.push({at,reason:e.reason,changes})}
+  return out
+ }
+ const CUTS=["image-front","image-back","memo","corrections"];
+ // A card missing on the other device is never a reason to remove it here: only a recorded deletion is.
+ function absorb(s,remote){
+  validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");
+  if(!obj(remote)||![remote.cards,remote.deleted,remote.cuts].every(Array.isArray)||!remote.deleted.every(validID)||!remote.cuts.every(d=>obj(d)&&CUTS.includes(d.kind)&&validID(d.id)))fail("もう1台の控えを読めませんでした。");
+  const done={added:[],changed:[],removed:[],twins:[]},dead=new Set(s.deleted.filter(d=>typeof d==="string"));
+  for(const id of new Set(remote.deleted)){if(dead.has(id))continue;dead.add(id);if(s.cards.some(c=>c.id===id)){s.cards=s.cards.filter(c=>c.id!==id);if(s.relations){s.relations.links=s.relations.links.filter(x=>x.cardId!==id);s.relations.history=s.relations.history.filter(x=>x.cardId!==id)}done.removed.push(id)}s.deleted.push(id);s.rev++}
+  const cutKey=d=>d.kind+":"+d.id,mine=new Set(s.deleted.filter(d=>typeof d!=="string"&&CUTS.includes(d.kind)).map(cutKey)),theirs=new Set(remote.cuts.map(cutKey)),byID=new Map(s.cards.map(c=>[c.id,c]));
+  for(const d of remote.cuts){if(mine.has(cutKey(d))||dead.has(d.id))continue;mine.add(cutKey(d));s.rev++;s.deleted.push({kind:d.kind,id:d.id,rev:s.rev});const c=byID.get(d.id);if(c){redact(c,d.kind);done.changed.push(d.id)}}
+  // the same card entered separately on both devices keeps its own entry on each, instead of showing up twice
+  const face=c=>{const f=c.current,key=f.email.trim().toLowerCase()||f.phone;return key&&JSON.stringify([f.name.normalize("NFKC").replace(/\s/g,"").toLowerCase(),key,f.org,f.given])},ids=new Set(remote.cards.map(c=>c?.id)),faces=new Set(s.cards.filter(c=>!ids.has(c.id)).map(face).filter(Boolean));
+  for(const r of remote.cards){
+   if(!obj(r)||!validID(r.id)||!Array.isArray(r.history)||!obj(r.original)||!obj(r.current))fail("もう1台の控えを読めませんでした。");if(dead.has(r.id))continue;
+   const next=structuredClone({id:r.id,original:r.original,current:r.current,front:null,back:null,hashes:{front:null,back:null},bindings:{front:null,back:null},created:r.created,history:r.history});
+   for(const kind of ["memo","corrections"])if(mine.has(kind+":"+r.id)&&!theirs.has(kind+":"+r.id))redact(next,kind);
+   const c=byID.get(r.id);
+   if(!c){if(faces.has(face(next))){done.twins.push(r.id);continue}s.cards.push(next);byID.set(r.id,next);s.rev++;done.added.push(r.id);continue}
+   if(FIELDS.some(k=>c.original[k]!==next.original[k]))continue;
+   const history=blend(c.original,c.history,next.history);if(JSON.stringify(history)===JSON.stringify(c.history))continue;
+   const now={...c.original};for(const h of history)for(const ch of h.changes)now[ch.field]=ch.new;c.history=structuredClone(history);c.current=now;s.rev++;done.changed.push(r.id)
+  }
+  validate(s);return done
+ }
  function edit(s,id,raw,reason){validate(s);if(s.version!==VERSION)fail("先に保存形式を更新してください。");const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");const f=fields(raw),changes=FIELDS.filter(k=>f[k]!==c.current[k]).map(k=>({field:k,old:c.current[k],new:f[k]}));if(!changes.length)return false;if(!str(reason,500)||!reason.trim())fail("訂正理由を入力してください。");c.history.push({at:new Date().toISOString(),reason:reason.trim(),changes});c.current=f;s.rev++;return true}
  function cancelCorrection(s,id,reason){
   validate(s);const c=s.cards.find(c=>c.id===id);if(!c)fail("名刺がありません。");
@@ -320,7 +351,7 @@ const CardCore = (() => {
  async function seal(data,p,kind){if(kind==="backup"){validate(data);await verifyImages(data)}else if(kind==="ledger")validateLedger(data);else fail("不正なファイル種別です。");const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await key(p,salt);const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad(kind,data.version)},k,enc.encode(JSON.stringify(data)));return JSON.stringify({format:"card-app",version:data.version,kind,salt:b64(salt),iv:b64(iv),cipher:b64(new Uint8Array(ct))})}
  async function open(text,p,kind,onDroppedSettings=()=>{}){passOK(p);let envelope;try{envelope=JSON.parse(text)}catch{fail("JSON形式が不正です。")};if(!exact(envelope,["format","version","kind","salt","iv","cipher"])||envelope.format!=="card-app"||![1,2,VERSION].includes(envelope.version)||envelope.kind!==kind)fail("ファイル種別または版が違います。");const salt=unb64(envelope.salt),iv=unb64(envelope.iv),ct=unb64(envelope.cipher);if(salt.length!==16||iv.length!==12||ct.length<16)fail("暗号化ファイルが破損しています。");let value;try{const k=await key(p,salt);value=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:aad(kind,envelope.version)},k,ct)))}catch{fail("パスフレーズが違うか、ファイルが破損しています。")};if(value?.version!==envelope.version)fail("封筒と保存形式の版が一致しません。");if(kind==="backup"){let dropped=0;if(value.version===VERSION){const cleaned=cleanSettings(value.settings);value.settings=cleaned.settings;dropped=cleaned.dropped}validate(value);await verifyImages(value);if(dropped)onDroppedSettings(dropped);return value}return validateLedger(value)}
  async function verifyLedger(text,p,pin){if(!/^[0-9a-f]{64}$/i.test(pin)||await digest(text)!==pin.toLowerCase())fail("削除管理ファイルと照合コードが一致しません。");return open(text,p,"ledger")}
- return {empty,validate,upgrade,add,addTexts,addPhotos,edit,cancelCorrection,remove,removePart,relations,createPerson,linkPerson,unlinkPerson,deletePerson,reviewSnapshot,evidenceFor,search,searchWarning,meetingMatches,meetingQuery,contactPreview,cleanSettings,setSettings,ledger,combine,seal,open,digest,verifyLedger,recoveryKey,paperCode,parsePaper,paperLedger,normalizeRecovery,image,imageHashes,verifyImages,FIELDS,LIMIT}
+ return {empty,validate,upgrade,add,addTexts,addPhotos,absorb,edit,cancelCorrection,remove,removePart,relations,createPerson,linkPerson,unlinkPerson,deletePerson,reviewSnapshot,evidenceFor,search,searchWarning,meetingMatches,meetingQuery,contactPreview,cleanSettings,setSettings,ledger,combine,seal,open,digest,verifyLedger,recoveryKey,paperCode,parsePaper,paperLedger,normalizeRecovery,image,imageHashes,verifyImages,FIELDS,LIMIT}
 })();
 </script>
 <script>
@@ -832,7 +863,11 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  const keep=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
  const mark=(id,value)=>{const all=load(LINKS,{});all[id]=value;keep(LINKS,all)};
  const ready=c=>c.current.name!=="名前未入力"&&c.current.email!=="sample@example.invalid";
- const todo=()=>{const all=load(LINKS,{});return state.cards.filter(c=>ready(c)&&!all[c.id])};
+ const todo=()=>{const all=load(LINKS,{});return state.cards.filter(c=>ready(c)&&!all[c.id]&&!waits(c.id))};
+ // Devices of the same owner: every device writes only its own file and only reads the others, so nothing is overwritten.
+ // A card that came from another device is registered by that device; this one steps in only if a day passes.
+ const DEVICE="card-app-device",FILE="card-app-sync-file",SEEN="card-app-sync-seen",SENT="card-app-sync-sent",CHECKED="card-app-sync-at",FROM="card-app-sync-from",MISSING="card-app-sync-photos";
+ const waits=id=>Date.now()-(load(FROM,{})[id]??0)<86400000;
  const plain=v=>v.normalize("NFKC").replace(/[\s・.,]/g,"").toLowerCase();
  const digits=v=>{const d=v.normalize("NFKC").replace(/\D/g,"");return d.length<7?"":d.slice(-9)};
  {// back from Google's sign-in page
@@ -879,13 +914,13 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  // Phone numbers and the memo are never written there. The event, tags and note_work columns belong to the secretary and are left alone.
  const HEAD=["card_id","exchanged_on","name_en","name_local","organization","department","title","email","event","place","tags","note_work","photo_link","updated_at"];
  const changedAt=c=>c.history.at(-1)?.at??c.created,version=c=>"1|"+changedAt(c)+"|"+(c.hashes.front??"").slice(0,16)+"|"+(c.hashes.back??"").slice(0,16);
- const sheetTodo=()=>{const done=load(SHEET,{rows:{}}).rows;return state.cards.filter(c=>ready(c)&&done[c.id]!==version(c))};
- async function cloud(url,method="GET",body,type="application/json"){
+ const sheetTodo=()=>{const done=load(SHEET,{rows:{}}).rows;const missing=load(MISSING,{});return state.cards.filter(c=>ready(c)&&done[c.id]!==version(c)&&!missing[c.id]&&!(waits(c.id)&&!done[c.id]))};
+ async function cloud(url,method="GET",body,type="application/json",raw=false){
   if(![SHEETS_URL,DRIVE_URL,UPLOAD_URL].some(u=>url.startsWith(u)))throw new Error("通信先が正しくありません。");
   const response=await fetch(url,{method,headers:{Authorization:"Bearer "+token,...(body?{"Content-Type":type}:{})},body:body&&!(body instanceof Blob)?JSON.stringify(body):body,credentials:"omit",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(60000)});
   if(response.status===401){token="";throw new Error("ログインの期限が切れました。自動でつなぎ直します。")}
-  if(!response.ok)throw new Error("名刺の一覧表に書き込めませんでした（"+response.status+"）。");
-  return response.json()
+  if(!response.ok)throw new Error("Googleドライブとのやり取りができませんでした（"+response.status+"）。");
+  return raw?response:response.json()
  }
  async function find(key){const r=await cloud(DRIVE_URL+"?"+new URLSearchParams({q:"trashed=false and appProperties has { key='bizcard' and value='"+key+"' }",fields:"files(id,webViewLink)",orderBy:"createdTime",pageSize:"1"}));return r.files?.[0]??null}
  async function place(key,name,mimeType){return await find(key)??await cloud(DRIVE_URL+"?fields=id,webViewLink","POST",{name,mimeType,appProperties:{bizcard:key}})}
@@ -960,6 +995,82 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   }catch(error){problem=error.name==="TimeoutError"||error instanceof TypeError?"通信が途切れました。つながったら、Googleコンタクトへの反映を続けます。":error.message;if(/（429）/.test(problem)){problem="Googleの1分あたりの上限に達したので、1分休んで続けます。";pause=Date.now()+65000}else{pause=Date.now()+rest;rest*=2}}
   running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;settled()}
  }
+ const CUT=["image-front","image-back","memo","corrections"],sides=["front","back"];
+ function mine(){
+  const links=load(LINKS,{}),done=synced(),rows=load(SHEET,{rows:{}}).rows,missing=load(MISSING,{}),pic=(c,side)=>c[side]?{hash:c.hashes[side],type:c[side].slice(5,c[side].indexOf(";"))}:missing[c.id]?.[side]??null;
+  return JSON.stringify({kind:"bizcard-sync",v:1,cards:state.cards.filter(ready).map(c=>({id:c.id,original:c.original,current:c.current,history:c.history,created:c.created,front:pic(c,"front"),back:pic(c,"back"),link:links[c.id]??"",synced:done[c.id]??"",row:rows[c.id]??""})),deleted:state.deleted.filter(d=>typeof d==="string"),cuts:state.deleted.filter(d=>typeof d!=="string"&&CUT.includes(d.kind)).map(d=>({kind:d.kind,id:d.id}))})
+ }
+ const fetched=id=>cloud(DRIVE_URL+"/"+encodeURIComponent(id)+"?alt=media","GET",undefined,undefined,true);
+ // links to Google Contacts and to the sheet are shared too, so that no person and no row is made twice
+ function adopt(remote){
+  const links=load(LINKS,{}),done=synced(),sheet=load(SHEET,{id:"",rows:{}}),missing=load(MISSING,{}),byID=new Map(state.cards.map(c=>[c.id,c])),cut=new Set(state.deleted.filter(d=>typeof d!=="string").map(d=>d.kind+":"+d.id));
+  for(const r of remote.cards){const c=byID.get(r.id);if(!c)continue;
+   if(typeof r.link==="string"&&r.link&&(!links[c.id]||links[c.id].startsWith("?")&&r.link.startsWith("people/")))links[c.id]=r.link;
+   if(typeof r.synced==="string"&&r.synced>(done[c.id]??"")&&r.synced<=changedAt(c))done[c.id]=r.synced;
+   const want={};for(const side of sides)if(!c[side]&&c.bindings&&!cut.has("image-"+side+":"+c.id)&&typeof r[side]?.hash==="string"&&/^[0-9a-f]{64}$/.test(r[side].hash)&&/^image\/(png|jpeg|webp)$/.test(r[side].type))want[side]={hash:r[side].hash,type:r[side].type};
+   if(Object.keys(want).length)missing[c.id]={...missing[c.id],...want};
+   if(typeof r.row==="string"&&r.row&&(r.row===version(c)||!sheet.rows[c.id]))sheet.rows[c.id]=r.row}
+  for(const id in missing){const c=byID.get(id);for(const side of sides)if(!c||c[side]||cut.has("image-"+side+":"+id))delete missing[id][side];if(!Object.keys(missing[id]).length)delete missing[id]}
+  keep(LINKS,links);keep(SYNCED,done);keep(SHEET,sheet);keep(MISSING,missing)
+ }
+ async function listed(q,fields){const all=[];let page="";do{const r=await cloud(DRIVE_URL+"?"+new URLSearchParams({q,fields:"nextPageToken,files("+fields+")",pageSize:"1000",...(page?{pageToken:page}:{})}));all.push(...(r.files??[]));page=r.nextPageToken??""}while(page);return all}
+ async function pictures(){
+  const missing=load(MISSING,{});if(!Object.keys(missing).length)return 0;const folder=await find("photos");if(!folder)return 0;
+  const files=new Map((await listed("trashed=false and '"+folder.id+"' in parents","id,appProperties")).map(f=>[f.appProperties?.bizcard,f.id])),jobs=[];
+  for(const id in missing)for(const side of sides){const want=missing[id][side],file=want&&files.get(id+"-"+side+"-"+want.hash.slice(0,16));if(file)jobs.push({id,side,want,file})}
+  let count=0;
+  while(jobs.length&&idle()&&token&&Date.now()<until){
+   const got={},part=jobs.splice(0,24),work=async()=>{for(let j;j=part.shift();){const bytes=new Uint8Array(await (await fetched(j.file)).arrayBuffer());let text="";for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192));const url="data:"+j.want.type+";base64,"+btoa(text);if(await C.digest(url)===j.want.hash)(got[j.id]??={})[j.side]=url}};
+   const ends=await Promise.allSettled([work(),work(),work(),work()]),ready=[];
+   for(const id in got){const c=state.cards.find(c=>c.id===id),front=c&&!c.front?got[id].front??null:null,back=c&&!c.back?got[id].back??null:null;if(front||back)ready.push({front,back,hashes:await C.imageHashes(front,back,id)})}
+   if(ready.length&&idle()){await mutate(s=>{const here=ready.filter(p=>s.cards.some(c=>c.id===p.hashes.id));if(here.length)C.addPhotos(s,here);return {value:null}});const left=load(MISSING,{});for(const p of ready){for(const side of sides)if(p[side])delete left[p.hashes.id]?.[side];if(left[p.hashes.id]&&!Object.keys(left[p.hashes.id]).length)delete left[p.hashes.id]}keep(MISSING,left);count+=ready.length}
+   const lost=ends.find(e=>e.status==="rejected");if(lost)throw lost.reason
+  }
+  return count
+ }
+ const TIDY="card-app-home-done",FOLDER="application/vnd.google-apps.folder";
+ async function store(info,body,type){const cut="bizcard-"+crypto.randomUUID();return cloud(UPLOAD_URL+"?uploadType=multipart&fields=id","POST",new Blob(["--"+cut+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(info)+"\r\n--"+cut+"\r\nContent-Type: "+type+"\r\n\r\n",body,"\r\n--"+cut+"--"]),"multipart/related; boundary="+cut)}
+ // each thing is moved or made once; whatever the owner rearranges afterwards stays as the owner left it
+ async function gather(){
+  const done=load(TIDY,{}),finish=key=>{done[key]=1;keep(TIDY,done)},parts=["list","photos","sync-folder"];let home="";const base=async()=>home||=(await place("home","BizCard",FOLDER)).id;
+  for(const key of parts){if(done[key])continue;const f=(await listed("trashed=false and appProperties has { key='bizcard' and value='"+key+"' }","id,parents,appProperties"))[0];if(!f)continue;
+   if(!f.appProperties?.home)await cloud(DRIVE_URL+"/"+f.id+"?"+new URLSearchParams({addParents:await base(),...(f.parents?.length?{removeParents:f.parents.join(",")}:{}),fields:"id"}),"PATCH",{appProperties:{home:"1"}});finish(key)}
+  if(!done.guide){if(!await find("guide"))await store({name:"はじめにお読みください（新しいスマホでの始め方）",mimeType:"application/vnd.google-apps.document",parents:[await base()],appProperties:{bizcard:"guide"}},["BizCard　新しいスマホでの始め方","","1. 新しいスマホで、次のページを開きます（iPhoneはSafari、AndroidはChrome）。",new URL("./",location.href).href,"","2. 「ホーム画面に追加」を選びます。","3. ホーム画面のBizCardを開き、「接続を許可」の画面で、このGoogleドライブと同じアカウントを選びます。","4. アプリを開いたまま待ちます。名刺と写真が全部戻ります。","5. 名刺の自動読み取りとAI検索を使うには、Claudeのキーを新しく作って、アプリの設定に入れます。キーはこのフォルダには入っていません。","","このフォルダの中身","・BizCard 名刺一覧：名刺の一覧表","・BizCard 名刺写真：名刺の写真","・BizCard 同期（消さないでください）：名刺のデータ。電話番号とメモも入っています","・BizCard アプリ本体（予備）：アプリのプログラムの控え。ふだんは使いません","","この「BizCard」フォルダ全体は、ほかの人と共有しないでください。電話番号とメモまで見えてしまいます。共有するのは、一覧表と写真のフォルダだけにしてください。"].join("\n"),"text/plain; charset=UTF-8");finish("guide")}
+  const shell=(await globalThis.caches?.keys()??[]).find(k=>k.startsWith("card-app-shell:"));
+  if(shell&&done.app!==shell){const cache=await caches.open(shell),folder=(await listed("trashed=false and appProperties has { key='bizcard' and value='app' }","id"))[0]?.id??(await cloud(DRIVE_URL+"?fields=id","POST",{name:"BizCard アプリ本体（予備）",mimeType:FOLDER,parents:[await base()],appProperties:{bizcard:"app"}})).id,stamp=shell.split(":").at(-1);
+   for(const request of await cache.keys()){const name=new URL(request.url).pathname.split("/").at(-1),key="app-"+stamp.slice(0,24)+"-"+name;if(await find(key))continue;const blob=await (await cache.match(request)).blob();await store({name:name.replace(/(\.\w+)$/,"_"+stamp.slice(0,6)+"$1"),mimeType:(blob.type||"application/octet-stream").split(";")[0],parents:[folder],appProperties:{bizcard:key}},blob,blob.type||"application/octet-stream")}
+   done.app=shell;keep(TIDY,done)}
+ }
+ const due=()=>Date.now()-load(CHECKED,0)>(token&&Date.now()<until?60000:600000);
+ let written="";
+ async function together(){
+  if(running||!idle())return;running=true;let problem="",came=[],gone=0,shots=0;
+  try{
+   const me=load(DEVICE,"")||(keep(DEVICE,crypto.randomUUID()),load(DEVICE,"")),files=await listed("trashed=false and appProperties has { key='bizcard' and value='sync' }","id,md5Checksum,size,appProperties"),seen=load(SEEN,{});
+   for(const f of files){
+    if(f.appProperties?.device===me||!Number(f.size)||seen[f.id]===f.md5Checksum)continue;
+    let remote;try{remote=await (await fetched(f.id)).json()}catch(error){if(error instanceof SyntaxError)continue;throw error}
+    if(remote?.kind!=="bizcard-sync"||remote.v!==1)throw new Error("もう1台のBizCardが新しい版です。この端末でもアプリを閉じて開き直してください。");
+    if(!idle())break;const here=new Set(state.cards.map(c=>c.id)),known=new Set(state.deleted.filter(d=>typeof d==="string"));
+    // nothing is written when the other device has nothing new
+    const trial=structuredClone({...state,cards:state.cards.map(c=>({...c,front:null,back:null,hashes:{front:null,back:null},...(c.bindings?{bindings:{front:null,back:null}}:{})}))}),before=trial.rev;C.absorb(trial,remote);
+    if(trial.rev!==before){const fresh=remote.cards.filter(r=>!here.has(r.id)&&!known.has(r.id)).map(r=>r.id),from=load(FROM,{});for(const id of fresh)from[id]=Date.now();keep(FROM,from);const r=await mutate(s=>({value:C.absorb(s,remote)}));came.push(...r.added);gone+=r.removed.length}
+    adopt(remote);seen[f.id]=f.md5Checksum;keep(SEEN,seen)
+   }
+   // the new copy is stored first, then the one before it goes to the trash, so a broken connection never loses anything
+   const text=mine(),sum=await C.digest(text),own=files.filter(f=>f.appProperties?.device===me).map(f=>f.id);let file=load(FILE,"");
+   if(file&&!own.includes(file)){try{if((await cloud(DRIVE_URL+"/"+file+"?fields=id,trashed")).trashed)file=""}catch(error){if(!/404/.test(error.message))throw error;file=""}}
+   if(!file||sum!==load(SENT,"")){
+    const folder=(await place("sync-folder","BizCard 同期（消さないでください）",FOLDER)).id;
+    file=(await store({name:"BizCard 控え "+me.slice(0,8)+".json",mimeType:"application/json",parents:[folder],appProperties:{bizcard:"sync",device:me}},text,"application/json")).id;own.push(...[load(FILE,"")].filter(x=>x&&!own.includes(x)));keep(FILE,file);keep(SENT,sum)
+   }
+   for(const id of own)if(id!==file)try{await cloud(DRIVE_URL+"/"+id+"?fields=id","PATCH",{trashed:true})}catch(error){if(!/404/.test(error.message))throw error}
+   keep(SEEN,Object.fromEntries(files.filter(f=>seen[f.id]).map(f=>[f.id,seen[f.id]])));
+   written=text;shots=await pictures();await gather();keep(CHECKED,Date.now())
+  }catch(error){problem=error.name==="TimeoutError"||error instanceof TypeError?"通信が途切れました。つながったら、もう1台との受け渡しを続けます。":error.message;if(/（429）/.test(problem)){problem="Googleの1分あたりの上限に達したので、1分休んで続けます。";pause=Date.now()+65000}else{pause=Date.now()+rest;rest*=2}}
+  running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;settled();const said=[came.length?came.length+"枚の名刺":"",shots?shots+"枚分の写真":""].filter(Boolean).join("と");if(said||gone)tell([said?"もう1台のスマホから、"+said+"を受け取りました。":"",gone?"もう1台で削除した"+gone+"枚を、ここでも削除しました。":""].join(""))}
+  if(came.length||gone||shots)render()
+ }
  // Reading and registering run by themselves. Nothing here needs a tap once the owner has connected.
  const idle=()=>!document.querySelector("dialog[open]")&&$("draftBar").hidden&&!document.body.classList.contains("viewing")&&!$("query").value&&!waiting&&!readingAll&&document.visibilityState==="visible";
  async function auto(){
@@ -967,16 +1078,16 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   const tried=load(READ,[]);
   // one automatic try per card, so an unreadable photo cannot use up the monthly credit
   if(aiKey()&&unread().some(c=>!tried.includes(c.id))){keep(READ,[...new Set([...tried,...unread().map(c=>c.id)])].slice(-2000));await readUnread();return}
-  if(!GOOGLE_CLIENT_ID||!(todo().length||editTodo().length||sheetTodo().length))return;
+  if(!GOOGLE_CLIENT_ID)return;const live=token&&Date.now()<until,share=due()||live&&idle()&&written!==mine();if(!(share||todo().length||editTodo().length||sheetTodo().length))return;
   if(!load(CONNECTED,0)&&!token){ask();return}
-  if(token&&Date.now()<until){if(todo().length)await register(todo().map(c=>c.id),false,true);if(Date.now()>=pause&&token&&editTodo().length)await revise();if(Date.now()>=pause&&token&&sheetTodo().length)await sheet()}
+  if(token&&Date.now()<until){if(share){await together();if(Date.now()<pause||!token)return}if(todo().length)await register(todo().map(c=>c.id),false,true);if(Date.now()>=pause&&token&&editTodo().length)await revise();if(Date.now()>=pause&&token&&sheetTodo().length)await sheet()}
   else if(idle())login([],true)
  }
  // shown only when the owner has to act, and once each time the app is opened
  let asked=false;
  function ask(){
   if(asked||!idle())return;asked=true;
-  $("googleWhy").textContent=(load(CONNECTED,null)===null?"名刺の連絡先をGoogleコンタクトと、あなたのGoogleドライブの一覧表に自動で書き込みます。最初に1回だけ、接続を許可してください。":"Googleコンタクトとの接続が切れています。接続を許可してください。")+"許可すると、残りを自動で登録します。";
+  $("googleWhy").textContent=(load(CONNECTED,null)===null?"名刺の連絡先をGoogleコンタクトと、あなたのGoogleドライブの一覧表に自動で書き込み、あなたのほかのスマホのBizCardともそろえます。最初に1回だけ、接続を許可してください。":"Googleコンタクトとの接続が切れています。接続を許可してください。")+"許可すると、残りを自動で登録します。";
   $("googleDialog").showModal()
  }
  const soon=()=>{clearTimeout(timer);timer=setTimeout(auto,1200)};
@@ -994,6 +1105,47 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   base();if(!state)return;soon();
   if(resume){const next=resume;resume=null;setTimeout(()=>next.error?tell(next.error,true):next.ids.length?register(next.ids,next.ids.length===1):tell("Googleにつながりました。"),0)}
  };
+})();
+</script>
+<script>
+"use strict";
+// First use on a phone: home screen, Google, Claude key, one step at a time. Shown until finished once; a set-up phone never sees it.
+(()=>{
+ const DONE="card-app-setup",HOME="card-app-setup-home",box=$("setupDialog"),body=$("setupBody"),read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const installed=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,linked=()=>read("card-app-google-connected")==="1";
+ let laterGoogle=false,laterKey=false,seen=false;
+ const steps=()=>[["home",installed()||read(HOME)==="1"],["google",linked()||laterGoogle],["key",!!aiKey()||laterKey]];
+ const button=(text,act,main)=>{const b=elem("button",text,main?"primary":undefined);b.type="button";b.onclick=act;return b};
+ const list=items=>{const o=elem("ol");for(const i of items){const li=elem("li");li.append(...[i].flat());o.append(li)}return o};
+ const outside=url=>{const a=elem("a",url);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a};
+ const finish=()=>{try{localStorage.setItem(DONE,"1")}catch{}box.close();render()};
+ function show(){
+  const all=steps(),at=all.findIndex(s=>!s[1]),step=all[at]?.[0];body.replaceChildren();$("setupCount").textContent=at<0?"":"はじめの設定　"+(at+1)+" / "+all.length;
+  if(step==="home"){
+   $("setupTitle").textContent="ホーム画面に入れる";
+   body.append(elem("p","アプリとして使えるように、最初にホーム画面へ入れます。"),elem("h3","iPhone（Safari）"),list(["共有ボタン（四角から上向きの矢印）を押す。見えないときは「…」の中にあります","「ホーム画面に追加」を選ぶ"]),elem("h3","Android（Chrome）"),list(["右上の「︙」を押す","「ホーム画面に追加」または「アプリをインストール」を選ぶ"]),elem("p","入れたら、ここは閉じて、ホーム画面のBizCardを開いてください。続きはそこで案内します。"),button("入れずに、このまま続ける",()=>{localStorage.setItem(HOME,"1");show()}))
+  }else if(step==="google"){
+   $("setupTitle").textContent="Googleにつなぐ";
+   body.append(elem("p","名刺と写真を、あなたのGoogleドライブの「BizCard」フォルダに保存し、Googleコンタクトにも登録します。"),elem("p","前のスマホでBizCardを使っていた人は、同じGoogleアカウントを選んでください。名刺と写真が全部戻ります。"));
+   if(read("card-app-google-connected")==="0")body.append(elem("p","まだつながっていません。もう一度押してください。","error"));
+   body.append(button("Googleにつなぐ",()=>$("googleAllow").onclick(),true),button("あとで",()=>{laterGoogle=true;show()}))
+  }else if(step==="key"){
+   $("setupTitle").textContent="自動読み取りの準備";
+   const input=elem("input"),label=elem("label","キーを貼り付ける"),says=elem("p","","muted"),go=button("確かめて保存",async()=>{
+    const key=input.value.trim(),say=(t,bad)=>{says.textContent=t;says.classList.toggle("error",!!bad)};if(!/^[A-Za-z0-9_\-.]{20,200}$/.test(key)){say("キーの形が違うようです。もう一度コピーして貼り付けてください。",true);return}
+    go.disabled=true;say("確かめています…");try{await claude(key,[{type:"text",text:"okにtrueを入れて返してください。"}],{ok:{type:"boolean"}});localStorage.setItem(AI_STORE,key);input.value="";show()}catch(error){say(error instanceof TypeError||error.name==="TimeoutError"?"通信が途切れました。もう一度押してください。":error.message==="キーが正しくありません。読み取りの設定を確認してください。"?"キーが正しくありません。コピーし直すか、新しく作ってください。":/利用枠/.test(error.message)?"キーは合っていますが、使える利用枠がありません。Maxプランなどの人は、claude.aiの「設定」→「Billing」で毎月のAPI利用枠を受け取ってから、もう一度押してください。":error.message,true)}finally{go.disabled=false}},true);
+   input.type="password";input.autocomplete="off";input.maxLength=200;input.id="setupKey";label.append(input);says.setAttribute("role","status");
+   body.append(elem("p","名刺の読み取りとAI検索には、Claudeの「キー」（アプリ用の合言葉）を使います。スマホごとに新しく作ってください。"),list([["このページを開いてログインする",elem("br"),outside("https://platform.claude.com/keys/api-keys")],"「Create key」を押し、名前に「BizCard」と入れる","使う場所を聞かれたら「Somewhere else」、範囲（Scope）はworkspaceを1つ選ぶ","出てきたキーをコピーして、この下に貼り付ける"]),label,go,says,elem("p","使った分だけ料金がかかります。ClaudeのMaxプランなどに付く毎月のAPI利用枠を受け取っていれば、その中から使われます。キーは人に見せないでください。このスマホの中だけに保存します。","muted"),button("あとで（手入力で使う）",()=>{laterKey=true;show()}))
+  }else{
+   $("setupTitle").textContent="準備ができました";
+   body.append(elem("p",linked()?"Google：つながりました。前のスマホの名刺があれば、このあと自動で戻ります。アプリを開いたままにしてください。":"Google：まだつないでいません。"),elem("p",aiKey()?"自動読み取り：使えます。":"自動読み取り：まだ使えません。"));
+   if(!linked()||!aiKey())body.append(elem("p","残りは、「バックアップ」の「はじめの設定」からいつでもできます。","muted"));
+   body.append(button("はじめる",finish,true))
+  }
+  box.scrollTop=0;if(!box.open)box.showModal();document.activeElement?.blur()
+ }
+ $("setupAgain").onclick=()=>{laterGoogle=laterKey=false;$("backupDialog").close();show()};
+ const base=render;render=function(){base();if(!state||seen)return;seen=true;if(read(DONE)==="1")return;if(linked()&&aiKey()&&(installed()||state.cards.length)){localStorage.setItem(DONE,"1");return}if(!document.querySelector("dialog[open]"))show()}
 })();
 </script>
 <script>
