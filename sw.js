@@ -1,7 +1,7 @@
 "use strict";
 // Only immutable application assets, never card data, IndexedDB or encrypted exports.
 // The version is checked by test_pwa.cjs; refresh it when any shell asset changes.
-const VERSION="29b6b30199cab0c6a1aa3a28";
+const VERSION="dfce13bb7c95c5727357cad8";
 const BASE=new URL(self.registration.scope);
 const PREFIX="card-app-shell:"+BASE.href+":";
 const CACHE=PREFIX+VERSION;
@@ -28,6 +28,8 @@ self.addEventListener("activate",event=>{
 });
 self.addEventListener("fetch",event=>{
  const request=event.request, url=new URL(request.url);
+ // Card reading the user starts goes straight to the network and is never cached.
+ if(url.href.startsWith("https://generativelanguage.googleapis.com/v1beta/models/"))return;
  const navigation=request.mode==="navigate"&&(url.href===BASE.href||url.href===index);
  if(request.method!=="GET"||url.origin!==BASE.origin||(!navigation&&!urls.includes(url.href))){
   // No pass-through fetch, including query strings, external URLs or unknown paths.
