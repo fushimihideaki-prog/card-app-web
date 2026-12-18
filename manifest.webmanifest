@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "名刺帖 — オフライン名刺管理",
-  "short_name": "名刺帖",
+  "name": "BizCard — 名刺管理",
+  "short_name": "BizCard",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",

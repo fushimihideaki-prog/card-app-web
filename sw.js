@@ -1,7 +1,7 @@
 "use strict";
 // Only immutable application assets, never card data, IndexedDB or encrypted exports.
 // The version is checked by test_pwa.cjs; refresh it when any shell asset changes.
-const VERSION="dfce13bb7c95c5727357cad8";
+const VERSION="4a038b4db189c3265cfc650a";
 const BASE=new URL(self.registration.scope);
 const PREFIX="card-app-shell:"+BASE.href+":";
 const CACHE=PREFIX+VERSION;
@@ -28,8 +28,10 @@ self.addEventListener("activate",event=>{
 });
 self.addEventListener("fetch",event=>{
  const request=event.request, url=new URL(request.url);
- // Card reading the user starts goes straight to the network and is never cached.
- if(url.href.startsWith("https://generativelanguage.googleapis.com/v1beta/models/"))return;
+ // Card reading and contact registration the user starts go straight to the network and are never cached.
+ if(["https://api.anthropic.com/v1/messages","https://people.googleapis.com/v1/","https://sheets.googleapis.com/v4/spreadsheets/","https://www.googleapis.com/drive/v3/files","https://www.googleapis.com/upload/drive/v3/files"].some(u=>url.href.startsWith(u)))return;
+ // Google's sign-in page returns with a fragment; it is never part of a cache key.
+ url.hash="";
  const navigation=request.mode==="navigate"&&(url.href===BASE.href||url.href===index);
  if(request.method!=="GET"||url.origin!==BASE.origin||(!navigation&&!urls.includes(url.href))){
   // No pass-through fetch, including query strings, external URLs or unknown paths.
