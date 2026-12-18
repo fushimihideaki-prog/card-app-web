@@ -1006,6 +1006,39 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   }catch(error){problem=/^(Timeout|Abort)Error$/.test(error.name)||error instanceof TypeError?"通信が途切れました。つながったら、Googleコンタクトへの反映を続けます。":error.message;if(/（429）/.test(problem)){problem="Googleの1分あたりの上限に達したので、1分休んで続けます。";pause=Date.now()+65000}else{hold(error)}}
   running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;settled()}
  }
+ const NOTED="card-app-google-noted",PLACE="会った場所",DATE="名刺交換日";
+ const noteTodo=()=>{const links=load(LINKS,{}),done=load(NOTED,{});return state.cards.filter(c=>ready(c)&&links[c.id]?.startsWith("?")&&done[c.id]!==changedAt(c)&&!waits(c.id))};
+ const wanted=c=>({[DATE]:cardDate(c),[PLACE]:c.current.place.trim(),memo:splitMemo(c.current.memo).memo.trim()});
+ // what this card said before its corrections: only such a value may be replaced in Google
+ function formerly(c){const now={...c.current},all=[];for(const h of [...c.history].reverse()){for(const ch of h.changes)now[ch.field]=ch.old;all.push(wanted({...c,current:{...now}}))}return all}
+ // the same person for certain: one contact with this mail or mobile number, and either the name agrees too or no other card uses that mail or number
+ function surely(c,people,uses){
+  const mail=c.current.email.trim().toLowerCase(),mobile=digits(splitPhone(c.current.phone).mobile),names=[c.current.name,splitMemo(c.current.memo).other].filter(Boolean).map(plain),hit=people.filter(p=>mail&&p.mails.includes(mail)||mobile&&p.phones.includes(mobile)),named=hit.filter(p=>p.names.some(n=>names.includes(n)));
+  if(named.length===1)return named[0];if(named.length||hit.length!==1)return null;const p=hit[0];
+  return mail&&p.mails.includes(mail)&&uses.get("m"+mail)===1||mobile&&p.phones.includes(mobile)&&uses.get("p"+mobile)===1?p:null
+ }
+ async function annotate(){
+  if(running)return;running=true;let problem="",wrote=0,unsure=0;
+  try{
+   const people=[];let page="";do{const r=await google("people/me/connections?"+new URLSearchParams({personFields:"metadata,names,phoneNumbers,emailAddresses,clientData,userDefined,biographies",pageSize:"1000",...(page?{pageToken:page}:{})}));people.push(...(r.connections??[]).map(p=>({...brief(p),raw:p})));page=r.nextPageToken??""}while(page);
+   const uses=new Map(),use=k=>uses.set(k,(uses.get(k)??0)+1);for(const c of state.cards){const m=c.current.email.trim().toLowerCase(),d=digits(splitPhone(c.current.phone).mobile);if(m)use("m"+m);if(d)use("p"+d)}
+   const own=x=>!x.metadata?.source?.type||x.metadata.source.type==="CONTACT",plans=new Map(),marks=new Map(),note=(list)=>{const done=load(NOTED,{});for(const [id,at] of list)done[id]=at;keep(NOTED,done)},same=[];
+   for(const c of noteTodo()){
+    const p=surely(c,people,uses);if(!p||p.cards.length){same.push([c.id,changedAt(c)]);if(!p)unsure++;continue}
+    const plan=plans.get(p.id)??{etag:p.raw.etag,metadata:p.raw.metadata,fields:(p.raw.userDefined??[]).filter(own).map(x=>({key:x.key,value:x.value})),bio:(p.raw.biographies??[]).filter(own)[0]??null,a:false,b:false},want=wanted(c),old=formerly(c);
+    for(const key of [DATE,PLACE]){const now=plan.fields.find(x=>x.key===key);if(!want[key]||now?.value===want[key])continue;if(!now){plan.fields.push({key,value:want[key]});plan.a=true}else if(old.some(o=>o[key]===now.value)){now.value=want[key];plan.a=true}}
+    const text=plan.bio?.value??"";if(want.memo&&!text.includes(want.memo)&&plan.bio?.contentType!=="TEXT_HTML"){const was=old.map(o=>o.memo).find(m=>m&&text.includes(m));plan.bio={value:was?text.replace(was,()=>want.memo):[text,want.memo].filter(Boolean).join("\n"),contentType:"TEXT_PLAIN"};plan.b=true}
+    if(plan.a||plan.b){plans.set(p.id,plan);marks.set(p.id,[...(marks.get(p.id)??[]),[c.id,changedAt(c)]])}else same.push([c.id,changedAt(c)])
+   }
+   note(same);
+   // a field left out of the mask is not touched by Google; a field in the mask always carries everything that was there
+   for(const [mask,list] of [["userDefined",[...plans].filter(([,p])=>!p.b)],["userDefined,biographies",[...plans].filter(([,p])=>p.b)]])for(let i=0;i<list.length;i+=50){
+    const part=list.slice(i,i+50),r=await google("people:batchUpdateContacts",{contacts:Object.fromEntries(part.map(([id,p])=>[id,{etag:p.etag,metadata:{sources:p.metadata?.sources},userDefined:p.fields,...(p.b?{biographies:[{value:p.bio.value,contentType:p.bio.contentType}]}:{})}])),updateMask:mask,readMask:"names"}),fine=part.filter(([id])=>r.updateResult?.[id]&&!(r.updateResult[id].status?.code>0));
+    note(fine.flatMap(([id])=>marks.get(id)));wrote+=fine.length;if(fine.length<part.length)throw new Error("Googleコンタクトの"+(part.length-fine.length)+"人に書き足せませんでした。あとで自動でやり直します。")
+   }
+  }catch(error){problem=/^(Timeout|Abort)Error$/.test(error.name)||error instanceof TypeError?"通信が途切れました。つながったら、Googleコンタクトへの書き足しを続けます。":error.message;if(/（429）/.test(problem)){problem="Googleの1分あたりの上限に達したので、1分休んで続けます。";pause=Date.now()+65000}else hold(error)}
+  running=false;if(problem){failed=problem;tell(problem,true)}else{rest=60000;cuts=0;settled();if(wrote||unsure>1)tell([wrote?"前からいる"+wrote+"人のGoogleコンタクトに、交換日・場所・メモを書き足しました。":"",unsure?unsure+"人は、同じ人だと確かめられなかったので書いていません。":""].join(""))}
+ }
  const CUT=["image-front","image-back","memo","corrections"],sides=["front","back"];
  function mine(){
   const links=load(LINKS,{}),done=synced(),rows=load(SHEET,{rows:{}}).rows,missing=load(MISSING,{}),pic=(c,side)=>c[side]?{hash:c.hashes[side],type:c[side].slice(5,c[side].indexOf(";"))}:missing[c.id]?.[side]??null;
@@ -1092,9 +1125,9 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
   const tried=load(READ,[]);
   // one automatic try per card, so an unreadable photo cannot use up the monthly credit
   if(aiKey()&&unread().some(c=>!tried.includes(c.id))){keep(READ,[...new Set([...tried,...unread().map(c=>c.id)])].slice(-2000));await readUnread();return}
-  if(!GOOGLE_CLIENT_ID)return;const live=token&&Date.now()<until,share=due()||live&&idle()&&sheetTodo().length<=20&&written!==mine();if(!(share||todo().length||editTodo().length||sheetTodo().length))return;
+  if(!GOOGLE_CLIENT_ID)return;const live=token&&Date.now()<until,share=due()||live&&idle()&&sheetTodo().length<=20&&written!==mine();if(!(share||todo().length||editTodo().length||noteTodo().length||sheetTodo().length))return;
   if(!load(CONNECTED,0)&&!token){ask();return}
-  if(token&&Date.now()<until){if(share){await together();if(Date.now()<pause||!token)return}if(todo().length)await register(todo().map(c=>c.id),false,true);if(Date.now()>=pause&&token&&editTodo().length)await revise();if(Date.now()>=pause&&token&&sheetTodo().length)await sheet()}
+  if(token&&Date.now()<until){if(share){await together();if(Date.now()<pause||!token)return}if(todo().length)await register(todo().map(c=>c.id),false,true);if(Date.now()>=pause&&token&&editTodo().length)await revise();if(Date.now()>=pause&&token&&noteTodo().length)await annotate();if(Date.now()>=pause&&token&&sheetTodo().length)await sheet()}
   else if(idle())login([],true)
  }
  // shown only when the owner has to act, and once each time the app is opened
