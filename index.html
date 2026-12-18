@@ -84,7 +84,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:
 #detail .images{margin:12px 0;gap:8px}#detail .image{min-height:0}#detail .image span{padding:2px}
 @media(max-width:760px){body.viewing .header{padding:0}body.viewing .brand,body.viewing .header .sub{display:none}body.viewing header{border-radius:0;min-height:env(safe-area-inset-top)}body.viewing .shell{padding:8px 8px 16px}body.viewing #detail{padding:12px}#detail .back{margin-bottom:8px}}
 #shotHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}#shotMoves{display:flex;align-items:center;gap:4px;flex:none;font-weight:600;font-size:14px}#shotHead:has(#shotMoves:not([hidden])) h2{font-size:17px}#shotMoves button{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}#shotMoves button:disabled{opacity:.3}#shotMoves svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#detail .image img{cursor:zoom-in}#viewDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden!important;animation:none;touch-action:none;user-select:none;-webkit-user-select:none}#detail>.fields>div:last-child{border-bottom:0!important}#find{position:relative;margin-top:14px}#find #query{margin-top:0;padding-right:56px}#mic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--ruri);display:grid;place-items:center;border-radius:50%}#mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#mic.on{background:#c8323c;color:white}body.viewing #find{display:none}.search{position:relative}.search>details{min-height:36px}.search>details>summary{line-height:26px}.search>.line{justify-content:flex-start}#searchContext:empty{display:none}#sort{position:absolute;right:0;top:0;display:inline-flex;background:#dfe2ec;border-radius:10px;padding:2px}#sort[hidden]{display:none}#sort button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:.4rem .8rem;border-radius:8px}#sort button[aria-pressed=true]{background:white;color:var(--ruri)}#jump{position:fixed;right:0;top:calc(env(safe-area-inset-top) + 12px);bottom:calc(96px + env(safe-area-inset-bottom));width:42px;z-index:4;display:flex;flex-direction:column;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}#jump[hidden],body.viewing #jump{display:none}#jumpNow{position:fixed;right:64px;transform:translateY(-50%);width:76px;height:76px;border-radius:50%;background:var(--ruri);color:white;font-size:36px;font-weight:700;display:grid;place-items:center;z-index:5;pointer-events:none}#jumpNow[hidden]{display:none}#jump button{flex:0 1 40px;min-height:0;width:100%;padding:0;border:0;background:transparent;color:var(--ruri);font-size:15px;font-weight:700;line-height:1;display:grid;place-items:center;pointer-events:none}#jump button.on{background:var(--ruri);color:white;border-radius:8px}body.jumping:not(.viewing) #items{padding-right:26px}body.jumping #toTop{right:56px}#viewDialog{outline:none}#viewDialog::backdrop{background:#000}#viewCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#viewBar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between}#viewBar button{background:#ffffffe6;color:#111}
+#detail .image img{cursor:zoom-in}#viewDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden!important;animation:none;touch-action:none;user-select:none;-webkit-user-select:none}#detail>.fields>div:last-child{border-bottom:0!important}#find{position:relative;margin-top:14px}#find #query{margin-top:0}body.viewing #find{display:none}.search{position:relative}.search>details{min-height:36px}.search>details>summary{line-height:26px}.search>.line{justify-content:flex-start}#searchContext:empty{display:none}#sort{position:absolute;right:0;top:0;display:inline-flex;background:#dfe2ec;border-radius:10px;padding:2px}#sort[hidden]{display:none}#sort button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:.4rem .8rem;border-radius:8px}#sort button[aria-pressed=true]{background:white;color:var(--ruri)}#jump{position:fixed;right:0;top:calc(env(safe-area-inset-top) + 12px);bottom:calc(96px + env(safe-area-inset-bottom));width:42px;z-index:4;display:flex;flex-direction:column;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}#jump[hidden],body.viewing #jump{display:none}#jumpNow{position:fixed;right:64px;transform:translateY(-50%);width:76px;height:76px;border-radius:50%;background:var(--ruri);color:white;font-size:36px;font-weight:700;display:grid;place-items:center;z-index:5;pointer-events:none}#jumpNow[hidden]{display:none}#jump button{flex:0 1 40px;min-height:0;width:100%;padding:0;border:0;background:transparent;color:var(--ruri);font-size:15px;font-weight:700;line-height:1;display:grid;place-items:center;pointer-events:none}#jump button.on{background:var(--ruri);color:white;border-radius:8px}body.jumping:not(.viewing) #items{padding-right:26px}body.jumping #toTop{right:56px}#viewDialog{outline:none}#viewDialog::backdrop{background:#000}#viewCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#viewBar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:space-between}#viewBar button{background:#ffffffe6;color:#111}
 #camDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none!important;max-height:none!important;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden;animation:none}
 #camVideo,#camOver{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#camOver{pointer-events:none}#camHint{position:absolute;left:0;right:0;top:calc(18px + env(safe-area-inset-top));margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}#camFail{position:absolute;left:24px;right:24px;top:35%;color:#fff;text-align:center;line-height:1.7}
 #camBar{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;gap:12px}#camClose{justify-self:start;background:#0008;color:#fff}#camPhone{justify-self:end;background:#fff;color:#111}#camShoot{width:74px;height:74px;min-height:0;padding:0;border-radius:50%;background:#fff;border:5px solid #ffffff80;background-clip:padding-box}#camShoot:disabled{opacity:.35}
@@ -99,7 +99,7 @@ input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-w
 </style>
 </head>
 <body>
-<header><div class="header"><div><div class="brand">BizCard</div><div class="sub">名刺はこの端末に保存します</div></div><div class="toolbar"><button id="new" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>手入力</button><button id="scan" class="primary" disabled><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></i>名刺を撮る</button><button id="backupOpen" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>バックアップ</button></div><div id="find"><input enterkeyhint="search" id="query" placeholder="名前・会社・ヒントで検索" type="search" aria-label="名刺を検索" disabled><button type="button" id="mic" aria-label="声で探す" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div></div></header>
+<header><div class="header"><div><div class="brand">BizCard</div><div class="sub">名刺はこの端末に保存します</div></div><div class="toolbar"><button id="new" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>手入力</button><button id="scan" class="primary" disabled><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></i>名刺を撮る</button><button id="backupOpen" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>バックアップ</button></div><div id="find"><input enterkeyhint="search" id="query" placeholder="名前・会社・ヒントで検索" type="search" aria-label="名刺を検索" disabled></div></div></header>
 <button type="button" id="draftBar" hidden><i></i><span id="draftName"></span></button>
 <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 <main class="shell">
@@ -1021,10 +1021,10 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
 </script>
 <script>
 "use strict";
-// Finding a person: the list (names, organizations, dates, places) goes to Claude shortly after the owner stops typing or speaking.
+// Finding a person: the list (names, organizations, dates, places) goes to Claude shortly after the owner stops typing.
 // Phone numbers, mail addresses, memos and photos are never part of a search.
 (()=>{
- const box=$("query"),mic=$("mic"),hint=box.placeholder;let found=null,turn=0,searching=false,pause=0,answers=new Map(),answered=-1;
+ const box=$("query");let found=null,turn=0,searching=false,pause=0,answers=new Map(),answered=-1;
  aiHits=()=>found&&found.words===box.value.trim()?found.list:null;
  aiBusy=()=>searching;
  const flat=v=>v.normalize("NFKC").toLowerCase().replace(/[\s・.,]/g,"");
@@ -1061,49 +1061,7 @@ const PEOPLE_URL="https://people.googleapis.com/v1/",GOOGLE_LOGIN="https://accou
  // matching words show at once; the AI is asked once, after the typing has paused, so half-typed words are not paid for
  box.addEventListener("input",e=>{turn++;searching=false;clearTimeout(pause);const text=box.value.trim();if(!text){found=null;render();return}
   if([...text].length>1){searching=!!aiKey()&&navigator.onLine;pause=setTimeout(look,e.isComposing?1500:1000)}put(text,answered===state.rev&&answers.get(text)||[])});
- // Voice: tap, speak, and the search starts by itself when the voice stops. A second tap ends it early.
- // After one listening an iPhone may refuse or hear nothing on the next (its recognizer reports "aborted").
- // So each listening is closed for certain first, and a failed one is opened again in a different way:
- // "a" plainly, "b" with the microphone already held open by the app, "c" plainly after a longer rest.
- // The way that worked is remembered and tried first next time.
- const Voice=window.SpeechRecognition||window.webkitSpeechRecognition,later=ms=>new Promise(r=>setTimeout(r,ms)),WAY="card-app-voice-way";let live=null,open=null,held=null,used=false;
- const sound=type=>{try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}};
- const letGo=()=>{if(held)for(const t of held.getTracks())t.stop();held=null};
- const close=()=>{const old=open;letGo();if(!old)return Promise.resolve();open=null;for(const k of ["onstart","onresult","onerror","onspeechstart"])old[k]=null;
-  return new Promise(done=>{const t=setTimeout(done,700);old.onend=()=>{clearTimeout(t);done()};if(old.over){clearTimeout(t);done()}else try{old.abort()}catch{clearTimeout(t);done()}})};
- let closing=Promise.resolve(),waiting=0;const release=()=>{waiting++;return closing=Promise.all([closing,close()]).then(()=>{waiting--})};
- mic.onclick=()=>{
-  if(live){live.finish();return}
-  if(!Voice){tell("この端末のブラウザには、声を聞き取る機能がありません。",true);return}
-  box.blur();turn++;searching=false;clearTimeout(pause);let timer=0,deaf=0,heard=false,way="",trail="";
-  let first="a";try{if(used)first=localStorage.getItem(WAY)||"a"}catch{}const ways=[first,..."abc".replace(first,"")],again1=used;used=true;
-  const session={finish(){try{open?.stop()}catch{}wait(1500)},drop(){live=null;quiet()}};live=session;
-  const quiet=()=>{clearTimeout(timer);clearTimeout(deaf);mic.classList.remove("on");mic.setAttribute("aria-pressed","false");box.placeholder=hint;release().then(()=>{if(!live)sound("auto")})};
-  const end=problem=>{if(live!==session)return;live=null;quiet();if(heard){if(again1)try{localStorage.setItem(WAY,way)}catch{}tell("");go();return}
-   tell(problem||"聞き取れませんでした。もう一度マイクを押してください。",true);if(!problem){const note=elem("small",trail.trim());note.style.cssText="display:block;margin-top:6px;opacity:.6;font-size:11px;overflow-wrap:anywhere";$("notice").append(note)}};
-  const wait=(ms,problem)=>{clearTimeout(timer);timer=setTimeout(()=>end(problem),ms)};
-  const next=async()=>{
-   if(live!==session||heard)return;if(!ways.length){end();return}
-   clearTimeout(deaf);release();await closing;if(live!==session)return;await later(ways[0]==="c"?1200:200);if(live!==session||heard)return;begin()
-  };
-  const begin=async()=>{
-   way=ways.shift();trail+=" "+way;wait(16000);sound("play-and-record");
-   if(way==="b"){const ask=navigator.mediaDevices?.getUserMedia({audio:true});try{const s=await ask;if(live!==session){for(const t of s.getTracks())t.stop();return}held=s;trail+=s.getAudioTracks?.()[0]?.muted?"(muted)":"(mic)"}catch(error){trail+="("+error.name+")"}if(live!==session)return}
-   const v=new Voice();open=v;v.lang="ja-JP";v.interimResults=true;v.continuous=false;const mine=()=>live===session&&open===v;
-   const listen=ms=>{clearTimeout(deaf);if(ways.length)deaf=setTimeout(()=>{trail+=":silent";next()},ms)};
-   v.onstart=()=>{if(mine()){trail+=":on";wait(ways.length?16000:7000);listen(4000)}};
-   v.onspeechstart=()=>{if(mine()){trail+=":voice";listen(6000)}};
-   v.onresult=e=>{if(!mine())return;const text=[...e.results].map(r=>r[0].transcript).join("");if(!text.trim())return;heard=true;clearTimeout(deaf);box.value=text;render();clearTimeout(timer);timer=setTimeout(()=>session.finish(),1800)};
-   v.onerror=e=>{v.over=true;if(!mine())return;trail+=":"+e.error+(e.message?"["+String(e.message).slice(0,80)+"]":"");if(heard)end();else if(e.error==="not-allowed")end("マイクの使用が許可されていません。端末の設定で、マイクを許可してください。");else next()};
-   v.onend=()=>{v.over=true;if(!mine())return;trail+=":end";if(heard)end();else next()};
-   listen(4000);try{v.start()}catch(error){v.over=true;trail+=":"+error.name;next()}
-  };
-  mic.classList.add("on");mic.setAttribute("aria-pressed","true");box.value="";found=null;box.placeholder="聞いています…";tell("");render();wait(16000);
-  // started inside the tap itself whenever nothing is left to close
-  if(!open&&!waiting)begin();else release().then(()=>{if(live===session)begin()})
- };
- box.addEventListener("input",()=>live?.drop());
- document.addEventListener("visibilitychange",()=>{if(document.hidden){live?.drop();release()}});
+ try{for(const k of ["card-app-voice-way","card-app-no-voice"])localStorage.removeItem(k)}catch{}
 })();
 </script>
 <script>
